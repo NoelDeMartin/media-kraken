@@ -2,7 +2,7 @@ import {
     podUrl,
     press,
     localFirstLogin,
-    solidReset,
+    solidUseNewAccount,
     solidCreateDocument,
     see,
     solidUpdateDocument,
@@ -12,17 +12,14 @@ import { requiredFixture } from '@e2e/lib/fixtures';
 import { test, expect } from '@e2e/lib/setup';
 import { asBob, solidMakePublic } from '@e2e/lib/solid';
 
-test.describe.configure({ mode: 'serial' });
-
 test.beforeEach(async ({ page }) => {
-    await solidReset();
+    await solidUseNewAccount();
     await page.goto('/');
 });
 
 test('Discover friend lists', async ({ page }) => {
     // Populate PODs & Log in
-    await asBob(async () => {
-        await solidReset();
+    const bob = await asBob(async () => {
         await solidUpdateDocument(
             '/profile/card',
             requiredFixture('/sparql/declare-public-type-index.sparql', {
@@ -39,8 +36,13 @@ test('Discover friend lists', async ({ page }) => {
         await solidMakePublic('/settings/publicTypeIndex');
         await solidMakePublic('/lists/favorites');
         await solidMakePublic('/lists/groceries');
+
+        return { webId: webId(), listUrl: podUrl('/lists/favorites#it') };
     });
-    await solidUpdateDocument('/profile/card', requiredFixture('/sparql/add-friend.sparql'));
+    await solidUpdateDocument(
+        '/profile/card',
+        requiredFixture('/sparql/add-friend.sparql', { webId: webId(), friend: bob.webId }),
+    );
     await solidUpdateDocument(
         '/profile/card',
         requiredFixture('/sparql/declare-preferences-file.sparql', {
@@ -62,8 +64,6 @@ test('Discover friend lists', async ({ page }) => {
     await expect(page.getByText('Groceries')).toHaveCount(0);
 
     // Foreign view
-    const bobListUrl = 'http://localhost:3000/bob/lists/favorites#it';
-
     await press(page, 'Favorites');
     await see(page, 'Favorites');
     await see(page, 'The Substance');
@@ -75,7 +75,7 @@ test('Discover friend lists', async ({ page }) => {
     const foreignUrl = new URL(page.url());
 
     expect(foreignUrl.pathname).toEqual('/lists/favorites');
-    expect(foreignUrl.searchParams.get('url')).toEqual(bobListUrl);
+    expect(foreignUrl.searchParams.get('url')).toEqual(bob.listUrl);
     expect(foreignUrl.searchParams.has('sharing')).toBe(false);
 
     // Own list with the same slug
@@ -88,7 +88,7 @@ test('Discover friend lists', async ({ page }) => {
     const guestPage = await page.context().browser()!.newPage();
 
     await guestPage.goto(
-        new URL(`/lists/favorites?url=${encodeURIComponent(bobListUrl)}&sharing=true`, page.url()).href,
+        new URL(`/lists/favorites?url=${encodeURIComponent(bob.listUrl)}&sharing=true`, page.url()).href,
     );
     await see(guestPage, 'The Substance');
     await see(guestPage, 'This list was created by someone else');
@@ -139,7 +139,9 @@ test('Share lists', async ({ page }) => {
 
     expect((await fetch(listUrl)).status).toEqual(200);
     expect(await publicTypeIndex()).not.toContain(listUrl);
-    expect(await publicList()).toEqualTurtle(requiredFixture('/turtle/public-favorites-list.ttl'));
+    expect(await publicList()).toEqualTurtle(
+        requiredFixture('/turtle/public-favorites-list.ttl', { podUrl: podUrl() }),
+    );
 
     // Public
     await visibility('Public').click();
@@ -147,7 +149,7 @@ test('Share lists', async ({ page }) => {
 
     expect((await fetch(listUrl)).status).toEqual(200);
     expect(await publicTypeIndex()).toEqualTurtle(
-        requiredFixture('/turtle/public-type-index.ttl', { listSlug: 'favorites' }),
+        requiredFixture('/turtle/public-type-index.ttl', { podUrl: podUrl(), listSlug: 'favorites' }),
     );
 
     await page.keyboard.press('Escape');

@@ -5,17 +5,15 @@ import {
     press,
     see,
     solidCreateDocument,
-    solidReset,
     solidUpdateDocument,
+    solidUseNewAccount,
     waitSync,
 } from '@aerogel/playwright';
 import { requiredFixture } from '@e2e/lib/fixtures';
 import { expect, test } from '@e2e/lib/setup';
 
-test.describe.configure({ mode: 'serial' });
-
 test.beforeEach(async ({ page }) => {
-    await solidReset();
+    await solidUseNewAccount();
     await page.goto('/');
 });
 

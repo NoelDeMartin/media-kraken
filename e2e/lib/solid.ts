@@ -1,27 +1,18 @@
-import { authenticate, config, podUrl, resetAuthentication, updateConfig, webId } from '@aerogel/playwright';
+import { authenticate, config, podUrl, solidUseAccount, solidUseNewAccount, webId } from '@aerogel/playwright';
 import { expect } from '@playwright/test';
 
 import { requiredFixture } from './fixtures';
 
-export async function asAccount(
-    accountConfig: Parameters<typeof updateConfig>[0],
-    operation: () => Promise<void>,
-): Promise<void> {
-    const previousConfig = { ...config() };
-
-    updateConfig(accountConfig);
-    resetAuthentication();
+export async function asBob<T>(operation: () => Promise<T>): Promise<T> {
+    const previousAccount = { ...config() };
 
     try {
-        await operation();
-    } finally {
-        updateConfig(previousConfig);
-        resetAuthentication();
-    }
-}
+        await solidUseNewAccount({ name: 'Bob Marley' });
 
-export async function asBob(operation: () => Promise<void>): Promise<void> {
-    await asAccount({ account: 'bob', name: 'Bob Marley', email: 'bob@example.com' }, operation);
+        return await operation();
+    } finally {
+        solidUseAccount(previousAccount);
+    }
 }
 
 export async function solidMakePublic(path: string): Promise<void> {
