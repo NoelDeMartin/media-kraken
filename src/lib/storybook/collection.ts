@@ -4,14 +4,14 @@ import { onMounted, shallowRef, type Ref } from 'vue';
 
 import movieFixtures from '@/lib/fixtures/tmdb/movies.json';
 import showFixtures from '@/lib/fixtures/tmdb/shows.json';
+import List from '@/models/List';
+import type Movie from '@/models/Movie';
+import type Show from '@/models/Show';
+import type { ShowWatchingStatus } from '@/models/ShowWatching';
+import type { MovieWatchingStatus } from '@/models/WatchAction';
 import { getStatsSnapshot, type StatsSnapshot } from '@/pages/stats/utils/snapshot';
 import Catalog from '@/services/Catalog';
 import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
-import List from '@lists/models/List';
-import type Movie from '@movies/models/Movie';
-import type { MovieWatchingStatus } from '@movies/models/WatchAction';
-import type Show from '@shows/models/Show';
-import type { ShowWatchingStatus } from '@shows/models/ShowWatching';
 
 export interface SampleCollection {
     movies: ModelWithUrl<Movie>[];

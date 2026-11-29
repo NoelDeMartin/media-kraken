@@ -40,9 +40,9 @@ import { isDevelopment } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 import { computed, ref, shallowRef, watch } from 'vue';
 
+import { fetchFriends, fetchPublicLists } from '@/lib/discovery';
 import { sortByLocale } from '@/lib/media';
-import { fetchFriends, fetchPublicLists } from '@lists/lib/discovery';
-import type List from '@lists/models/List';
+import type List from '@/models/List';
 
 let loadId = 0;
 const loading = ref(false);

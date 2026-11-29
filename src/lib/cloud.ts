@@ -7,10 +7,10 @@ import type { ResourceConflict, SyncConflict } from 'soukai-bis';
 
 import { getMediaType, mediaDisplayName } from '@/lib/media';
 import type { Media } from '@/lib/media';
-import List from '@lists/models/List';
-import ListItem from '@lists/models/ListItem';
-import Movie from '@movies/models/Movie';
-import Show from '@shows/models/Show';
+import List from '@/models/List';
+import ListItem from '@/models/ListItem';
+import Movie from '@/models/Movie';
+import Show from '@/models/Show';
 
 function getConflictDocument(conflict: ResourceConflict): SolidDocument {
     return conflict.type === 'resource-deleted-remotely' ? conflict.localDocument : conflict.remoteDocument;

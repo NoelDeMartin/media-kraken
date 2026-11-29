@@ -9,13 +9,9 @@ import routing from '@/pages';
 import { services } from '@/services';
 
 import App from './App.vue';
-import lists from './modules/lists';
-import movies from './modules/movies';
-import shows from './modules/shows';
 
 export default await bootstrap(App, {
     env,
     services,
-    modules: [movies, shows, lists],
     plugins: [i18n(), routing(), solid(), cloud()],
 });

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import type { ImportMediaJobResult } from '@/jobs/ImportMedia';
 import MediaNotFoundError from '@/lib/errors/MediaNotFoundError';
-import movies from '@movies/lib/stubs/solid-movies';
+import movies from '@/lib/stubs/solid-movies';
 
 import MediaImportResultModal from './MediaImportResultModal.vue';
 

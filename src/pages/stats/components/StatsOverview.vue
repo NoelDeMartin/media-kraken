@@ -37,12 +37,12 @@ import { translate } from '@aerogel/core';
 import { computed } from 'vue';
 
 import { formatHours, formatNumber } from '@/lib/formatting';
+import { SHOW_WATCHING_STATUSES } from '@/models/ShowWatching';
+import type { ShowWatchingStatus } from '@/models/ShowWatching';
+import { MOVIE_WATCHING_STATUSES } from '@/models/WatchAction';
+import type { MovieWatchingStatus } from '@/models/WatchAction';
 import { getEpisodesWatched, getMoviesWatchTime } from '@/pages/stats/utils/snapshot';
 import type { StatsSnapshot } from '@/pages/stats/utils/snapshot';
-import { MOVIE_WATCHING_STATUSES } from '@movies/models/WatchAction';
-import type { MovieWatchingStatus } from '@movies/models/WatchAction';
-import { SHOW_WATCHING_STATUSES } from '@shows/models/ShowWatching';
-import type { ShowWatchingStatus } from '@shows/models/ShowWatching';
 
 const MOVIE_STATUS_COLORS: Record<MovieWatchingStatus, string> = {
     watched: 'var(--color-green-500)',

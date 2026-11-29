@@ -57,8 +57,8 @@ import { nextTick, onMounted, useTemplateRef } from 'vue';
 
 import { useMediaSearch, type SearchResult } from '@/lib/composition/search';
 import { mediaDisplayName } from '@/lib/media';
+import Movie from '@/models/Movie';
 import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
-import Movie from '@movies/models/Movie';
 
 const emit = defineEmits<{ close: [{ media: TMDBMovie | TMDBShow }] }>();
 const { initialQuery = '' } = defineProps<{ initialQuery: string }>();

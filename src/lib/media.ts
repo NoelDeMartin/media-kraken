@@ -1,9 +1,9 @@
 import type { RangeSliderValue } from '@aerogel/core';
 import { isInstanceOf, isNullable, isTruthy, stringToSlug } from '@noeldemartin/utils';
 
+import Movie from '@/models/Movie';
 import type { PersonCredit } from '@/models/Person';
-import Movie from '@movies/models/Movie';
-import Show from '@shows/models/Show';
+import Show from '@/models/Show';
 
 export type Media = Movie | Show;
 export type MediaType = 'movie' | 'show';

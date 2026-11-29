@@ -79,7 +79,7 @@ import { useTemplateRef } from 'vue';
 
 import type { SearchResult } from '@/lib/composition/search';
 import { mediaDisplayName } from '@/lib/media';
-import Movie from '@movies/models/Movie';
+import Movie from '@/models/Movie';
 
 defineProps<{
     open: boolean;

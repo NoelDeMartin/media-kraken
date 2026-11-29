@@ -3,10 +3,10 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import type { ModelWithUrl } from 'soukai-bis';
 import { mocked } from 'storybook/test';
 
+import { fetchFriends, fetchPublicLists } from '@/lib/discovery';
 import PageStory from '@/lib/storybook/PageStory.vue';
-import { fetchFriends, fetchPublicLists } from '@lists/lib/discovery';
-import lists from '@lists/lib/stubs/solid-lists';
-import type List from '@lists/models/List';
+import lists from '@/lib/stubs/solid-lists';
+import type List from '@/models/List';
 
 import Discover from './Discover.vue';
 

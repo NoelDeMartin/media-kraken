@@ -1,9 +1,9 @@
 import { arrayRandomItem } from '@noeldemartin/utils';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import MovieCard from '@movies/components/MovieCard.vue';
-import movies from '@movies/lib/stubs/solid-movies';
-import Movie from '@movies/models/Movie';
+import MovieCard from '@/components/MovieCard.vue';
+import movies from '@/lib/stubs/solid-movies';
+import Movie from '@/models/Movie';
 
 import VirtualMediaGrid from './VirtualMediaGrid.vue';
 

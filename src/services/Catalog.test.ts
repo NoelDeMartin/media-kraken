@@ -2,10 +2,10 @@ import type { ModelWithUrl } from 'soukai-bis';
 import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { tmdbMovieUrl, tmdbPersonUrl, tmdbShowUrl } from '@/lib/tmdb';
+import Movie from '@/models/Movie';
 import PerformanceRole from '@/models/PerformanceRole';
 import Person from '@/models/Person';
-import Movie from '@movies/models/Movie';
-import Show from '@shows/models/Show';
+import Show from '@/models/Show';
 
 import Catalog from './Catalog';
 import TMDB from './TMDB';

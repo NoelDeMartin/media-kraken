@@ -3,8 +3,8 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { computed } from 'vue';
 
 import { mediaDisplayName, type Media } from '@/lib/media';
-import movies from '@movies/lib/stubs/solid-movies';
-import shows from '@shows/lib/stubs/solid-shows';
+import movies from '@/lib/stubs/solid-movies';
+import shows from '@/lib/stubs/solid-shows';
 
 import MediaSearch from './MediaSearch.vue';
 

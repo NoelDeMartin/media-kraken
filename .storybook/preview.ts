@@ -9,9 +9,9 @@ import app from '@/main';
 
 import './main.css';
 
-sb.mock(import('../src/modules/lists/lib/composition/items.ts'), { spy: true });
-sb.mock(import('../src/modules/lists/lib/discovery.ts'), { spy: true });
-sb.mock(import('../src/modules/lists/lib/sharing.ts'), { spy: true });
+sb.mock(import('../src/lib/composition/items.ts'), { spy: true });
+sb.mock(import('../src/lib/discovery.ts'), { spy: true });
+sb.mock(import('../src/lib/sharing.ts'), { spy: true });
 
 registerFakes();
 setup(app);
