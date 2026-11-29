@@ -90,7 +90,7 @@
 </template>
 
 <script setup lang="ts">
-import { translate, UI, useModal } from '@aerogel/core';
+import { copyToClipboard, translate, UI, useModal } from '@aerogel/core';
 import { AccountLoginModal } from '@aerogel/plugin-local-first';
 import { routeUrl } from '@aerogel/plugin-routing';
 import { Solid } from '@aerogel/plugin-solid';
@@ -125,9 +125,9 @@ async function connect() {
 }
 
 async function copyShareUrl() {
-    await navigator.clipboard.writeText(shareUrl.value);
-
-    UI.toast(translate('lists.share.urlCopied'));
+    if (await copyToClipboard(shareUrl.value)) {
+        UI.toast(translate('lists.share.urlCopied'));
+    }
 }
 
 async function retry() {

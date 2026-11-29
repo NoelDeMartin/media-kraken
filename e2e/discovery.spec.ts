@@ -1,11 +1,13 @@
 import {
+    interceptRequests,
+    localFirstLogin,
     podUrl,
     press,
-    localFirstLogin,
-    solidUseNewAccount,
-    solidCreateDocument,
     see,
+    solidCreateDocument,
     solidUpdateDocument,
+    solidUseNewAccount,
+    waitSync,
     webId,
 } from '@aerogel/playwright';
 import { requiredFixture } from '@e2e/lib/fixtures';
@@ -17,7 +19,7 @@ test.beforeEach(async ({ page }) => {
     await page.goto('/');
 });
 
-test('Discover friend lists', async ({ page }) => {
+test('Discover lists from followed users', async ({ page }) => {
     // Populate PODs & Log in
     const bob = await asBob(async () => {
         await solidUpdateDocument(
@@ -56,9 +58,14 @@ test('Discover friend lists', async ({ page }) => {
     await press(page, 'My Lists');
     await see(page, 'My favorites');
 
-    // Discover
+    // Discover & follow suggestion
     await press(page, 'Discover');
-    await see(page, 'Lists by friends');
+    await see(page, 'Lists by people you follow');
+    await see(page, "You're not following anyone yet.");
+    await see(page, 'Want to follow their suggestions?');
+    await see(page, 'Bob Marley');
+    await press(page, 'Follow');
+    await expect(page.getByText('Want to follow their suggestions?')).toHaveCount(0);
     await see(page, 'Favorites');
     await expect(page.getByText('1 item')).toBeVisible();
     await expect(page.getByText('Groceries')).toHaveCount(0);
@@ -67,7 +74,7 @@ test('Discover friend lists', async ({ page }) => {
     await press(page, 'Favorites');
     await see(page, 'Favorites');
     await see(page, 'The Substance');
-    await see(page, 'This list was created by someone else');
+    await see(page, 'Created by Bob Marley');
     await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Add items' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Open actions for/ })).toHaveCount(0);
@@ -78,23 +85,99 @@ test('Discover friend lists', async ({ page }) => {
     expect(foreignUrl.searchParams.get('url')).toEqual(bob.listUrl);
     expect(foreignUrl.searchParams.has('sharing')).toBe(false);
 
+    // Profile view (via ListFooter link) & unfollow
+    await press(page, 'Bob Marley');
+    await see(page, 'Bob Marley');
+    await see(page, 'Favorites');
+    await press(page, 'Following');
+    await see(page, 'Unfollow Bob Marley?');
+    await press(page, 'Unfollow');
+    await expect(page.getByRole('button', { name: 'Follow', exact: true })).toBeVisible();
+
+    // Dismiss suggestions
+    await press(page, 'Discover');
+    await see(page, 'Want to follow their suggestions?');
+    await see(page, 'Bob Marley');
+    await press(page, 'Open actions menu');
+    await press(page, 'Dismiss');
+    await expect(page.getByText('Want to follow their suggestions?')).toHaveCount(0);
+    await see(page, "You're not following anyone yet.");
+
     // Own list with the same slug
     await page.goto('/lists/favorites');
     await see(page, 'My favorites (0)');
     await expect(page.getByRole('button', { name: 'Add items' })).toBeVisible();
-    await expect(page.getByText('This list was created by someone else')).toHaveCount(0);
+    await expect(page.getByText('Created by Bob Marley')).toHaveCount(0);
 
-    // Guest view
+    // Guest view (shared list & shared profile)
     const guestPage = await page.context().browser()!.newPage();
 
     await guestPage.goto(
         new URL(`/lists/favorites?url=${encodeURIComponent(bob.listUrl)}&sharing=true`, page.url()).href,
     );
     await see(guestPage, 'The Substance');
-    await see(guestPage, 'This list was created by someone else');
+    await see(guestPage, 'Created by Bob Marley');
     await expect(guestPage.getByRole('heading', { name: 'Favorites', exact: true })).toBeVisible();
     await expect(guestPage.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0);
+
+    await guestPage.goto(new URL(`/profile?webId=${encodeURIComponent(bob.webId)}&sharing=true`, page.url()).href);
+    await see(guestPage, 'Bob Marley');
+    await see(guestPage, 'Favorites');
+    await expect(guestPage.getByRole('button', { name: 'Follow', exact: true })).toBeDisabled();
+    await expect(guestPage.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0);
     await guestPage.close();
+});
+
+test('Follow users and sync follow actions', async ({ page }) => {
+    // Populate Bob's POD with a public list
+    const bob = await asBob(async () => {
+        await solidUpdateDocument(
+            '/profile/card',
+            requiredFixture('/sparql/declare-public-type-index.sparql', {
+                webId: webId(),
+                publicTypeIndex: podUrl('/settings/publicTypeIndex'),
+            }),
+        );
+        await solidCreateDocument(
+            '/settings/publicTypeIndex',
+            requiredFixture('/turtle/discovery-public-type-index.ttl'),
+        );
+        await solidCreateDocument('/lists/favorites', requiredFixture('/turtle/favorites-list.ttl'));
+        await solidMakePublic('/settings/publicTypeIndex');
+        await solidMakePublic('/lists/favorites');
+
+        return { webId: webId() };
+    });
+
+    const registerContainer = interceptRequests(page, 'PATCH', podUrl('/settings/privateTypeIndex'));
+    const followActionRequests = interceptRequests(page, 'PATCH', podUrl('/following/*'));
+
+    // Log in and follow Bob from his profile page
+    await localFirstLogin(page);
+    await page.goto(`/profile?webId=${encodeURIComponent(bob.webId)}`);
+    await waitSync(page);
+    await see(page, 'Bob Marley');
+    await press(page, 'Follow');
+    await expect(page.getByRole('button', { name: 'Following', exact: true })).toBeVisible();
+    await waitSync(page);
+
+    expect(registerContainer.all).toHaveLength(1);
+    expect(registerContainer.nth(1)?.body).toEqualSparql(
+        requiredFixture('/sparql/register-container.sparql', {
+            forClass: 'https://schema.org/FollowAction',
+            container: podUrl('/following/'),
+        }),
+    );
+    expect(followActionRequests.all).toHaveLength(1);
+    expect(followActionRequests.nth(1)?.body).toEqualSparql(
+        requiredFixture('/sparql/create-follow-action.sparql', { followee: bob.webId }),
+    );
+
+    // See Bob's public lists in Discover
+    await press(page, 'Discover');
+    await see(page, 'Lists by people you follow');
+    await see(page, 'Favorites');
+    await expect(page.getByText('1 item')).toBeVisible();
 });
 
 test('Share lists', async ({ page }) => {

@@ -50,13 +50,13 @@
 </template>
 
 <script setup lang="ts">
-import { translate, UI } from '@aerogel/core';
+import { copyToClipboard, translate, UI } from '@aerogel/core';
 
 const columns = ['name', 'imdb', 'date', 'rating'];
 
 async function copyAIInstructions() {
-    await navigator.clipboard.writeText(translate('import.custom.aiInstructionsContent'));
-
-    UI.toast(translate('import.custom.aiInstructionsCopied'));
+    if (await copyToClipboard(translate('import.custom.aiInstructionsContent'))) {
+        UI.toast(translate('import.custom.aiInstructionsCopied'));
+    }
 }
 </script>

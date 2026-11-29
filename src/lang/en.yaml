@@ -22,7 +22,7 @@ welcome:
     title: 'Welcome to Media Kraken!'
     message: |
         I will help you keep track of your movies and TV shows so that you don't miss a beat. Build **your own collection**,
-        create lists, and check out what your friends are watching.
+        create lists, and check out what the people you follow are watching.
 
         Let's get started. Do you have some movies or shows from another service that you'd like to import?
     import: "Yes, I have some content I'd like to import"
@@ -310,7 +310,7 @@ lists:
         loading: 'Loading permissions...'
         visibility: 'Visibility'
         public: 'Public'
-        publicDescription: "Anyone with the link can view this list, and it will appear in your friends' discovery page."
+        publicDescription: 'Anyone with the link can view this list, and it will appear in the Discover page of people who follow you.'
         unlisted: 'Unlisted'
         unlistedDescription: 'Anyone with the link can view this list.'
         private: 'Private'
@@ -489,20 +489,45 @@ cloud:
 
 discover:
     title: 'Discover'
-    friendsLists: 'Lists by friends'
-    guest: 'Connect your account to see the lists that your friends have shared.'
+    followingLists: 'Lists by people you follow'
+    suggestions: 'Want to follow their suggestions?'
+    follow: 'Follow'
+    dismiss: 'Dismiss'
+    guest: 'Connect your account to see the lists that the people you follow have shared.'
     connect: 'Connect'
-    disconnected: 'You need to reconnect to your account to see the lists that your friends have shared.'
+    disconnected: 'You need to reconnect to your account to see the lists that the people you follow have shared.'
     reconnect: 'Reconnect'
-    noFriends: "You haven't added any friends to your profile yet. Once you do, the lists they share will appear here."
-    noLists: "Your friends haven't shared any lists yet."
+    noFollowing: "You're not following anyone yet. Follow people to see the lists they share here."
+    noLists: "The people you follow haven't shared any lists yet."
+
+profile:
+    title: 'Profile'
+    lists: 'Public lists'
+    noLists: "They haven't shared any lists yet."
+    noListsSelf: "You haven't shared any lists yet, you can do that from {lists}."
+    noListsSelfLink: 'your lists page'
+    follow: 'Follow'
+    following: 'Following'
+    followRequiresLogin: 'Log in to Media Kraken to start following people.'
+    unfollow:
+        title: 'Unfollow {name}?'
+        message: 'Are you sure you want to unfollow {name}? Their public lists will no longer appear in your Discover page.'
+        confirm: 'Unfollow'
+    edit:
+        action: 'Edit profile'
+    share:
+        action: 'Share profile'
+        title: 'Share your profile'
+        description: 'Share this link so people can follow you and see your public lists.'
+        copyUrl: 'Copy link'
+        urlCopied: 'Link copied to clipboard'
 
 seedCollection:
     title: 'Kickstart'
     description: |
         Ok, if you really don't know where to start I can help you. I understand how intimidating a blank canvas can be!
 
-        Using the button below, I'll add the top 100 rated movies from IMDb to your collection. But after this, you're not getting any more suggestions from me! Ask your friends for recommendations, and every time that you come across something you like, come back to save it. Never forget a movie again!
+        Using the button below, I'll add the top 100 rated movies from IMDb to your collection. But after this, you're not getting any more suggestions from me! Ask others for recommendations, and every time that you come across something you like, come back to save it. Never forget a movie again!
     submit: 'Add the top 100 rated movies from IMDb to my collection'
     seeding: 'Seeding collection...'
 

@@ -5,7 +5,7 @@ import { arrayUnique } from '@noeldemartin/utils';
 export default function () {
     return solid({
         onUserProfileLoaded(profile, store) {
-            profile.friends = arrayUnique(
+            profile.knows = arrayUnique(
                 store
                     .statements(profile.webId, 'foaf:knows')
                     .filter((statement) => statement.object.termType === 'NamedNode')
@@ -17,6 +17,6 @@ export default function () {
 
 declare module '@noeldemartin/solid-utils' {
     interface SolidUserProfileBase {
-        friends?: string[];
+        knows?: string[];
     }
 }

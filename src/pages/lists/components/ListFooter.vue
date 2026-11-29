@@ -4,14 +4,19 @@
         class="mt-8 flex items-center gap-2 border-t border-gray-200 pt-4 text-sm text-gray-500 dark:border-white/10 dark:text-gray-400"
     >
         <template v-if="owner">
-            <a :href="owner.webId" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="shrink-0">
+            <RouterLink
+                :to="{ name: 'profile', query: { webId: owner.webId } }"
+                tabindex="-1"
+                aria-hidden="true"
+                class="shrink-0"
+            >
                 <SolidAvatar :user="owner" class="size-8" />
-            </a>
+            </RouterLink>
             <i18n-t keypath="lists.createdBy" tag="span" scope="global">
                 <template #name>
-                    <a :href="owner.webId" target="_blank" rel="noopener" class="hover:underline">
+                    <RouterLink :to="{ name: 'profile', query: { webId: owner.webId } }" class="hover:underline">
                         {{ userDisplayName(owner) }}
-                    </a>
+                    </RouterLink>
                 </template>
             </i18n-t>
         </template>

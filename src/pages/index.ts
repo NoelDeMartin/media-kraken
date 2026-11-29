@@ -1,18 +1,20 @@
 import { translate } from '@aerogel/core';
-import routing, { defineRouteBindings, defineRoutes } from '@aerogel/plugin-routing';
+import routing, { Router, defineRouteBindings, defineRoutes } from '@aerogel/plugin-routing';
+import { Solid, userDisplayName } from '@aerogel/plugin-solid';
 import type { RouteLocationNormalizedLoaded } from 'vue-router';
 
 import List from '@/models/List';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
 
-import Discover from './Discover.vue';
+import DiscoverIndex from './discover/Index.vue';
 import Home from './Home.vue';
 import ListsIndex from './lists/Index.vue';
 import ListsNotFound from './lists/NotFound.vue';
 import ListsShow from './lists/Show.vue';
 import MoviesIndex from './movies/Index.vue';
 import MoviesShow from './movies/Show.vue';
+import Profile from './Profile.vue';
 import ShowsIndex from './shows/Index.vue';
 import ShowsShow from './shows/Show.vue';
 import StatsIndex from './stats/Index.vue';
@@ -74,8 +76,28 @@ const routes = defineRoutes([
     {
         name: 'discover',
         path: '/discover',
-        component: Discover,
+        component: DiscoverIndex,
         title: () => translate('discover.title'),
+    },
+    {
+        name: 'profile',
+        path: '/profile',
+        component: Profile,
+        title: () => {
+            const queryWebId = Router.currentRoute.value?.query.webId;
+            const webId = (typeof queryWebId === 'string' && queryWebId) || Solid.user?.webId;
+
+            if (!webId) {
+                return translate('profile.title');
+            }
+
+            const profile = webId === Solid.user?.webId ? Solid.user : Solid.profiles[webId];
+
+            return profile ? userDisplayName(profile) : translate('profile.title');
+        },
+        meta: {
+            showHeader: (route) => route.query.sharing !== 'true',
+        },
     },
 ]);
 

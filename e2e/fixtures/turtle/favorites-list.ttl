@@ -5,6 +5,7 @@
 <#it>
     a schema:ItemList ;
     schema:name "Favorites" ;
+    schema:owner <../profile/card#me> ;
     schema:itemListElement <#the-substance> .
 
 <#it-metadata>

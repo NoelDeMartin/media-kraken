@@ -4,8 +4,7 @@ import { date, url } from 'zod';
 export default defineSchema({
     rdfContext: 'https://schema.org/',
     rdfClass: 'WatchAction',
-    timestamps: false,
-    tombstone: true,
+    immutable: true,
     fields: {
         episodeUrl: url().rdfProperty('object'),
         date: date().rdfProperty('endTime').optional(),

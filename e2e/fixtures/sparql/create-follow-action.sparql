@@ -1,0 +1,8 @@
+INSERT DATA {
+    @prefix schema: <https://schema.org/> .
+
+    <#it>
+        a schema:FollowAction ;
+        schema:followee <{{ followee }}> ;
+        schema:about schema:Movie, schema:TVSeries .
+}

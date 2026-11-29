@@ -1,4 +1,4 @@
-import { getTrackedModels, loadTrackedModels, resetReactiveState, trackModels } from '@aerogel/reactivity';
+import { getTrackedModels, loadTrackedModels, trackModels } from '@aerogel/reactivity';
 import { required } from '@noeldemartin/utils';
 import { beforeEach, describe, expect, it } from 'vite-plus/test';
 
@@ -14,8 +14,6 @@ describe('Lists service', () => {
     }
 
     beforeEach(async () => {
-        resetReactiveState();
-
         await Lists.launch();
 
         trackModels(Show, { depth: Show.cloud.depth });

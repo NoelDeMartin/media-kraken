@@ -3,10 +3,21 @@
         <SectionTitle :level="1">
             {{ $t('lists.title') }} ({{ sortedLists.length }})
             <template #actions>
-                <Button variant="secondary" @click="create()">
-                    <i-mdi-plus class="size-4" />
-                    {{ $t('lists.create.button') }}
-                </Button>
+                <div class="flex items-center gap-2">
+                    <Button
+                        v-if="$solid.hasLoggedIn()"
+                        variant="ghost"
+                        :title="$t('profile.share.action')"
+                        @click="$ui.modal(ProfileShareModal)"
+                    >
+                        <i-ph-share-network class="size-4" />
+                        <span class="sr-only">{{ $t('profile.share.action') }}</span>
+                    </Button>
+                    <Button variant="secondary" @click="create()">
+                        <i-mdi-plus class="size-4" />
+                        {{ $t('lists.create.button') }}
+                    </Button>
+                </div>
             </template>
         </SectionTitle>
         <div v-if="loading" class="flex items-center justify-center py-16">
@@ -27,8 +38,8 @@ import { Router } from '@aerogel/plugin-routing';
 import { useModels } from '@aerogel/reactivity';
 import { computed } from 'vue';
 
-import { LIST_PREVIEWS } from '@/components/ListCard.vue';
 import ListFormModal from '@/components/modals/ListFormModal.vue';
+import ProfileShareModal from '@/components/modals/ProfileShareModal.vue';
 import { sortByLocale } from '@/lib/media';
 import List from '@/models/List';
 

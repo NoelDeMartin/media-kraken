@@ -139,7 +139,7 @@ describe('Show model', () => {
             expect.arrayContaining(documentUrls.slice(0, 2)),
         );
         expect(updateDocumentSpy.mock.calls[2]?.[0]).toEqual(show.requireDocumentUrl());
-        expect(documentsTypes.map((types) => types.length)).toEqual([2, 1, 2]);
+        expect(documentsTypes.map((types) => types.length)).toEqual([1, 1, 2]);
         expect(new Set(documentsTypes.flat())).toEqual(new Set(['https://vocab.noeldemartin.com/crdt/Tombstone']));
     });
 });

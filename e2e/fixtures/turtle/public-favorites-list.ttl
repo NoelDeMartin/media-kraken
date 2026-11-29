@@ -5,6 +5,7 @@
 <{{ podUrl }}lists/favorites#it>
     a schema:ItemList ;
     schema:name "Favorites" ;
+    schema:owner <{{ podUrl }}profile/card#me> ;
     schema:itemListElement <{{ podUrl }}lists/favorites#the-substance> .
 
 <{{ podUrl }}lists/favorites#it-metadata>
