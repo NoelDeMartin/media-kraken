@@ -52,7 +52,13 @@ test('Update movies with legacy data', async ({ page }) => {
     await waitSync(page);
 
     expect(updateDocument.all).toHaveLength(2);
-    expect(updateDocument.nth(2)?.body).toEqualSparql(requiredFixture('/sparql/watch-legacy-movie.sparql'));
+    expect(updateDocument.nth(2)?.body).toEqualSparql(
+        requiredFixture('/sparql/watch-movie.sparql', {
+            actionHash: '[[watch-action][%uuid%]]',
+            endTime: '[[.*]]',
+            createdAt: '[[createdAt][.*]]',
+        }),
+    );
 
     await see(page, 'Watched');
 });
