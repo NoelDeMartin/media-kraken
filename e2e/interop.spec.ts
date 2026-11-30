@@ -40,7 +40,11 @@ test('Update movies with legacy data', async ({ page }) => {
     await waitSync(page);
 
     expect(updateDocument.all).toHaveLength(1);
-    expect(updateDocument.nth(1)?.body).toEqualSparql(requiredFixture('/sparql/sync-legacy-movie.sparql'));
+    expect(updateDocument.nth(1)?.body).toEqualSparql(
+        requiredFixture('/sparql/sync-legacy-movie.sparql', {
+            description: '[[Set in the 22nd century.*]]',
+        }),
+    );
 
     // Watch movie
     await press(page, 'Open actions menu');
@@ -48,13 +52,7 @@ test('Update movies with legacy data', async ({ page }) => {
     await waitSync(page);
 
     expect(updateDocument.all).toHaveLength(2);
-    expect(updateDocument.nth(2)?.body).toEqualSparql(
-        requiredFixture('/sparql/watch-movie.sparql', {
-            actionHash: '[[watch-action][%uuid%]]',
-            endTime: '[[.*]]',
-            createdAt: '[[createdAt][.*]]',
-        }),
-    );
+    expect(updateDocument.nth(2)?.body).toEqualSparql(requiredFixture('/sparql/watch-legacy-movie.sparql'));
 
     await see(page, 'Watched');
 });

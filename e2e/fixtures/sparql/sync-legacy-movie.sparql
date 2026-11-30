@@ -15,7 +15,7 @@ INSERT DATA {
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
     <#it>
-        schema:description "[[.*]]" ;
+        schema:description "{{ description ?? '[[.*]]' }}" ;
         schema:image <https://image.tmdb.org/t/p/w500/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg> ;
         schema:datePublished "1999-03-31T00:00:00.000Z"^^xsd:dateTime ;
         schema:sameAs <https://www.imdb.com/title/tt0133093>, <https://www.themoviedb.org/movie/603> ;
@@ -76,7 +76,7 @@ INSERT DATA {
         crdt:resource <#it> ;
         crdt:date "[[updatedAt][.*]]"^^xsd:dateTime ;
         crdt:property schema:description ;
-        crdt:value "[[.*]]" .
+        crdt:value "{{ description ?? '[[.*]]' }}" .
 
     <#it-operation-[[update-2][.*]]>
         a crdt:SetPropertyOperation ;
