@@ -8,10 +8,26 @@
             :key="item.model.url"
             class="before:text-primary-600 flex items-center gap-3 px-2 py-2 [counter-increment:list-items] before:-ml-2 before:w-7 before:shrink-0 before:text-right before:text-lg before:font-semibold before:tabular-nums before:content-[counter(list-items)'.'/''] sm:gap-4 sm:px-3"
         >
-            <ListItemPoster
-                :url="item.resolvedMedia?.posterUrl ?? item.media?.posterUrl"
-                :missing="!item.resolvedMedia && !item.media"
-            />
+            <RouterLink
+                v-if="item.resolvedMedia"
+                :to="item.resolvedMedia.route"
+                tabindex="-1"
+                aria-hidden="true"
+                class="shrink-0"
+            >
+                <ListItemPoster :url="item.resolvedMedia.posterUrl ?? item.media?.posterUrl" />
+            </RouterLink>
+            <button
+                v-else-if="!loading && tmdbId(item)"
+                type="button"
+                tabindex="-1"
+                aria-hidden="true"
+                class="shrink-0 cursor-pointer"
+                @click="viewDetails(item)"
+            >
+                <ListItemPoster :url="item.media?.posterUrl" />
+            </button>
+            <ListItemPoster v-else :url="item.media?.posterUrl" :missing="!item.media" />
             <div v-if="item.resolvedMedia || item.media" class="min-w-0 flex-1">
                 <Link
                     v-if="item.resolvedMedia"
@@ -47,6 +63,16 @@
                     :status="item.resolvedMedia.watchingStatus"
                     class="mt-1 text-xs sm:hidden"
                 />
+                <Button
+                    v-else-if="!loading && tmdbId(item)"
+                    size="small"
+                    variant="secondary"
+                    class="mt-1 sm:hidden"
+                    @click="viewDetails(item)"
+                >
+                    <i-mdi-plus class="size-4" />
+                    {{ $t('lists.addToCollection') }}
+                </Button>
                 <span v-else-if="!loading" class="mt-1 block text-xs text-gray-500 sm:hidden dark:text-gray-400">
                     {{ $t('lists.missingFromCollection') }}
                 </span>
@@ -62,6 +88,16 @@
                 :status="item.resolvedMedia.watchingStatus"
                 class="hidden shrink-0 text-sm sm:flex"
             />
+            <Button
+                v-else-if="!loading && tmdbId(item)"
+                size="small"
+                variant="secondary"
+                class="hidden shrink-0 sm:flex"
+                @click="viewDetails(item)"
+            >
+                <i-mdi-plus class="size-4" />
+                {{ $t('lists.addToCollection') }}
+            </Button>
             <span
                 v-else-if="!loading && item.media"
                 class="hidden shrink-0 text-sm text-gray-500 sm:inline dark:text-gray-400"

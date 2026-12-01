@@ -123,7 +123,6 @@ test('Discover lists from followed users', async ({ page }) => {
     await guestPage.goto(new URL(`/profile?webId=${encodeURIComponent(bob.webId)}&sharing=true`, page.url()).href);
     await see(guestPage, 'Bob Marley');
     await see(guestPage, 'Favorites');
-    await expect(guestPage.getByRole('button', { name: 'Follow', exact: true })).toBeDisabled();
     await expect(guestPage.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0);
     await guestPage.close();
 });

@@ -22,16 +22,22 @@ describe('Discovery', () => {
         SolidFake.rememberProfile(charlie);
     });
 
-    it('gates follow actions on login state', async () => {
-        expect(Discovery.canFollow()).toBe(true);
-
+    it('allows follow and unfollow actions when logged out', async () => {
         // Arrange
         SolidFake.setState({ session: null });
 
-        // Act & Assert
-        expect(Discovery.canFollow()).toBe(false);
-        await expect(Discovery.follow(bob.webId)).rejects.toThrow();
-        await expect(Discovery.unfollow(bob.webId)).rejects.toThrow();
+        // Act - Follow
+        const followAction = await Discovery.follow(bob.webId);
+
+        // Assert - Follow
+        expect(followAction.followee).toEqual(bob.webId);
+        expect(await FollowAction.all()).toHaveLength(1);
+
+        // Act - Unfollow
+        await Discovery.unfollow(bob.webId);
+
+        // Assert - Unfollow
+        expect(await FollowAction.all()).toHaveLength(0);
     });
 
     it('follows and unfollows users without duplicates or self-follows', async () => {

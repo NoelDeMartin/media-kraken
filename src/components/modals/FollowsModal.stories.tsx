@@ -1,0 +1,93 @@
+import { Solid, SolidFake } from '@aerogel/plugin-solid';
+import { ModalStory, modalStoryParameters } from '@aerogel/storybook';
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { mocked, spyOn } from 'storybook/test';
+import { computed, ref } from 'vue';
+
+import { useFollowing } from '@/lib/composition/following';
+import FollowAction from '@/models/FollowAction';
+import Discovery from '@/services/Discovery';
+
+import FollowsModal from './FollowsModal.vue';
+
+type Story = StoryObj<typeof meta>;
+
+type StoryArgs = {
+    state: 'default' | 'loading' | 'empty';
+};
+
+const meta: Meta<StoryArgs> = {
+    title: 'Modals/FollowsModal',
+    component: FollowsModal,
+    tags: ['!autodocs'],
+    parameters: modalStoryParameters,
+    args: {
+        state: 'default',
+    },
+    argTypes: {
+        state: {
+            control: 'select',
+            options: ['default', 'loading', 'empty'],
+        },
+    },
+    beforeEach: ({ args }) => {
+        const alice = SolidFake.fakeProfile('Alice');
+        const initialFollowees = [
+            SolidFake.fakeProfile('Bob Marley'),
+            SolidFake.fakeProfile('Charlie Parker'),
+            SolidFake.fakeProfile('Nina Simone'),
+        ];
+        const diana = SolidFake.fakeProfile('Diana Ross');
+        const allProfiles = [...initialFollowees, diana];
+        const followees = ref<string[]>(args.state === 'empty' ? [] : initialFollowees.map((person) => person.webId));
+
+        SolidFake.setState({
+            session: SolidFake.fakeSession(alice),
+            previousSession: null,
+        });
+
+        const discovery = Discovery.requireInstance();
+        const solid = Solid.requireInstance();
+
+        mocked(useFollowing).mockReturnValue({
+            followees: computed(() => followees.value),
+            loading: ref(args.state === 'loading'),
+            isFollowing: (webId) => followees.value.includes(webId),
+        });
+        spyOn(discovery, 'fetchFollowees').mockImplementation(async (webIds) => {
+            if (args.state === 'loading') {
+                return new Promise(() => {});
+            }
+
+            const targetWebIds = webIds ?? followees.value;
+
+            return allProfiles.filter((person) => targetWebIds.includes(person.webId));
+        });
+        spyOn(solid, 'getUserProfile').mockImplementation(async (webId) => {
+            return allProfiles.find((person) => person.webId === webId) ?? null;
+        });
+        spyOn(discovery, 'follow').mockImplementation(async (webId) => {
+            if (!followees.value.includes(webId)) {
+                followees.value = [...followees.value, webId];
+            }
+
+            return new FollowAction({ followee: webId });
+        });
+        spyOn(discovery, 'unfollow').mockImplementation(async (webId) => {
+            followees.value = followees.value.filter((url) => url !== webId);
+        });
+    },
+    render: () => <ModalStory component={FollowsModal} />,
+};
+
+export const Primary: Story = {};
+
+export const Loading: Story = {
+    args: { state: 'loading' },
+};
+
+export const Empty: Story = {
+    args: { state: 'empty' },
+};
+
+export default meta;

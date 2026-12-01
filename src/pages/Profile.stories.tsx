@@ -49,7 +49,6 @@ const meta: Meta<StoryArgs> = {
 
         const discovery = Discovery.requireInstance();
 
-        spyOn(discovery, 'canFollow').mockReturnValue(args.state !== 'guest');
         mocked(useFollowing).mockReturnValue({
             followees: computed(() => followees.value),
             loading: ref(false),

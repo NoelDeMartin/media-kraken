@@ -1,13 +1,17 @@
 <template>
     <Page>
-        <SectionTitle :level="1" :loading>{{ list.name }}</SectionTitle>
+        <SectionTitle :level="1" :loading>
+            {{ list.name }}
+            <template #actions>
+                <ListAuthor :list fallback />
+            </template>
+        </SectionTitle>
         <Markdown
             v-if="list.description"
             :text="list.description"
             class="mt-2 max-w-none wrap-break-word text-gray-700 dark:text-gray-300"
         />
         <ListForeignItems class="mt-4" :items :loading />
-        <ListFooter :list fallback />
     </Page>
 </template>
 

@@ -21,10 +21,17 @@
             @drop.prevent="drop(item)"
             @dragend="stopDragging()"
         >
-            <ListItemPoster
-                :url="item.resolvedMedia?.posterUrl ?? item.media?.posterUrl"
-                :missing="!item.resolvedMedia && !item.media"
-            />
+            <RouterLink
+                v-if="item.resolvedMedia"
+                :to="item.resolvedMedia.route"
+                tabindex="-1"
+                aria-hidden="true"
+                draggable="false"
+                class="shrink-0"
+            >
+                <ListItemPoster :url="item.resolvedMedia.posterUrl ?? item.media?.posterUrl" />
+            </RouterLink>
+            <ListItemPoster v-else :url="item.media?.posterUrl" :missing="!item.media" />
             <div v-if="item.resolvedMedia || item.media" class="min-w-0 flex-1">
                 <Link
                     v-if="item.resolvedMedia"

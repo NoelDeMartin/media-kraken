@@ -16,7 +16,7 @@ import Discover from './Index.vue';
 type Story = StoryObj<typeof meta>;
 
 type StoryArgs = {
-    state: 'lists' | 'loading' | 'noLists' | 'noFollowing' | 'guest' | 'disconnected';
+    state: 'lists' | 'loading' | 'noLists' | 'noFollowing';
 };
 
 const meta: Meta<StoryArgs> = {
@@ -30,7 +30,7 @@ const meta: Meta<StoryArgs> = {
     argTypes: {
         state: {
             control: 'select',
-            options: ['lists', 'loading', 'noLists', 'noFollowing', 'guest', 'disconnected'],
+            options: ['lists', 'loading', 'noLists', 'noFollowing'],
         },
     },
     beforeEach: ({ args }) => {
@@ -46,11 +46,8 @@ const meta: Meta<StoryArgs> = {
         const dismissed = ref(false);
 
         SolidFake.setState({
-            session: ['guest', 'disconnected'].includes(args.state) ? null : SolidFake.fakeSession(alice),
-            previousSession:
-                args.state === 'guest'
-                    ? null
-                    : { profile: alice, loginUrl: alice.webId, authenticator: 'inrupt', error: null },
+            session: SolidFake.fakeSession(alice),
+            previousSession: { profile: alice, loginUrl: alice.webId, authenticator: 'inrupt', error: null },
         });
 
         const discovery = Discovery.requireInstance();
@@ -71,12 +68,7 @@ const meta: Meta<StoryArgs> = {
             return allProfiles.filter((person) => targetWebIds.includes(person.webId));
         });
         spyOn(discovery, 'fetchSuggestions').mockImplementation(async () => {
-            if (
-                dismissed.value ||
-                args.state === 'loading' ||
-                args.state === 'guest' ||
-                args.state === 'disconnected'
-            ) {
+            if (dismissed.value || args.state === 'loading') {
                 return [];
             }
 
@@ -117,14 +109,6 @@ export const NoLists: Story = {
 
 export const NoFollowing: Story = {
     args: { state: 'noFollowing' },
-};
-
-export const Guest: Story = {
-    args: { state: 'guest' },
-};
-
-export const Disconnected: Story = {
-    args: { state: 'disconnected' },
 };
 
 export default meta;

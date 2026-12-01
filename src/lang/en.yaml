@@ -266,6 +266,7 @@ lists:
     createdBy: 'Created by {name}'
     externalSites: 'External sites for {name}'
     missingFromCollection: 'Missing from collection'
+    addToCollection: 'Add to your collection'
     itemsCount: 'No items|1 item|{count} items'
     name: 'Name'
     namePlaceholder: 'e.g. Top 10 Movies'
@@ -493,12 +494,21 @@ discover:
     suggestions: 'Want to follow their suggestions?'
     follow: 'Follow'
     dismiss: 'Dismiss'
-    guest: 'Connect your account to see the lists that the people you follow have shared.'
-    connect: 'Connect'
-    disconnected: 'You need to reconnect to your account to see the lists that the people you follow have shared.'
-    reconnect: 'Reconnect'
     noFollowing: "You're not following anyone yet. Follow people to see the lists they share here."
     noLists: "The people you follow haven't shared any lists yet."
+    useMediaKraken: 'Create your collection with Media Kraken'
+    manageFollows:
+        action: 'Manage follows'
+        title: 'Manage follows'
+        empty: "You're not following anyone yet."
+        webId: 'WebID'
+        webIdPlaceholder: 'https://example.com/profile/card#me'
+        add: 'Follow'
+        unfollow: 'Unfollow'
+        invalidWebId: 'Please enter a valid WebID URL.'
+        cannotFollowSelf: 'You cannot follow yourself.'
+        alreadyFollowing: 'You are already following this person.'
+        profileNotFound: 'Could not load a Solid profile from that WebID.'
 
 profile:
     title: 'Profile'
@@ -508,7 +518,6 @@ profile:
     noListsSelfLink: 'your lists page'
     follow: 'Follow'
     following: 'Following'
-    followRequiresLogin: 'Log in to Media Kraken to start following people.'
     unfollow:
         title: 'Unfollow {name}?'
         message: 'Are you sure you want to unfollow {name}? Their public lists will no longer appear in your Discover page.'

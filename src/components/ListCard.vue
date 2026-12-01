@@ -1,6 +1,6 @@
 <template>
     <article
-        class="group rounded-card bg-surface relative isolate flex flex-col overflow-hidden border border-slate-200 shadow-sm dark:border-white/10"
+        class="rounded-card bg-surface relative isolate flex flex-col overflow-hidden border border-slate-200 shadow-sm dark:border-white/10"
     >
         <div class="grid aspect-4/3 grid-cols-4 gap-px bg-slate-100 dark:bg-white/5" aria-hidden="true">
             <MediaImage
@@ -20,28 +20,36 @@
             <div class="flex min-w-0 flex-1 flex-col gap-0.5">
                 <h2 class="text-primary-text truncate font-medium">
                     <RouterLink
-                        :to="list.route"
-                        class="focus-visible:ring-focus focus-visible:ring-offset-background after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2"
+                        :to="sharing ? list.shareRoute : list.route"
+                        class="group focus-visible:ring-focus focus-visible:ring-offset-background after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2"
                     >
                         {{ list.name }}
+                        <span
+                            aria-hidden="true"
+                            class="pointer-events-none absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        />
                     </RouterLink>
                 </h2>
                 <p class="text-xs text-gray-500 dark:text-gray-400">
                     {{ $t('lists.itemsCount', { count: list.itemUrls.length }) }}
                 </p>
             </div>
-            <SolidAvatar
+            <RouterLink
                 v-if="owner"
-                :user="owner"
-                role="img"
+                :to="{
+                    name: 'profile',
+                    query: {
+                        webId: owner.webId,
+                        ...(sharing ? { sharing: 'true' } : {}),
+                    },
+                }"
                 :title="ownerLabel"
-                :aria-label="ownerLabel"
-                class="size-8 shrink-0"
-            />
+                class="focus-visible:ring-focus relative z-10 shrink-0 rounded-full transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:outline-none"
+            >
+                <SolidAvatar :user="owner" aria-hidden="true" class="size-8" />
+                <span class="sr-only">{{ ownerLabel }}</span>
+            </RouterLink>
         </div>
-        <div
-            class="pointer-events-none absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
     </article>
 </template>
 
@@ -64,10 +72,12 @@ const {
     list: listProp,
     owner,
     showVisibility,
+    sharing,
 } = defineProps<{
     list: List;
     owner?: SolidUserProfile;
     showVisibility?: boolean;
+    sharing?: boolean;
 }>();
 const list = computedModel(() => listProp);
 const ownerLabel = computed(() => owner && translate('lists.by', { name: userDisplayName(owner) }));

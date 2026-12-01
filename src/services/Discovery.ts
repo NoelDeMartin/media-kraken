@@ -14,10 +14,6 @@ import Show from '@/models/Show';
 import Service from './Discovery.state';
 
 export class DiscoveryService extends Service {
-    public canFollow(): boolean {
-        return Solid.isLoggedIn();
-    }
-
     public isMediaFollow(action: FollowAction): boolean {
         const mediaClasses = this.getMediaClasses();
 
@@ -25,10 +21,6 @@ export class DiscoveryService extends Service {
     }
 
     public async follow(webId: string): Promise<FollowAction> {
-        if (!this.canFollow()) {
-            throw new Error('You must be logged in to follow users.');
-        }
-
         if (webId === Solid.user?.webId) {
             throw new Error('You cannot follow yourself.');
         }
@@ -43,10 +35,6 @@ export class DiscoveryService extends Service {
     }
 
     public async unfollow(webId: string): Promise<void> {
-        if (!this.canFollow()) {
-            throw new Error('You must be logged in to unfollow users.');
-        }
-
         const actions = (await this.fetchMediaFollows()).filter((action) => action.followee === webId);
 
         await Promise.all(actions.map((action) => action.delete()));

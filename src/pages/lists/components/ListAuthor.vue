@@ -1,20 +1,12 @@
 <template>
-    <footer
-        v-if="owner || (loaded && fallback)"
-        class="mt-8 flex items-center gap-2 border-t border-gray-200 pt-4 text-sm text-gray-500 dark:border-white/10 dark:text-gray-400"
-    >
+    <div v-if="owner || (loaded && fallback)" class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
         <template v-if="owner">
-            <RouterLink
-                :to="{ name: 'profile', query: { webId: owner.webId } }"
-                tabindex="-1"
-                aria-hidden="true"
-                class="shrink-0"
-            >
-                <SolidAvatar :user="owner" class="size-8" />
+            <RouterLink :to="profileRoute" tabindex="-1" aria-hidden="true" class="shrink-0">
+                <SolidAvatar :user="owner" class="size-6" />
             </RouterLink>
             <i18n-t keypath="lists.createdBy" tag="span" scope="global">
                 <template #name>
-                    <RouterLink :to="{ name: 'profile', query: { webId: owner.webId } }" class="hover:underline">
+                    <RouterLink :to="profileRoute" class="hover:underline">
                         {{ userDisplayName(owner) }}
                     </RouterLink>
                 </template>
@@ -24,20 +16,27 @@
             <i-ph-users-three class="size-4 shrink-0" />
             {{ $t('lists.createdBySomeoneElse') }}
         </template>
-    </footer>
+    </div>
 </template>
 
 <script setup lang="ts">
 import { userDisplayName } from '@aerogel/plugin-solid';
 import type { SolidUserProfile } from '@noeldemartin/solid-utils';
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import { fetchListOwner } from '@/lib/sharing';
 import type List from '@/models/List';
 
-const { list } = defineProps<{ list: List; fallback?: boolean }>();
+const { list, sharing } = defineProps<{ list: List; fallback?: boolean; sharing?: boolean }>();
 const owner = ref<SolidUserProfile | null>(null);
 const loaded = ref(false);
+const profileRoute = computed(() => ({
+    name: 'profile',
+    query: {
+        webId: owner.value?.webId,
+        ...(sharing ? { sharing: 'true' } : {}),
+    },
+}));
 
 watch(
     [() => list.owner, () => list.url],

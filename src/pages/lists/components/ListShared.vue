@@ -1,13 +1,20 @@
 <template>
     <Page>
-        <SectionTitle :level="1">{{ list.name }}</SectionTitle>
-        <Markdown
-            v-if="list.description"
-            :text="list.description"
-            class="mt-2 max-w-none wrap-break-word text-gray-700 dark:text-gray-300"
-        />
-        <ListSharedItems class="mt-4" :list :foreign />
-        <ListFooter :list :fallback="foreign" />
+        <div class="flex-1">
+            <SectionTitle :level="1">
+                {{ list.name }}
+                <template #actions>
+                    <ListAuthor :list :fallback="foreign" sharing />
+                </template>
+            </SectionTitle>
+            <Markdown
+                v-if="list.description"
+                :text="list.description"
+                class="mt-2 max-w-none wrap-break-word text-gray-700 dark:text-gray-300"
+            />
+            <ListSharedItems class="mt-4" :list :foreign />
+        </div>
+        <SharingFooter />
     </Page>
 </template>
 

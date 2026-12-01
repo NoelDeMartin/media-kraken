@@ -3,9 +3,20 @@
         <SectionTitle>
             <i-ph-users-three class="size-6" />
             {{ $t('discover.followingLists') }}
+            <template #actions>
+                <Button
+                    variant="secondary"
+                    size="small"
+                    :title="$t('discover.manageFollows.action')"
+                    @click="$ui.modal(FollowsModal)"
+                >
+                    <i-ph-users class="size-4" />
+                    <span class="sr-only sm:not-sr-only">{{ $t('discover.manageFollows.action') }}</span>
+                </Button>
+            </template>
         </SectionTitle>
         <div
-            v-if="(loading || loadingFollowees || !$solid.isLoggedIn()) && followingLists.length === 0"
+            v-if="(loading || loadingFollowees) && followingLists.length === 0"
             class="flex items-center justify-center py-16"
         >
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
@@ -27,6 +38,7 @@ import { isDevelopment } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 import { computed, ref, shallowRef, watch } from 'vue';
 
+import FollowsModal from '@/components/modals/FollowsModal.vue';
 import { useFollowing } from '@/lib/composition/following';
 import { sortByLocale } from '@/lib/media';
 import type List from '@/models/List';
@@ -74,12 +86,6 @@ async function syncFollowingLists(reset: boolean): Promise<void> {
         activeLoads = 0;
         loadedWebIds.clear();
         followingLists.value = [];
-    }
-
-    if (!Solid.isLoggedIn()) {
-        loading.value = false;
-
-        return;
     }
 
     const currentFollowees = new Set(followees.value);
