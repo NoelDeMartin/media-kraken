@@ -1,7 +1,7 @@
 import { renderMarkdownAsText, type RangeSliderValue } from '@aerogel/core';
 import { isNullable, isTruthy, type Nullable } from '@noeldemartin/utils';
 
-import type { QueryFilterFields } from '@/lib/composition/filters';
+import type { QueryFilterFields } from '@/lib/composables/useMediaFilters';
 import { formatCountries, formatGenres, formatLanguages } from '@/lib/formatting';
 import type { GenreKey } from '@/lib/genres';
 import { matchesAny, matchesRange, personFilterKey, toSearchText } from '@/lib/media';

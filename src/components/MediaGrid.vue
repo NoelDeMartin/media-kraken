@@ -18,7 +18,7 @@ import { classes } from '@aerogel/core';
 import { isInstanceOf } from '@noeldemartin/utils';
 import { computed, type HTMLAttributes } from 'vue';
 
-import { useGridAnimations } from '@/lib/composition/grids';
+import { useGridAnimations } from '@/lib/composables/useGridAnimations';
 import { fadeInGridItem, fadeOutGridItem, flyOutGridItem, MEDIA_GRID_CLASSES, mediaGridStyle } from '@/lib/media-grid';
 
 const {

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { countryUrlFromCode } from '@/lib/countries';
 import { minutesToISODuration } from '@/lib/durations';
 import { genreUrl, type KnownGenreName } from '@/lib/genres';
+import { getStatsSnapshot } from '@/lib/snapshot';
 import Movie from '@/models/Movie';
 import type { PersonCredit } from '@/models/Person';
 import Show from '@/models/Show';
@@ -10,7 +11,6 @@ import ShowWatching, { SHOW_WATCHING_STATUSES } from '@/models/ShowWatching';
 import WatchAction, { MOVIE_WATCHING_STATUSES } from '@/models/WatchAction';
 
 import { getAchievementsProgress } from './achievements';
-import { getStatsSnapshot } from './snapshot';
 
 const COUNTRY_CODES = [
     'AR',

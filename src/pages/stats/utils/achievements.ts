@@ -17,8 +17,7 @@ import IconTree from '~icons/ph/tree-evergreen-fill';
 import { formatDuration, formatList, formatNumber } from '@/lib/formatting';
 import { genreKey, type GenreKey } from '@/lib/genres';
 import { personFilterKey } from '@/lib/media';
-
-import { getAllShows, getEpisodesWatched, type MovieSnapshot, type StatsSnapshot } from './snapshot';
+import { getAllShows, getEpisodesWatched, type MovieSnapshot, type StatsSnapshot } from '@/lib/snapshot';
 
 const ACHIEVEMENTS: Achievement[] = [
     { id: 'globetrotter', icon: IconGlobe, target: 25, value: (stats) => stats.countries },

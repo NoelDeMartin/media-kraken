@@ -3,7 +3,7 @@ import { isInstanceOf } from '@noeldemartin/utils';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { defineComponent } from 'vue';
 
-import { useResolvedListItems } from '@/lib/composition/items';
+import { useResolvedListItems } from '@/lib/composables/useResolvedListItems';
 import { attachStubItem, documents } from '@/lib/stubs/lists';
 import List from '@/models/List';
 import Movie from '@/models/Movie';

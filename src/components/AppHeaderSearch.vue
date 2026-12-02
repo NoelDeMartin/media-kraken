@@ -48,7 +48,7 @@ import { nextTick, ref, useTemplateRef, watch } from 'vue';
 
 import MoviePreviewModal from '@/components/modals/MoviePreviewModal.vue';
 import ShowPreviewModal from '@/components/modals/ShowPreviewModal.vue';
-import { useMediaSearch, type SearchResult } from '@/lib/composition/search';
+import { useMediaSearch, type SearchResult } from '@/lib/composables/useMediaSearch';
 
 let refocusButton = false;
 const $triggerRef = useTemplateRef('$triggerRef');

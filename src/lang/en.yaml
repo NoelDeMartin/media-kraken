@@ -491,7 +491,7 @@ cloud:
 discover:
     title: 'Discover'
     followingLists: 'Lists by people you follow'
-    suggestions: 'Want to follow their suggestions?'
+    followSuggestions: 'Want to follow their suggestions?'
     follow: 'Follow'
     dismiss: 'Dismiss'
     noFollowing: "You're not following anyone yet. Follow people to see the lists they share here."
@@ -509,6 +509,37 @@ discover:
         cannotFollowSelf: 'You cannot follow yourself.'
         alreadyFollowing: 'You are already following this person.'
         profileNotFound: 'Could not load a Solid profile from that WebID.'
+    recommendations:
+        title: 'Recommendations'
+        shuffle: 'Shuffle recommendations'
+        filter: 'Filter recommendations by media type'
+        filterByCategory: 'Filter recommendations by category'
+        allCategories: 'All categories'
+        filters:
+            movie: 'Movies'
+            show: 'Shows'
+        empty: 'No recommendations available right now.'
+        showMore: 'Show more'
+        hide: 'Hide'
+        dismiss: "Don't recommend again"
+        inWatchlist: 'In your Watch Later list'
+        sources:
+            genre: 'Based on your genres'
+            people: 'Based on cast & crew'
+            bestRated: 'Based on your ratings'
+            followingLists: 'From people you follow'
+            trending: 'Trending'
+            topRated: 'Top rated'
+        reasons:
+            genre: 'Popular in {genre}, one of your most watched genres'
+            director: 'Directed by {name}, one of your most watched directors'
+            creator: 'Created by {name}, one of your most watched creators'
+            actor: 'Starring {name}, one of your most watched actors'
+            bestRated: 'Recommended because you rated {title} highly'
+            followingLists: 'Appears in 1 list from people you follow|Appears in {count} lists from people you follow'
+            trending: 'Trending this week on TMDB'
+            topRatedMovies: 'One of the top rated movies on TMDB'
+            topRatedShows: 'One of the top rated shows on TMDB'
 
 profile:
     title: 'Profile'

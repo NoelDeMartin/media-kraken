@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-import { useUpcomingEpisodes } from '@/lib/composition/shows';
+import { useUpcomingEpisodes } from '@/lib/composables/useUpcomingEpisodes';
 import Episode from '@/models/Episode';
 import type Show from '@/models/Show';
 

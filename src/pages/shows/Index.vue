@@ -87,7 +87,7 @@ import IconSync from '~icons/mdi/sync';
 
 import ShowsFilterModal from '@/components/modals/ShowsFilterModal.vue';
 import SynchronizeMedia from '@/jobs/SynchronizeMedia';
-import { useMediaFilters } from '@/lib/composition/filters';
+import { useMediaFilters } from '@/lib/composables/useMediaFilters';
 import { toSearchText } from '@/lib/media';
 import {
     createShowSearchEntry,

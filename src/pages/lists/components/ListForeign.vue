@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import { useResolvedListItems } from '@/lib/composition/items';
+import { useResolvedListItems } from '@/lib/composables/useResolvedListItems';
 import type List from '@/models/List';
 
 const { list } = defineProps<{ list: List }>();

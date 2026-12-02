@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import { sampleShow, useSampleCollection } from '@/lib/storybook/collection';
+import { sampleShow } from '@/lib/storybook/collection';
+import { useSampleCollection } from '@/lib/storybook/composables/useSampleCollection';
 
 import ShowSeason from './ShowSeason.vue';
 

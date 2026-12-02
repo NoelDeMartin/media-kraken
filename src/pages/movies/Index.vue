@@ -100,7 +100,7 @@ import IconUpload from '~icons/mdi/upload';
 import MediaImportModal from '@/components/modals/MediaImportModal.vue';
 import MoviesFilterModal from '@/components/modals/MoviesFilterModal.vue';
 import SynchronizeMedia from '@/jobs/SynchronizeMedia';
-import { useMediaFilters } from '@/lib/composition/filters';
+import { useMediaFilters } from '@/lib/composables/useMediaFilters';
 import { toSearchText } from '@/lib/media';
 import {
     createMovieSearchEntry,

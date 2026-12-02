@@ -34,7 +34,7 @@
 <script setup lang="ts" generic="T">
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch, type StyleValue } from 'vue';
 
-import { useGridAnimations } from '@/lib/composition/grids';
+import { useGridAnimations } from '@/lib/composables/useGridAnimations';
 import { fadeInGridItem, fadeOutGridItem, MEDIA_GRID_CLASSES, mediaGridStyle } from '@/lib/media-grid';
 
 const RENDERED_VIEWPORTS_BEYOND_EDGES = 1;
@@ -261,4 +261,6 @@ onUnmounted(() => {
         cancelAnimationFrame(viewportUpdateFrame);
     }
 });
+
+defineExpose({ columns });
 </script>

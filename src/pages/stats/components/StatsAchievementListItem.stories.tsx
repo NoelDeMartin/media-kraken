@@ -1,8 +1,8 @@
 import { required } from '@noeldemartin/utils';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
+import { getStatsSnapshot } from '@/lib/snapshot';
 import { getAchievementsProgress, type AchievementProgress } from '@/pages/stats/utils/achievements';
-import { getStatsSnapshot } from '@/pages/stats/utils/snapshot';
 
 import StatsAchievementListItem from './StatsAchievementListItem.vue';
 

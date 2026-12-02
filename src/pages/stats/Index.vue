@@ -16,25 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import { computedModels, useModels } from '@aerogel/reactivity';
-import { computed } from 'vue';
+import { useStatsSnapshot } from '@/lib/composables/useStatsSnapshot';
 
-import Movie from '@/models/Movie';
-import Show from '@/models/Show';
-import { getStatsSnapshot } from '@/pages/stats/utils/snapshot';
-
-const { models: movies, loading: loadingMovies } = useModels(Movie);
-const { models: shows, loading: loadingShows } = useModels(Show);
-const loading = computed(() => loadingMovies.value || loadingShows.value);
-const snapshot = computedModels(
-    [Movie, Show],
-    () => {
-        if (loading.value) {
-            return null;
-        }
-
-        return getStatsSnapshot(movies.value, shows.value);
-    },
-    { watchComputedAttributes: ['credits', 'watchedEpisodes'], cacheKey: 'stats' },
-);
+const snapshot = useStatsSnapshot();
 </script>

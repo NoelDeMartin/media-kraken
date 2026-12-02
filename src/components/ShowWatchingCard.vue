@@ -59,7 +59,7 @@
 import { DAY_MILLISECONDS } from '@noeldemartin/utils';
 import { computed } from 'vue';
 
-import { useUpcomingEpisodes } from '@/lib/composition/shows';
+import { useUpcomingEpisodes } from '@/lib/composables/useUpcomingEpisodes';
 import { NOW } from '@/lib/time';
 import Episode from '@/models/Episode';
 import type Show from '@/models/Show';

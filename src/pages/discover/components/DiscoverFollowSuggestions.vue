@@ -1,11 +1,11 @@
 <template>
-    <section v-if="visibleSuggestions.length > 0">
+    <section v-if="visibleFollowSuggestions.length > 0">
         <SectionTitle :menu="[{ label: $t('discover.dismiss'), click: () => dismiss() }]">
-            {{ $t('discover.suggestions') }}
+            {{ $t('discover.followSuggestions') }}
         </SectionTitle>
         <MediaGrid class="mt-4 gap-3" item-width="10rem">
             <article
-                v-for="person of visibleSuggestions"
+                v-for="person of visibleFollowSuggestions"
                 :key="person.webId"
                 class="rounded-card bg-surface flex flex-col items-center gap-2.5 border border-slate-200 p-4 text-center shadow-sm dark:border-white/10"
             >
@@ -38,23 +38,23 @@ import { Solid, userDisplayName } from '@aerogel/plugin-solid';
 import type { SolidUserProfile } from '@noeldemartin/solid-utils';
 import { computed, ref, shallowRef, watch } from 'vue';
 
-import { useFollowing } from '@/lib/composition/following';
+import { useFollowing } from '@/lib/composables/useFollowing';
 import Discovery from '@/services/Discovery';
 
 let loadId = 0;
-const suggestions = shallowRef<SolidUserProfile[]>([]);
+const followSuggestions = shallowRef<SolidUserProfile[]>([]);
 const pendingFollows = ref(new Set<string>());
 const { followees } = useFollowing();
-const visibleSuggestions = computed(() =>
-    suggestions.value.filter((person) => !followees.value.includes(person.webId)),
+const visibleFollowSuggestions = computed(() =>
+    followSuggestions.value.filter((person) => !followees.value.includes(person.webId)),
 );
 
-async function loadSuggestions(reset = false): Promise<void> {
+async function loadFollowSuggestions(reset = false): Promise<void> {
     const currentLoadId = ++loadId;
     const isStale = () => currentLoadId !== loadId;
 
     if (reset) {
-        suggestions.value = [];
+        followSuggestions.value = [];
     }
 
     if (!Solid.isLoggedIn()) {
@@ -62,10 +62,10 @@ async function loadSuggestions(reset = false): Promise<void> {
     }
 
     try {
-        const loadedSuggestions = await Discovery.fetchSuggestions();
+        const loadedFollowSuggestions = await Discovery.fetchFollowSuggestions();
 
         if (!isStale()) {
-            suggestions.value = loadedSuggestions;
+            followSuggestions.value = loadedFollowSuggestions;
         }
     } catch (error) {
         if (!isStale()) {
@@ -93,8 +93,8 @@ async function followSuggestion(person: SolidUserProfile): Promise<void> {
 }
 
 function dismiss(): void {
-    Discovery.dismissSuggestions();
-    suggestions.value = [];
+    Discovery.dismissFollowSuggestions();
+    followSuggestions.value = [];
 }
 
 watch(
@@ -102,7 +102,7 @@ watch(
     ([webId, loggedIn], oldValues) => {
         const accountChanged = !oldValues || webId !== oldValues[0] || loggedIn !== oldValues[1];
 
-        void loadSuggestions(accountChanged);
+        void loadFollowSuggestions(accountChanged);
     },
     { immediate: true },
 );

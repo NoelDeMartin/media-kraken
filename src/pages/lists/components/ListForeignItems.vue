@@ -115,7 +115,7 @@ import { computed } from 'vue';
 
 import MoviePreviewModal from '@/components/modals/MoviePreviewModal.vue';
 import ShowPreviewModal from '@/components/modals/ShowPreviewModal.vue';
-import type { ResolvedListItem } from '@/lib/composition/items';
+import type { ResolvedListItem } from '@/lib/composables/useResolvedListItems';
 import { mediaDisplayName } from '@/lib/media';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';

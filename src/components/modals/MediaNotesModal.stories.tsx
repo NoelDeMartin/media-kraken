@@ -1,7 +1,8 @@
 import { ModalStory, modalStoryParameters } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import { sampleMovie, useSampleCollection } from '@/lib/storybook/collection';
+import { sampleMovie } from '@/lib/storybook/collection';
+import { useSampleCollection } from '@/lib/storybook/composables/useSampleCollection';
 
 import MediaNotesModal from './MediaNotesModal.vue';
 

@@ -46,6 +46,20 @@ function handleRequest(url: URL) {
         return fixture(`/tv/${seasonMatch[1]}/season/${seasonMatch[2]}.json`);
     }
 
+    if (
+        url.pathname.startsWith('/3/trending/') ||
+        url.pathname === '/3/movie/top_rated' ||
+        url.pathname === '/3/tv/top_rated' ||
+        url.pathname.startsWith('/3/discover/') ||
+        /^\/3\/(movie|tv)\/\d+\/recommendations$/.test(url.pathname)
+    ) {
+        return JSON.stringify({ results: [], page: 1, total_results: 0, total_pages: 1 });
+    }
+
+    if (/^\/3\/person\/\d+\/(movie|tv)_credits$/.test(url.pathname)) {
+        return JSON.stringify({ cast: [], crew: [] });
+    }
+
     return null;
 }
 

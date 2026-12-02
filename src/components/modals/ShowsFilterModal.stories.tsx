@@ -2,7 +2,7 @@ import { ModalStory, modalStoryParameters } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
 import type { ShowsFilter } from '@/lib/shows';
-import { useSampleCollection } from '@/lib/storybook/collection';
+import { useSampleCollection } from '@/lib/storybook/composables/useSampleCollection';
 
 import ShowsFilterModal from './ShowsFilterModal.vue';
 

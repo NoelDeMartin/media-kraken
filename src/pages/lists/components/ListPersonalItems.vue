@@ -101,7 +101,7 @@ import IconMoveDown from '~icons/mdi/arrow-down';
 import IconMoveUp from '~icons/mdi/arrow-up';
 import IconRemove from '~icons/ph/trash';
 
-import { useResolvedListItems } from '@/lib/composition/items';
+import { useResolvedListItems } from '@/lib/composables/useResolvedListItems';
 import { mediaDisplayName } from '@/lib/media';
 import type List from '@/models/List';
 import type ListItem from '@/models/ListItem';

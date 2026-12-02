@@ -73,7 +73,7 @@ import type { ModelWithUrl } from 'soukai-bis';
 import { computed, ref, shallowRef, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
-import { useFollowing } from '@/lib/composition/following';
+import { useFollowing } from '@/lib/composables/useFollowing';
 import { sortByLocale } from '@/lib/media';
 import type List from '@/models/List';
 import Discovery from '@/services/Discovery';

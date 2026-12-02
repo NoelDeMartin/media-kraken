@@ -1,5 +1,5 @@
 import { Cache, Events, Lang, env } from '@aerogel/core';
-import { arrayFilter, facade, objectFromEntries, tap } from '@noeldemartin/utils';
+import { arrayFilter, facade, objectFromEntries } from '@noeldemartin/utils';
 import { watch } from 'vue';
 import { z } from 'zod';
 
@@ -168,6 +168,98 @@ const FindResponseSchema = z.object({
     person_results: z.array(z.looseObject({})),
 });
 
+const OptionalNullableNumberSchema = z
+    .number()
+    .nullish()
+    .transform((val) => val ?? undefined);
+
+const TMDBResultMetricsSchema = z.object({
+    popularity: OptionalNullableNumberSchema,
+    vote_average: OptionalNullableNumberSchema,
+    vote_count: OptionalNullableNumberSchema,
+    genre_ids: z
+        .array(z.number())
+        .nullish()
+        .transform((val) => val ?? undefined),
+});
+
+const OptionalNullableStringSchema = z
+    .string()
+    .nullish()
+    .transform((val) => val ?? undefined);
+
+const NullableStringSchema = z
+    .string()
+    .nullish()
+    .transform((val) => val ?? null);
+
+const TMDBMovieResultSchema = TMDBMovieSchema.extend({
+    overview: OptionalNullableStringSchema,
+    release_date: OptionalNullableStringSchema,
+    poster_path: NullableStringSchema,
+}).extend(TMDBResultMetricsSchema.shape);
+
+const TMDBShowResultSchema = TMDBShowSchema.extend({
+    overview: OptionalNullableStringSchema,
+    first_air_date: OptionalNullableStringSchema,
+    poster_path: NullableStringSchema,
+    backdrop_path: NullableStringSchema,
+}).extend(TMDBResultMetricsSchema.shape);
+
+const PaginatedMoviesResponseSchema = z.object({
+    page: z.number(),
+    total_results: z.number(),
+    total_pages: z.number(),
+    results: z.array(TMDBMovieResultSchema),
+});
+
+const PaginatedShowsResponseSchema = z.object({
+    page: z.number(),
+    total_results: z.number(),
+    total_pages: z.number(),
+    results: z.array(TMDBShowResultSchema),
+});
+
+const TMDBPersonMovieCastCreditSchema = TMDBMovieResultSchema.extend({
+    character: z.string().nullish(),
+});
+
+const TMDBPersonMovieCrewCreditSchema = TMDBMovieResultSchema.extend({
+    job: z.string().nullish(),
+    department: z.string().nullish(),
+});
+
+const TMDBPersonMovieCreditsSchema = z.object({
+    cast: z.array(TMDBPersonMovieCastCreditSchema).default([]),
+    crew: z.array(TMDBPersonMovieCrewCreditSchema).default([]),
+});
+
+const TMDBPersonShowCastCreditSchema = TMDBShowResultSchema.extend({
+    character: z.string().nullish(),
+    episode_count: z.number().nullish(),
+});
+
+const TMDBPersonShowCrewCreditSchema = TMDBShowResultSchema.extend({
+    job: z.string().nullish(),
+    department: z.string().nullish(),
+    episode_count: z.number().nullish(),
+});
+
+const TMDBPersonShowCreditsSchema = z.object({
+    cast: z.array(TMDBPersonShowCastCreditSchema).default([]),
+    crew: z.array(TMDBPersonShowCrewCreditSchema).default([]),
+});
+
+export interface TMDBDiscoverParams {
+    page?: number;
+    sort_by?: string;
+    with_genres?: string;
+    without_genres?: string;
+    'vote_count.gte'?: number;
+    'vote_average.gte'?: number;
+    [key: string]: string | number | undefined;
+}
+
 export interface TMDBPerson {
     id: number;
     name: string;
@@ -204,6 +296,14 @@ export type TMDBShowWithStaff = Omit<TMDBMediaWithStaff<TMDBShowDetails>, 'creat
     creators?: TMDBPerson[];
 };
 export type TMDBCredits = z.infer<typeof TMDBCreditsSchema>;
+export type TMDBMovieResult = z.infer<typeof TMDBMovieResultSchema>;
+export type TMDBShowResult = z.infer<typeof TMDBShowResultSchema>;
+export type TMDBPersonMovieCastCredit = z.infer<typeof TMDBPersonMovieCastCreditSchema>;
+export type TMDBPersonMovieCrewCredit = z.infer<typeof TMDBPersonMovieCrewCreditSchema>;
+export type TMDBPersonMovieCredits = z.infer<typeof TMDBPersonMovieCreditsSchema>;
+export type TMDBPersonShowCastCredit = z.infer<typeof TMDBPersonShowCastCreditSchema>;
+export type TMDBPersonShowCrewCredit = z.infer<typeof TMDBPersonShowCrewCreditSchema>;
+export type TMDBPersonShowCredits = z.infer<typeof TMDBPersonShowCreditsSchema>;
 
 export class TMDBService extends Service {
     public translateGenre(id: number): string | null {
@@ -290,6 +390,46 @@ export class TMDBService extends Service {
         return this.request(TMDBShowExternalIdsSchema, `tv/${id}/external_ids`);
     }
 
+    public async discoverMovies(params: TMDBDiscoverParams = {}): Promise<TMDBMovieResult[]> {
+        return this.requestResults(PaginatedMoviesResponseSchema, 'discover/movie', params);
+    }
+
+    public async discoverShows(params: TMDBDiscoverParams = {}): Promise<TMDBShowResult[]> {
+        return this.requestResults(PaginatedShowsResponseSchema, 'discover/tv', params);
+    }
+
+    public async getMovieRecommendations(movieId: number, page = 1): Promise<TMDBMovieResult[]> {
+        return this.requestResults(PaginatedMoviesResponseSchema, `movie/${movieId}/recommendations`, { page });
+    }
+
+    public async getShowRecommendations(showId: number, page = 1): Promise<TMDBShowResult[]> {
+        return this.requestResults(PaginatedShowsResponseSchema, `tv/${showId}/recommendations`, { page });
+    }
+
+    public async getPersonMovieCredits(personId: number): Promise<TMDBPersonMovieCredits> {
+        return this.request(TMDBPersonMovieCreditsSchema, `person/${personId}/movie_credits`);
+    }
+
+    public async getPersonShowCredits(personId: number): Promise<TMDBPersonShowCredits> {
+        return this.request(TMDBPersonShowCreditsSchema, `person/${personId}/tv_credits`);
+    }
+
+    public async getTrendingMovies(timeWindow: 'day' | 'week' = 'week'): Promise<TMDBMovieResult[]> {
+        return this.requestResults(PaginatedMoviesResponseSchema, `trending/movie/${timeWindow}`);
+    }
+
+    public async getTrendingShows(timeWindow: 'day' | 'week' = 'week'): Promise<TMDBShowResult[]> {
+        return this.requestResults(PaginatedShowsResponseSchema, `trending/tv/${timeWindow}`);
+    }
+
+    public async getTopRatedMovies(page = 1): Promise<TMDBMovieResult[]> {
+        return this.requestResults(PaginatedMoviesResponseSchema, 'movie/top_rated', { page });
+    }
+
+    public async getTopRatedShows(page = 1): Promise<TMDBShowResult[]> {
+        return this.requestResults(PaginatedShowsResponseSchema, 'tv/top_rated', { page });
+    }
+
     protected override async boot(): Promise<void> {
         await this.watchGenres();
     }
@@ -368,17 +508,12 @@ export class TMDBService extends Service {
     }
 
     private async getLocaleGenreTranslations(locale: string): Promise<Record<number, string>> {
-        const cacheKey = `tmdb-genres-${locale}`;
-        const translations = await Cache.get<Record<number, string>>(cacheKey);
+        return Cache.get(`tmdb-genres-${locale}`, {
+            refresh: async () => {
+                const genres = await this.getGenres(locale);
 
-        if (translations) {
-            return translations;
-        }
-
-        const genres = await this.getGenres(locale);
-
-        return tap(objectFromEntries(genres.map((genre) => [genre.id, genre.name])), async (value) => {
-            await Cache.set(cacheKey, value);
+                return objectFromEntries(genres.map((genre) => [genre.id, genre.name]));
+            },
         });
     }
 
@@ -399,6 +534,32 @@ export class TMDBService extends Service {
                             .filter((name) => name.length > 0) ?? [],
                 })) ?? []
         );
+    }
+
+    private async requestResults<T extends z.ZodType<{ results: unknown[] }>>(
+        schema: T,
+        path: string,
+        parameters?: Record<string, string | number | undefined>,
+    ): Promise<z.infer<T>['results']> {
+        const response = await this.request(schema, path, parameters && this.normalizeParams(parameters));
+
+        return response.results;
+    }
+
+    private normalizeParams(params: Record<string, string | number | undefined>): Record<string, string | number> {
+        const normalized: Record<string, string | number> = {};
+
+        Object.keys(params)
+            .sort()
+            .forEach((key) => {
+                const value = params[key];
+
+                if (value !== undefined) {
+                    normalized[key] = value;
+                }
+            });
+
+        return normalized;
     }
 
     protected async request<T extends z.ZodType>(

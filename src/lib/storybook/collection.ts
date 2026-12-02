@@ -1,15 +1,14 @@
 import { arraySorted, DAY_MILLISECONDS, required } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
-import { onMounted, shallowRef, type Ref } from 'vue';
 
 import movieFixtures from '@/lib/fixtures/tmdb/movies.json';
 import showFixtures from '@/lib/fixtures/tmdb/shows.json';
+import { getStatsSnapshot, type StatsSnapshot } from '@/lib/snapshot';
 import List from '@/models/List';
 import type Movie from '@/models/Movie';
 import type Show from '@/models/Show';
 import type { ShowWatchingStatus } from '@/models/ShowWatching';
 import type { MovieWatchingStatus } from '@/models/WatchAction';
-import { getStatsSnapshot, type StatsSnapshot } from '@/pages/stats/utils/snapshot';
 import Catalog from '@/services/Catalog';
 import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
 
@@ -169,14 +168,6 @@ export async function seedSampleCollection(): Promise<SampleCollection> {
     return { movies, shows, lists };
 }
 
-export function useSampleCollection(): Readonly<Ref<SampleCollection | null>> {
-    const collection = shallowRef<SampleCollection | null>(null);
-
-    onMounted(async () => (collection.value = await seedSampleCollection()));
-
-    return collection;
-}
-
 export function sampleMovie(collection: SampleCollection, title: string): ModelWithUrl<Movie> {
     return required(collection.movies.find((movie) => movie.title === title));
 }
@@ -196,12 +187,4 @@ export async function sampleStatsSnapshot(collection: SampleCollection): Promise
     ]);
 
     return getStatsSnapshot(collection.movies, collection.shows);
-}
-
-export function useSampleStatsSnapshot(): Readonly<Ref<StatsSnapshot | null>> {
-    const snapshot = shallowRef<StatsSnapshot | null>(null);
-
-    onMounted(async () => (snapshot.value = await sampleStatsSnapshot(await seedSampleCollection())));
-
-    return snapshot;
 }

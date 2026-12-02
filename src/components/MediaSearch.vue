@@ -77,7 +77,7 @@
 import { isInstanceOf } from '@noeldemartin/utils';
 import { useTemplateRef } from 'vue';
 
-import type { SearchResult } from '@/lib/composition/search';
+import type { SearchResult } from '@/lib/composables/useMediaSearch';
 import { mediaDisplayName } from '@/lib/media';
 import Movie from '@/models/Movie';
 

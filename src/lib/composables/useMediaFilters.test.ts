@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { parseSort, serializeSort } from './filters';
+import { parseSort, serializeSort } from './useMediaFilters';
 
 describe('filters sorting helpers', () => {
     it('parses sort queries', () => {

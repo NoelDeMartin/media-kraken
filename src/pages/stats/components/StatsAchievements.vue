@@ -23,8 +23,8 @@
 import { computed } from 'vue';
 
 import { formatNumber } from '@/lib/formatting';
+import type { StatsSnapshot } from '@/lib/snapshot';
 import { getAchievementsProgress } from '@/pages/stats/utils/achievements';
-import type { StatsSnapshot } from '@/pages/stats/utils/snapshot';
 
 const { snapshot } = defineProps<{ snapshot: StatsSnapshot }>();
 const achievements = computed(() => getAchievementsProgress(snapshot));

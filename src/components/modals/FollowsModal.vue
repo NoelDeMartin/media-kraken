@@ -68,7 +68,7 @@ import type { SolidUserProfile } from '@noeldemartin/solid-utils';
 import { computed, reactive, ref, watch } from 'vue';
 import { z } from 'zod';
 
-import { useFollowing } from '@/lib/composition/following';
+import { useFollowing } from '@/lib/composables/useFollowing';
 import { sortByLocale } from '@/lib/media';
 import Discovery from '@/services/Discovery';
 

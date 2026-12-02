@@ -55,7 +55,7 @@
 import { isInstanceOf } from '@noeldemartin/utils';
 import { nextTick, onMounted, useTemplateRef } from 'vue';
 
-import { useMediaSearch, type SearchResult } from '@/lib/composition/search';
+import { useMediaSearch, type SearchResult } from '@/lib/composables/useMediaSearch';
 import { mediaDisplayName } from '@/lib/media';
 import Movie from '@/models/Movie';
 import type { TMDBMovie, TMDBShow } from '@/services/TMDB';

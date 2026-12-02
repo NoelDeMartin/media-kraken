@@ -4,7 +4,7 @@ import type { ModelWithUrl } from 'soukai-bis';
 import { mocked, spyOn } from 'storybook/test';
 import { computed, ref } from 'vue';
 
-import { useFollowing } from '@/lib/composition/following';
+import { useFollowing } from '@/lib/composables/useFollowing';
 import PageStory from '@/lib/storybook/PageStory.vue';
 import lists from '@/lib/stubs/solid-lists';
 import FollowAction from '@/models/FollowAction';
@@ -15,34 +15,20 @@ import Discover from './Index.vue';
 
 type Story = StoryObj<typeof meta>;
 
-type StoryArgs = {
-    state: 'lists' | 'loading' | 'noLists' | 'noFollowing';
-};
-
-const meta: Meta<StoryArgs> = {
+const meta: Meta = {
     title: 'Pages/Discover',
     component: Discover,
     tags: ['!autodocs'],
     parameters: { layout: 'fullscreen' },
-    args: {
-        state: 'lists',
-    },
-    argTypes: {
-        state: {
-            control: 'select',
-            options: ['lists', 'loading', 'noLists', 'noFollowing'],
-        },
-    },
-    beforeEach: ({ args }) => {
+    beforeEach: () => {
         const alice = SolidFake.fakeProfile();
         const initialFollowees = [SolidFake.fakeProfile('Bob Marley'), SolidFake.fakeProfile('Charlie Parker')];
-        const diana = SolidFake.fakeProfile('Diana Ross');
-        const nina = SolidFake.fakeProfile('Nina Simone');
-        const miles = SolidFake.fakeProfile('Miles Davis');
-        const allSuggestions = [diana, nina, miles];
-        const followees = ref<string[]>(
-            args.state === 'noFollowing' ? [] : initialFollowees.map((person) => person.webId),
-        );
+        const followSuggestions = [
+            SolidFake.fakeProfile('Diana Ross'),
+            SolidFake.fakeProfile('Nina Simone'),
+            SolidFake.fakeProfile('Miles Davis'),
+        ];
+        const followees = ref<string[]>(initialFollowees.map((person) => person.webId));
         const dismissed = ref(false);
 
         SolidFake.setState({
@@ -52,27 +38,25 @@ const meta: Meta<StoryArgs> = {
 
         const discovery = Discovery.requireInstance();
 
+        discovery.setState({ dismissedRecommendations: [] });
+
         mocked(useFollowing).mockReturnValue({
             followees: computed(() => followees.value),
             loading: ref(false),
             isFollowing: (webId) => followees.value.includes(webId),
         });
         spyOn(discovery, 'fetchFollowees').mockImplementation(async (webIds) => {
-            if (args.state === 'loading') {
-                return new Promise(() => {});
-            }
-
-            const allProfiles = [...initialFollowees, ...allSuggestions];
+            const allProfiles = [...initialFollowees, ...followSuggestions];
             const targetWebIds = webIds ?? followees.value;
 
             return allProfiles.filter((person) => targetWebIds.includes(person.webId));
         });
-        spyOn(discovery, 'fetchSuggestions').mockImplementation(async () => {
-            if (dismissed.value || args.state === 'loading') {
+        spyOn(discovery, 'fetchFollowSuggestions').mockImplementation(async () => {
+            if (dismissed.value) {
                 return [];
             }
 
-            return allSuggestions.filter((person) => !followees.value.includes(person.webId));
+            return followSuggestions.filter((person) => !followees.value.includes(person.webId));
         });
         spyOn(discovery, 'follow').mockImplementation(async (webId) => {
             if (!followees.value.includes(webId)) {
@@ -81,34 +65,34 @@ const meta: Meta<StoryArgs> = {
 
             return new FollowAction({ followee: webId });
         });
-        spyOn(discovery, 'dismissSuggestions').mockImplementation(() => {
+        spyOn(discovery, 'dismissFollowSuggestions').mockImplementation(() => {
             dismissed.value = true;
         });
         spyOn(discovery, 'fetchPublicLists').mockImplementation(async (owner) => {
-            if (args.state === 'noLists') {
-                return [];
-            }
-
             const ownerLists = owner === initialFollowees[0] ? lists.all.slice(0, 3) : lists.all.slice(3);
 
             return ownerLists as ModelWithUrl<List>[];
         });
     },
+};
+
+export const Default: Story = {
+    render: () => <PageStory route={{ name: 'discover' }} />,
+};
+
+export const EmptyCollection: Story = {
+    beforeEach: () => {
+        const discovery = Discovery.requireInstance();
+
+        mocked(useFollowing).mockReturnValue({
+            followees: computed(() => []),
+            loading: ref(false),
+            isFollowing: () => false,
+        });
+        spyOn(discovery, 'fetchFollowees').mockResolvedValue([]);
+        spyOn(discovery, 'fetchFollowSuggestions').mockResolvedValue([]);
+    },
     render: () => <PageStory route={{ name: 'discover' }} empty />,
-};
-
-export const Default: Story = {};
-
-export const Loading: Story = {
-    args: { state: 'loading' },
-};
-
-export const NoLists: Story = {
-    args: { state: 'noLists' },
-};
-
-export const NoFollowing: Story = {
-    args: { state: 'noFollowing' },
 };
 
 export default meta;

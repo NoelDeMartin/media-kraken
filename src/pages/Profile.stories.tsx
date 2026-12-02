@@ -4,7 +4,7 @@ import type { ModelWithUrl } from 'soukai-bis';
 import { mocked, spyOn } from 'storybook/test';
 import { computed, ref } from 'vue';
 
-import { useFollowing } from '@/lib/composition/following';
+import { useFollowing } from '@/lib/composables/useFollowing';
 import PageStory from '@/lib/storybook/PageStory.vue';
 import lists from '@/lib/stubs/solid-lists';
 import FollowAction from '@/models/FollowAction';

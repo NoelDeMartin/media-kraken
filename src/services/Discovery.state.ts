@@ -2,8 +2,9 @@ import { defineServiceState } from '@aerogel/core';
 
 export default defineServiceState({
     name: 'discovery',
-    persist: ['suggestionsDismissed'],
+    persist: ['followSuggestionsDismissed', 'dismissedRecommendations'],
     initialState: () => ({
-        suggestionsDismissed: false,
+        followSuggestionsDismissed: false,
+        dismissedRecommendations: [] as string[],
     }),
 });

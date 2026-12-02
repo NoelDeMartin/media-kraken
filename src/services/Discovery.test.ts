@@ -2,7 +2,7 @@ import { Events } from '@aerogel/core';
 import { Solid, SolidFake } from '@aerogel/plugin-solid';
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
-import { useFollowing } from '@/lib/composition/following';
+import { useFollowing } from '@/lib/composables/useFollowing';
 import FollowAction from '@/models/FollowAction';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
@@ -115,7 +115,7 @@ describe('Discovery', () => {
         await FollowAction.create({ followee: charlie.webId, about: ['https://schema.org/Recipe'] });
 
         // Assert - Suggestions
-        expect(await Discovery.fetchSuggestions()).toEqual([bob, charlie]);
+        expect(await Discovery.fetchFollowSuggestions()).toEqual([bob, charlie]);
 
         // Act - Follow
         const mediaFollow = await Discovery.follow(bob.webId);
@@ -136,7 +136,7 @@ describe('Discovery', () => {
         await Discovery.follow(bob.webId);
 
         // Act
-        const suggestions = await Discovery.fetchSuggestions();
+        const suggestions = await Discovery.fetchFollowSuggestions();
 
         // Assert
         expect(suggestions).toEqual([charlie]);
@@ -147,24 +147,43 @@ describe('Discovery', () => {
         await Discovery.launch();
 
         // Act
-        Discovery.dismissSuggestions();
-        Discovery.dismissSuggestions();
+        Discovery.dismissFollowSuggestions();
+        Discovery.dismissFollowSuggestions();
 
         // Assert
-        expect(Discovery.suggestionsDismissed).toBe(true);
-        expect(await Discovery.fetchSuggestions()).toEqual([]);
+        expect(Discovery.followSuggestionsDismissed).toBe(true);
+        expect(await Discovery.fetchFollowSuggestions()).toEqual([]);
 
         // Act - Logout
         await Events.emit('auth:logout');
 
         // Assert - Reset
-        expect(Discovery.suggestionsDismissed).toBe(false);
-        expect(await Discovery.fetchSuggestions()).toEqual([bob, charlie]);
+        expect(Discovery.followSuggestionsDismissed).toBe(false);
+        expect(await Discovery.fetchFollowSuggestions()).toEqual([bob, charlie]);
     });
 
     it('returns non-excluded knows as suggestions', async () => {
-        const suggestions = await Discovery.fetchSuggestions();
+        const suggestions = await Discovery.fetchFollowSuggestions();
 
         expect(suggestions).toEqual([bob, charlie]);
+    });
+
+    it('deduplicates dismissed recommendations and resets on logout', async () => {
+        // Arrange
+        await Discovery.launch();
+
+        // Act
+        Discovery.dismissRecommendation('tmdb:movie:1');
+        Discovery.dismissRecommendation('tmdb:movie:1');
+        Discovery.dismissRecommendation('tmdb:tv:2');
+
+        // Assert
+        expect(Discovery.dismissedRecommendations).toEqual(['tmdb:movie:1', 'tmdb:tv:2']);
+
+        // Act - Logout
+        await Events.emit('auth:logout');
+
+        // Assert - Reset
+        expect(Discovery.dismissedRecommendations).toEqual([]);
     });
 });

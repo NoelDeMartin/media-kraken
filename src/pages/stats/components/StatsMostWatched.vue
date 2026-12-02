@@ -30,8 +30,8 @@ import { translate } from '@aerogel/core';
 import { computed, ref } from 'vue';
 
 import { formatCountry, formatGenre, formatLanguage, formatNumber } from '@/lib/formatting';
-import { MediaTypes } from '@/pages/stats/utils/snapshot';
-import type { StatsSnapshot, MediaType, MediaStatsEntry, ChartEntry } from '@/pages/stats/utils/snapshot';
+import { MediaTypes } from '@/lib/snapshot';
+import type { StatsSnapshot, MediaType, MediaStatsEntry, ChartEntry } from '@/lib/snapshot';
 
 const TOP_LIMIT = 10;
 

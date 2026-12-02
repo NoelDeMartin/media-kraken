@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { mocked, spyOn } from 'storybook/test';
 import { computed, ref } from 'vue';
 
-import { useFollowing } from '@/lib/composition/following';
+import { useFollowing } from '@/lib/composables/useFollowing';
 import FollowAction from '@/models/FollowAction';
 import Discovery from '@/services/Discovery';
 

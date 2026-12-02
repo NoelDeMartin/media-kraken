@@ -6,6 +6,27 @@ import { arrayFilter, arrayUnique, facade } from '@noeldemartin/utils';
 import { TypeIndex, remote } from 'soukai-bis';
 import type { ModelWithUrl } from 'soukai-bis';
 
+import {
+    buildCollectionLookup,
+    createRecommendationContext,
+    deduplicateById,
+    findPendingMedia,
+    isEligibleRecommendation,
+    resolveAllSettled,
+    shuffle,
+} from '@/lib/recommendations/helpers';
+import type RecommendationSource from '@/lib/recommendations/RecommendationSource';
+import BestRatedRecommendations from '@/lib/recommendations/sources/BestRatedRecommendations';
+import FollowingListsRecommendations from '@/lib/recommendations/sources/FollowingListsRecommendations';
+import GenreRecommendations from '@/lib/recommendations/sources/GenreRecommendations';
+import PeopleRecommendations from '@/lib/recommendations/sources/PeopleRecommendations';
+import TopRatedRecommendations from '@/lib/recommendations/sources/TopRatedRecommendations';
+import TrendingRecommendations from '@/lib/recommendations/sources/TrendingRecommendations';
+import type {
+    GenerateRecommendationsOptions,
+    Recommendation,
+    RecommendationMediaType,
+} from '@/lib/recommendations/types';
 import FollowAction from '@/models/FollowAction';
 import List from '@/models/List';
 import Movie from '@/models/Movie';
@@ -14,6 +35,15 @@ import Show from '@/models/Show';
 import Service from './Discovery.state';
 
 export class DiscoveryService extends Service {
+    public readonly recommendationSources: readonly RecommendationSource[] = [
+        new GenreRecommendations(),
+        new PeopleRecommendations(),
+        new BestRatedRecommendations(),
+        new FollowingListsRecommendations(),
+        new TrendingRecommendations(),
+        new TopRatedRecommendations(),
+    ];
+
     public isMediaFollow(action: FollowAction): boolean {
         const mediaClasses = this.getMediaClasses();
 
@@ -48,8 +78,8 @@ export class DiscoveryService extends Service {
         return this.fetchShallowProfiles(followeeUrls);
     }
 
-    public async fetchSuggestions(): Promise<SolidUserProfile[]> {
-        if (this.suggestionsDismissed) {
+    public async fetchFollowSuggestions(): Promise<SolidUserProfile[]> {
+        if (this.followSuggestionsDismissed) {
             return [];
         }
 
@@ -60,13 +90,21 @@ export class DiscoveryService extends Service {
             ...(Solid.user?.webId ? [Solid.user.webId] : []),
             ...actions.map((action) => action.followee),
         ]);
-        const suggestionUrls = (Solid.user?.knows ?? []).filter((webId) => !excluded.has(webId));
+        const followSuggestionUrls = (Solid.user?.knows ?? []).filter((webId) => !excluded.has(webId));
 
-        return this.fetchShallowProfiles(suggestionUrls);
+        return this.fetchShallowProfiles(followSuggestionUrls);
     }
 
-    public dismissSuggestions(): void {
-        this.suggestionsDismissed = true;
+    public dismissFollowSuggestions(): void {
+        this.followSuggestionsDismissed = true;
+    }
+
+    public dismissRecommendation(id: string): void {
+        if (this.dismissedRecommendations.includes(id)) {
+            return;
+        }
+
+        this.dismissedRecommendations = [...this.dismissedRecommendations, id];
     }
 
     public async fetchPublicLists(user: SolidUserProfile): Promise<ModelWithUrl<List>[]> {
@@ -76,10 +114,91 @@ export class DiscoveryService extends Service {
         return arrayFilter(lists);
     }
 
+    public mergeRecommendations(sourceResults: Recommendation[][]): Recommendation[] {
+        const mergedById = new Map<string, Recommendation>();
+
+        for (const sourceItems of sourceResults) {
+            for (const item of sourceItems) {
+                const existing = mergedById.get(item.id);
+
+                if (!existing) {
+                    mergedById.set(item.id, {
+                        ...item,
+                        badges: item.badges.slice(),
+                    });
+                    continue;
+                }
+
+                for (const badge of item.badges) {
+                    if (!existing.badges.some((current) => current.source === badge.source)) {
+                        existing.badges.push(badge);
+                    }
+                }
+
+                existing.tmdbMedia ??= item.tmdbMedia;
+                existing.posterUrl ||= item.posterUrl;
+                existing.pendingMedia ??= item.pendingMedia;
+                existing.listMedia ??= item.listMedia;
+            }
+        }
+
+        return Array.from(mergedById.values());
+    }
+
+    public reconcileRecommendations(
+        recommendations: Recommendation[],
+        movies: Movie[],
+        shows: Show[],
+        mediaType: RecommendationMediaType,
+        dismissedIds: Iterable<string> = this.dismissedRecommendations,
+    ): Recommendation[] {
+        const dismissed = new Set(dismissedIds);
+        const { excludedIds, pendingById } = buildCollectionLookup(movies, shows, mediaType);
+        const result: Recommendation[] = [];
+
+        for (const recommendation of recommendations) {
+            if (
+                recommendation.mediaType !== mediaType ||
+                !isEligibleRecommendation(recommendation, { dismissedIds: dismissed, excludedIds })
+            ) {
+                continue;
+            }
+
+            const pendingMedia =
+                pendingById.get(recommendation.id) ??
+                (recommendation.listMedia ? findPendingMedia(recommendation.listMedia, pendingById) : undefined);
+
+            result.push(
+                pendingMedia === recommendation.pendingMedia ? recommendation : { ...recommendation, pendingMedia },
+            );
+        }
+
+        return result;
+    }
+
+    public async generateRecommendations(options: GenerateRecommendationsOptions): Promise<Recommendation[]> {
+        const context = createRecommendationContext(options);
+        const eligibleSources = this.recommendationSources.filter((source) => source.isEligible(context));
+
+        const sourceResults = await resolveAllSettled(
+            eligibleSources.map(async (source) => {
+                const recommendations = await source.fetchRecommendations(context);
+
+                return deduplicateById(
+                    recommendations.filter((recommendation) => isEligibleRecommendation(recommendation, context)),
+                );
+            }),
+        );
+
+        return shuffle(this.mergeRecommendations(sourceResults), context.random);
+    }
+
     protected override async boot(): Promise<void> {
         await super.boot();
 
-        Events.on('auth:logout', () => this.setState({ suggestionsDismissed: false }));
+        Events.on('auth:logout', () =>
+            this.setState({ followSuggestionsDismissed: false, dismissedRecommendations: [] }),
+        );
     }
 
     private getMediaClasses(): string[] {

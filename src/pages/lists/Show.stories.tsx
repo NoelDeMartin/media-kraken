@@ -5,7 +5,7 @@ import { remote } from 'soukai-bis';
 import { mocked } from 'storybook/test';
 import { computed } from 'vue';
 
-import { useResolvedListItems } from '@/lib/composition/items';
+import { useResolvedListItems } from '@/lib/composables/useResolvedListItems';
 import { sampleList, sampleMovie, sampleShow, type SampleCollection } from '@/lib/storybook/collection';
 import PageStory from '@/lib/storybook/PageStory.vue';
 import List from '@/models/List';

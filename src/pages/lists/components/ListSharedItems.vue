@@ -42,7 +42,7 @@
 import { arrayUnique, isInstanceOf } from '@noeldemartin/utils';
 import { computed } from 'vue';
 
-import { useResolvedListItems } from '@/lib/composition/items';
+import { useResolvedListItems } from '@/lib/composables/useResolvedListItems';
 import { mediaDisplayName } from '@/lib/media';
 import type List from '@/models/List';
 import Movie from '@/models/Movie';

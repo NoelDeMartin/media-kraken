@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import { useSampleStatsSnapshot } from '@/lib/storybook/collection';
-import { getStatsSnapshot } from '@/pages/stats/utils/snapshot';
+import { getStatsSnapshot } from '@/lib/snapshot';
+import { useSampleStatsSnapshot } from '@/lib/storybook/composables/useSampleStatsSnapshot';
 
 import StatsMostWatched from './StatsMostWatched.vue';
 
