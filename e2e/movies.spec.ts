@@ -6,7 +6,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Add movies from search', async ({ page }) => {
-    await press(page, 'Press "s" to start searching');
+    await see(page, 'Press "s" to start searching');
+    await page.keyboard.press('s');
     await input(page, 'Search movies and shows').fill('matrix');
     await press(page, 'The Matrix');
     await press(page, 'Watch later');

@@ -17,7 +17,8 @@
 </template>
 
 <script setup lang="ts">
-import { translate } from '@aerogel/core';
+import { translate, useKeyboardShortcut } from '@aerogel/core';
+import { Router } from '@aerogel/plugin-routing';
 
 const sections = [
     { label: translate('app.nav.movies'), route: 'movies.index' },
@@ -25,4 +26,10 @@ const sections = [
     { label: translate('app.nav.lists'), route: 'lists.index' },
     { label: translate('app.nav.stats'), route: 'stats.index' },
 ];
+
+useKeyboardShortcut('h', () => Router.push({ name: 'home' }));
+useKeyboardShortcut('d', () => Router.push({ name: 'discover' }));
+useKeyboardShortcut('m', () => Router.push({ name: 'movies.index' }));
+useKeyboardShortcut('t', () => Router.push({ name: 'shows.index' }));
+useKeyboardShortcut('l', () => Router.push({ name: 'lists.index' }));
 </script>

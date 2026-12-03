@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { UI } from '@aerogel/core';
+import { UI, useKeyboardShortcut } from '@aerogel/core';
 import { nextTick, ref, useTemplateRef, watch } from 'vue';
 
 import MoviePreviewModal from '@/components/modals/MoviePreviewModal.vue';
@@ -84,6 +84,8 @@ function closeSearch(options: { refocusButton: boolean }) {
     open.value = false;
     searching.value = false;
 }
+
+useKeyboardShortcut('s', () => (searching.value = true));
 
 watch(searching, async () => {
     await nextTick();
