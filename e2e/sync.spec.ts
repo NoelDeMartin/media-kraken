@@ -9,6 +9,7 @@ import {
     solidCreateDocument,
     see,
     solidUpdateDocument,
+    dontSee,
 } from '@aerogel/playwright';
 import { requiredFixture } from '@e2e/lib/fixtures';
 import { test, expect } from '@e2e/lib/setup';
@@ -197,7 +198,10 @@ test('Upload lists created before logging in', async ({ page }) => {
     await page.keyboard.press('Escape');
 
     // Log in
-    await localFirstLogin(page);
+    await localFirstLogin(page, { waitSync: false });
+    await press(page, 'Back up now');
+    await see(page, 'Backing up your data');
+    await dontSee(page, 'Backing up your data');
 
     const requests = [...createList.all, ...patchList.all];
 
