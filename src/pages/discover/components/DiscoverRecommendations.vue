@@ -10,7 +10,7 @@
                     variant="ghost"
                     :disabled="loading"
                     :title="$t('discover.recommendations.shuffle')"
-                    @click="loadRecommendations()"
+                    @click="shuffleRecommendations()"
                 >
                     <i-ph-shuffle class="size-5" />
                     <span class="sr-only">{{ $t('discover.recommendations.shuffle') }}</span>
@@ -63,8 +63,13 @@ import { useModels } from '@aerogel/reactivity';
 import { computed, nextTick, onScopeDispose, ref, shallowRef, useTemplateRef, watch } from 'vue';
 
 import { useStatsSnapshot } from '@/lib/composables/useStatsSnapshot';
-import type { Recommendation, RecommendationMediaType, RecommendationSource } from '@/lib/recommendations';
-import { getStatsSnapshot } from '@/lib/snapshot';
+import {
+    shuffle,
+    type Recommendation,
+    type RecommendationMediaType,
+    type RecommendationSource,
+} from '@/lib/recommendations';
+import { getStatsSnapshot, type StatsSnapshot } from '@/lib/snapshot';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
 import { useFollowingLists } from '@/pages/discover/composables/useFollowingLists';
@@ -87,21 +92,32 @@ const { models: movies, loading: loadingMovies } = useModels(Movie);
 const { models: shows, loading: loadingShows } = useModels(Show);
 const { followingLists, loading: loadingFollowingLists } = useFollowingLists();
 const snapshot = useStatsSnapshot();
+const isReady = computed(
+    () => !loadingMovies.value && !loadingShows.value && !loadingFollowingLists.value && Boolean(snapshot.value),
+);
 
 const mediaTypeOptions = computed(() => [
     { value: 'movie' as const, label: translate('discover.recommendations.filters.movie') },
     { value: 'show' as const, label: translate('discover.recommendations.filters.show') },
 ]);
 
-const recommendations = computed(() =>
-    Discovery.reconcileRecommendations(
+const recommendations = computed(() => {
+    if ((mediaType.value === 'movie' && loadingMovies.value) || (mediaType.value === 'show' && loadingShows.value)) {
+        const dismissed = new Set(Discovery.dismissedRecommendations);
+
+        return rawRecommendations.value.filter(
+            (recommendation) => recommendation.mediaType === mediaType.value && !dismissed.has(recommendation.id),
+        );
+    }
+
+    return Discovery.reconcileRecommendations(
         rawRecommendations.value,
         movies.value,
         shows.value,
         mediaType.value,
         Discovery.dismissedRecommendations,
-    ),
-);
+    );
+});
 
 const sourceOptions = computed(() => {
     const available = new Set(recommendations.value.flatMap((item) => item.badges.map((badge) => badge.source)));
@@ -136,6 +152,11 @@ function preserveContentHeight(): void {
     minHeight.value = contentRef.value.offsetHeight;
 }
 
+function shuffleRecommendations(): void {
+    rawRecommendations.value = shuffle(rawRecommendations.value, Math.random);
+    visibleRows.value = INITIAL_VISIBLE_ROWS;
+}
+
 async function ensureRelevantCreditsLoaded(): Promise<boolean> {
     const relevantMedia: (Movie | Show)[] =
         mediaType.value === 'movie'
@@ -152,15 +173,20 @@ async function ensureRelevantCreditsLoaded(): Promise<boolean> {
     return true;
 }
 
+function resolveSnapshot(creditsUpdated: boolean): StatsSnapshot | null {
+    if (!isReady.value) {
+        return null;
+    }
+
+    return creditsUpdated ? getStatsSnapshot(movies.value, shows.value) : snapshot.value;
+}
+
 async function loadRecommendations(): Promise<void> {
-    preserveContentHeight();
-
-    if (loadingMovies.value || loadingShows.value || loadingFollowingLists.value || !snapshot.value) {
-        requestId++;
-        loading.value = true;
-
+    if (!isReady.value && rawRecommendations.value.length > 0) {
         return;
     }
+
+    preserveContentHeight();
 
     const currentRequestId = ++requestId;
     const isStale = () => currentRequestId !== requestId;
@@ -168,23 +194,22 @@ async function loadRecommendations(): Promise<void> {
     loading.value = true;
 
     try {
-        const creditsUpdated = await ensureRelevantCreditsLoaded();
+        const creditsUpdated = isReady.value && (await ensureRelevantCreditsLoaded());
 
         if (isStale()) {
             return;
         }
 
-        const currentSnapshot = creditsUpdated ? getStatsSnapshot(movies.value, shows.value) : snapshot.value;
         const result = await Discovery.generateRecommendations({
             mediaType: mediaType.value,
             movies: movies.value,
             shows: shows.value,
             followingLists: followingLists.value,
             dismissedIds: Discovery.dismissedRecommendations,
-            snapshot: currentSnapshot,
+            snapshot: resolveSnapshot(creditsUpdated),
         });
 
-        if (isStale()) {
+        if (isStale() || (!isReady.value && result.length === 0)) {
             return;
         }
 
@@ -195,7 +220,7 @@ async function loadRecommendations(): Promise<void> {
             await Errors.report(error);
         }
     } finally {
-        if (!isStale()) {
+        if (!isStale() && isReady.value) {
             loading.value = false;
             await nextTick();
             minHeight.value = undefined;

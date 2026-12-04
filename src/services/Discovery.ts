@@ -1,11 +1,17 @@
-import { Events } from '@aerogel/core';
+import { Cache, Events } from '@aerogel/core';
 import { Solid } from '@aerogel/plugin-solid';
 import { fetchSolidDocument } from '@noeldemartin/solid-utils';
 import type { SolidDocument, SolidUserProfile } from '@noeldemartin/solid-utils';
-import { arrayFilter, arrayUnique, facade } from '@noeldemartin/utils';
+import { DAY_MILLISECONDS, arrayFilter, arrayUnique, facade, silenced } from '@noeldemartin/utils';
+import type { Nullable, Override } from '@noeldemartin/utils';
 import { TypeIndex, remote } from 'soukai-bis';
 import type { ModelWithUrl } from 'soukai-bis';
 
+import {
+    hydrateRecommendations,
+    serializeRecommendation,
+    type SerializedRecommendation,
+} from '@/lib/recommendations/cache';
 import {
     buildCollectionLookup,
     createRecommendationContext,
@@ -27,6 +33,7 @@ import type {
     Recommendation,
     RecommendationMediaType,
 } from '@/lib/recommendations/types';
+import type { StatsSnapshot } from '@/lib/snapshot';
 import FollowAction from '@/models/FollowAction';
 import List from '@/models/List';
 import Movie from '@/models/Movie';
@@ -61,13 +68,21 @@ export class DiscoveryService extends Service {
             return existing;
         }
 
-        return FollowAction.create({ followee: webId, about: this.getMediaClasses() });
+        const action = await FollowAction.create({ followee: webId, about: this.getMediaClasses() });
+
+        await this.clearRecommendationsCache();
+
+        return action;
     }
 
     public async unfollow(webId: string): Promise<void> {
         const actions = (await this.fetchMediaFollows()).filter((action) => action.followee === webId);
 
         await Promise.all(actions.map((action) => action.delete()));
+
+        if (actions.length > 0) {
+            await this.clearRecommendationsCache();
+        }
     }
 
     public async fetchFollowees(webIds?: string[]): Promise<SolidUserProfile[]> {
@@ -176,7 +191,83 @@ export class DiscoveryService extends Service {
         return result;
     }
 
-    public async generateRecommendations(options: GenerateRecommendationsOptions): Promise<Recommendation[]> {
+    public async generateRecommendations(
+        options: Override<GenerateRecommendationsOptions, { snapshot: Nullable<StatsSnapshot> }>,
+    ): Promise<Recommendation[]> {
+        const { snapshot } = options;
+        const key = this.getRecommendationsCacheKey(options.mediaType);
+        const refresh = snapshot
+            ? async () => {
+                  const recommendations = await this.computeRecommendations({ ...options, snapshot });
+
+                  return recommendations.map(serializeRecommendation);
+              }
+            : undefined;
+        const cached = await Cache.get<SerializedRecommendation[]>(key, {
+            maxAge: DAY_MILLISECONDS,
+            staleWhileRevalidate: true,
+            refresh,
+        });
+
+        if (!cached || cached.length === 0) {
+            if (cached) {
+                await silenced(Cache.delete(key));
+            }
+
+            return [];
+        }
+
+        try {
+            const recommendations = await hydrateRecommendations(cached, this.recommendationSources);
+
+            return snapshot
+                ? this.reconcileRecommendations(
+                      recommendations,
+                      options.movies,
+                      options.shows,
+                      options.mediaType,
+                      options.dismissedIds,
+                  )
+                : recommendations;
+        } catch {
+            await silenced(Cache.delete(key));
+
+            if (!snapshot) {
+                return [];
+            }
+
+            const recommendations = await this.computeRecommendations({ ...options, snapshot });
+
+            if (recommendations.length > 0) {
+                await silenced(Cache.set(key, recommendations.map(serializeRecommendation)));
+            }
+
+            return recommendations;
+        }
+    }
+
+    protected override async boot(): Promise<void> {
+        await super.boot();
+
+        Events.on('auth:logout', () => {
+            this.setState({ followSuggestionsDismissed: false, dismissedRecommendations: [] });
+
+            return this.clearRecommendationsCache();
+        });
+    }
+
+    private async clearRecommendationsCache(): Promise<void> {
+        await Promise.all([
+            silenced(Cache.delete(this.getRecommendationsCacheKey('movie'))),
+            silenced(Cache.delete(this.getRecommendationsCacheKey('show'))),
+        ]);
+    }
+
+    private getRecommendationsCacheKey(mediaType: RecommendationMediaType): string {
+        return `discover:recommendations:${mediaType}`;
+    }
+
+    private async computeRecommendations(options: GenerateRecommendationsOptions): Promise<Recommendation[]> {
         const context = createRecommendationContext(options);
         const eligibleSources = this.recommendationSources.filter((source) => source.isEligible(context));
 
@@ -191,14 +282,6 @@ export class DiscoveryService extends Service {
         );
 
         return shuffle(this.mergeRecommendations(sourceResults), context.random);
-    }
-
-    protected override async boot(): Promise<void> {
-        await super.boot();
-
-        Events.on('auth:logout', () =>
-            this.setState({ followSuggestionsDismissed: false, dismissedRecommendations: [] }),
-        );
     }
 
     private getMediaClasses(): string[] {

@@ -1,6 +1,6 @@
-import { Cache } from '@aerogel/core';
+import { Cache, Events } from '@aerogel/core';
 import { SolidFake } from '@aerogel/plugin-solid';
-import { isInstanceOf } from '@noeldemartin/utils';
+import { DAY_MILLISECONDS, isInstanceOf } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
@@ -546,6 +546,239 @@ describe('Discover Recommendations', () => {
 
         // Assert
         expect(recommendations.map((item) => item.id)).toEqual([canonicalMovieId(999)]);
+    });
+
+    it('caches and hydrates recommendations across calls including sources, pendingMedia, and listMedia', async () => {
+        // Arrange
+        const pendingMovie = await Movie.create({
+            title: 'Pending Film',
+            externalUrls: [tmdbMovieUrl(10)],
+        });
+        const listMovie = await Movie.create({
+            title: 'Followed List Film',
+            externalUrls: [tmdbMovieUrl(20)],
+        });
+        const list = (await List.create({ name: 'Favorites' })) as ModelWithUrl<List>;
+        const listItem = await list.relatedItems.create({ position: 1, mediaUrl: listMovie.url });
+
+        listItem.relatedMovie.attach(listMovie);
+        await list.save();
+
+        const followingList: FollowingListEntry = { owner: SolidFake.fakeProfile('Bob'), list };
+        const trendingSpy = vi
+            .spyOn(TMDB.requireInstance(), 'getTrendingMovies')
+            .mockResolvedValue([makeTMDBMovie(10, { title: 'Pending Film' })]);
+        const topRatedSpy = vi.spyOn(TMDB.requireInstance(), 'getTopRatedMovies').mockResolvedValue([]);
+
+        // Act - First call computes and caches
+        const initial = await generateTestRecommendations({
+            mediaType: 'movie',
+            movies: [pendingMovie],
+            shows: [],
+            followingLists: [followingList],
+            random: () => 0,
+        });
+
+        // Act - Second call hits cache (including when snapshot is not yet ready)
+        const fromCacheWhileLoading = await Discovery.generateRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            snapshot: null,
+        });
+        const fromCache = await generateTestRecommendations({
+            mediaType: 'movie',
+            movies: [pendingMovie],
+            shows: [],
+            followingLists: [followingList],
+            random: () => 0,
+        });
+
+        // Assert
+        expect(trendingSpy).toHaveBeenCalledTimes(1);
+        expect(topRatedSpy).toHaveBeenCalledTimes(1);
+        expect(initial).toHaveLength(2);
+        expect(fromCacheWhileLoading.map((item) => item.id)).toEqual(initial.map((item) => item.id));
+        expect(fromCache.map((item) => item.id)).toEqual(initial.map((item) => item.id));
+
+        const cachedPending = fromCache.find((item) => item.id === canonicalMovieId(10));
+        const cachedList = fromCache.find((item) => item.id === canonicalMovieId(20));
+
+        expect(cachedPending?.badges.map((badge) => badge.source)).toEqual([getSource('trending')]);
+        expect(cachedPending?.tmdbMedia?.id).toBe(10);
+        expect(isInstanceOf(cachedPending?.pendingMedia, Movie)).toBe(true);
+        expect(cachedPending?.pendingMedia?.url).toBe(pendingMovie.url);
+
+        expect(cachedList?.badges.map((badge) => badge.source)).toEqual([getSource('followingLists')]);
+        expect(isInstanceOf(cachedList?.listMedia, Movie)).toBe(true);
+        expect(cachedList?.listMedia?.url).toBe(listMovie.url);
+    });
+
+    it('returns empty array when snapshot is null and cache is empty', async () => {
+        // Arrange
+        const trendingSpy = vi.spyOn(TMDB.requireInstance(), 'getTrendingMovies').mockResolvedValue([makeTMDBMovie(1)]);
+        const topRatedSpy = vi.spyOn(TMDB.requireInstance(), 'getTopRatedMovies').mockResolvedValue([]);
+
+        // Act
+        const result = await Discovery.generateRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            snapshot: null,
+        });
+
+        // Assert
+        expect(result).toEqual([]);
+        expect(trendingSpy).not.toHaveBeenCalled();
+        expect(topRatedSpy).not.toHaveBeenCalled();
+    });
+
+    it('serves stale cached recommendations while revalidating in the background', async () => {
+        // Arrange
+        const trendingSpy = vi
+            .spyOn(TMDB.requireInstance(), 'getTrendingMovies')
+            .mockResolvedValueOnce([makeTMDBMovie(1, { title: 'Initial Movie' })])
+            .mockResolvedValueOnce([makeTMDBMovie(2, { title: 'Refreshed Movie' })]);
+
+        vi.spyOn(TMDB.requireInstance(), 'getTopRatedMovies').mockResolvedValue([]);
+
+        // Act - Populate cache
+        const initial = await generateTestRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            random: () => 0,
+        });
+
+        // Assert - Populate cache
+        expect(initial.map((item) => item.id)).toEqual([canonicalMovieId(1)]);
+
+        // Act - Stale while revalidate
+        vi.spyOn(Date, 'now').mockReturnValue(Date.now() + DAY_MILLISECONDS + 1000);
+
+        const staleResult = await generateTestRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            random: () => 0,
+        });
+
+        // Assert - Stale while revalidate
+        expect(staleResult.map((item) => item.id)).toEqual([canonicalMovieId(1)]);
+
+        await vi.waitFor(async () => {
+            const refreshed = await Discovery.generateRecommendations({
+                mediaType: 'movie',
+                movies: [],
+                shows: [],
+                snapshot: null,
+            });
+
+            expect(refreshed.map((item) => item.id)).toEqual([canonicalMovieId(2)]);
+        });
+
+        expect(trendingSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it('recovers from corrupted cache entries without recursing', async () => {
+        // Arrange
+        const trendingSpy = vi
+            .spyOn(TMDB.requireInstance(), 'getTrendingMovies')
+            .mockResolvedValue([makeTMDBMovie(3, { title: 'Recovered Movie' })]);
+
+        vi.spyOn(TMDB.requireInstance(), 'getTopRatedMovies').mockResolvedValue([]);
+        await Cache.set('discover:recommendations:movie', { invalid: true });
+
+        // Act
+        const recovered = await generateTestRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            random: () => 0,
+        });
+
+        // Assert
+        expect(recovered.map((item) => item.id)).toEqual([canonicalMovieId(3)]);
+        expect(trendingSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not cache empty recommendation results', async () => {
+        // Arrange
+        const trendingSpy = vi
+            .spyOn(TMDB.requireInstance(), 'getTrendingMovies')
+            .mockResolvedValueOnce([])
+            .mockResolvedValueOnce([makeTMDBMovie(1, { title: 'Recovered After Empty' })]);
+
+        vi.spyOn(TMDB.requireInstance(), 'getTopRatedMovies').mockResolvedValue([]);
+
+        // Act - First call returns empty
+        const empty = await generateTestRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            random: () => 0,
+        });
+
+        // Assert - First call
+        expect(empty).toEqual([]);
+        expect(await Cache.getEntry('discover:recommendations:movie')).toBeUndefined();
+
+        // Act - Second call recomputes instead of serving cached empty array
+        await Cache.delete('tmdb:trending/movie/week');
+
+        const populated = await generateTestRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            random: () => 0,
+        });
+
+        // Assert - Second call
+        expect(populated.map((item) => item.id)).toEqual([canonicalMovieId(1)]);
+        expect(trendingSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it('clears cached recommendations on logout and follow changes', async () => {
+        // Arrange
+        await Discovery.launch();
+
+        const bob = SolidFake.fakeProfile('Bob');
+
+        vi.spyOn(TMDB.requireInstance(), 'getTrendingMovies').mockResolvedValue([makeTMDBMovie(1)]);
+        vi.spyOn(TMDB.requireInstance(), 'getTopRatedMovies').mockResolvedValue([]);
+        vi.spyOn(TMDB.requireInstance(), 'getTrendingShows').mockResolvedValue([makeTMDBShow(2)]);
+        vi.spyOn(TMDB.requireInstance(), 'getTopRatedShows').mockResolvedValue([]);
+
+        await generateTestRecommendations({ mediaType: 'movie', movies: [], shows: [], random: () => 0 });
+        await generateTestRecommendations({ mediaType: 'show', movies: [], shows: [], random: () => 0 });
+
+        expect(await Cache.getEntry('discover:recommendations:movie')).toBeDefined();
+        expect(await Cache.getEntry('discover:recommendations:show')).toBeDefined();
+
+        // Act - Logout clears both caches
+        await Events.emit('auth:logout');
+
+        // Assert - Logout
+        expect(await Cache.getEntry('discover:recommendations:movie')).toBeUndefined();
+        expect(await Cache.getEntry('discover:recommendations:show')).toBeUndefined();
+
+        // Act - Follow invalidates recommendations cache
+        await generateTestRecommendations({ mediaType: 'movie', movies: [], shows: [], random: () => 0 });
+        expect(await Cache.getEntry('discover:recommendations:movie')).toBeDefined();
+
+        await Discovery.follow(bob.webId);
+
+        // Assert - Follow
+        expect(await Cache.getEntry('discover:recommendations:movie')).toBeUndefined();
+
+        // Act - Unfollow invalidates recommendations cache
+        await generateTestRecommendations({ mediaType: 'movie', movies: [], shows: [], random: () => 0 });
+        expect(await Cache.getEntry('discover:recommendations:movie')).toBeDefined();
+
+        await Discovery.unfollow(bob.webId);
+
+        // Assert - Unfollow
+        expect(await Cache.getEntry('discover:recommendations:movie')).toBeUndefined();
     });
 
     type TestRecommendationOptions = Omit<GenerateRecommendationsOptions, 'snapshot'> & {
