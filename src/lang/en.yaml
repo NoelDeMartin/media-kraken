@@ -18,6 +18,13 @@ app:
         movie: 'Movie'
         show: 'Show'
 
+footer:
+    aboutText: 'about'
+    aboutTitle: 'About this app'
+    aboutMessage: Media Kraken is developed by [Noel De Martin](https://noeldemartin.com/).
+    aboutTMDB: This product uses the TMDb API but is not endorsed or certified by TMDb.
+    source: 'source'
+
 welcome:
     title: 'Welcome to Media Kraken!'
     message: |
