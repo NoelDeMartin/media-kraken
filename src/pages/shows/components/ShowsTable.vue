@@ -31,7 +31,7 @@
         <TableColumn :header="$t('shows.table.languages')" field="languages" sortable />
         <TableColumn :header="$t('shows.table.status')" field="status" sortable>
             <template #default="{ item: show }">
-                <ShowWatchingStatus :status="show.watchingStatus" />
+                <ShowWatchingStatus :value="show.watchingStatus" />
             </template>
         </TableColumn>
         <TableColumn :header="$t('media.rating.label')" field="rating" sortable>

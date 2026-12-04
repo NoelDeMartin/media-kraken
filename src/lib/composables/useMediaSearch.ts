@@ -1,13 +1,26 @@
 import { Errors } from '@aerogel/core';
 import { debounce, fail } from '@noeldemartin/utils';
 import { computed, ref, shallowRef, toRaw, watch } from 'vue';
+import type { RouteLocationRaw } from 'vue-router';
 
 import type { Media } from '@/lib/media';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
+import type { ShowWatchingStatus } from '@/models/ShowWatching';
+import type { MovieWatchingStatus } from '@/models/WatchAction';
 import TMDB, { type TMDBSearchResult } from '@/services/TMDB';
 
 export type SearchResult = Media;
+
+export interface CollectionSearchEntry<TStatus extends string = MovieWatchingStatus | ShowWatchingStatus> {
+    status: TStatus;
+    route: RouteLocationRaw;
+}
+
+export interface MediaSearchResult {
+    media: SearchResult;
+    collectionEntry?: CollectionSearchEntry;
+}
 
 // oxlint-disable-next-line typescript/explicit-module-boundary-types
 export function useMediaSearch(options: { initialQuery?: string } = {}) {

@@ -6,7 +6,7 @@
         wrapper-class="w-full"
         ignore-filter
         @update:open="$emit('update:open', $event)"
-        @update:model-value="(value) => value && $emit('select', value as SearchResult)"
+        @update:model-value="(value) => value && $emit('select', value as MediaSearchResult)"
     >
         <label class="sr-only" for="global-search">{{ $t('app.search.label') }}</label>
         <div class="relative rounded-md shadow-2xs">
@@ -44,18 +44,18 @@
                 {{ $t('app.search.noResults') }}
             </HeadlessComboboxEmpty>
             <HeadlessComboboxGroup v-else>
-                <HeadlessComboboxOption v-for="result of results" :key="result.url" :value="result" as-child>
+                <HeadlessComboboxOption v-for="result of results" :key="result.media.url" :value="result" as-child>
                     <li
-                        :id="`result-${result.url}`"
+                        :id="`result-${result.media.url}`"
                         class="text-primary-text relative flex cursor-pointer items-center gap-3 rounded-md px-2 py-1 transition-colors duration-150 select-none data-highlighted:bg-gray-100 data-highlighted:font-medium dark:data-highlighted:bg-white/10"
                     >
-                        <MediaImage :url="result.posterUrl" class="size-12 rounded" />
+                        <MediaImage :url="result.media.posterUrl" class="size-12 shrink-0 rounded" />
                         <div class="min-w-0 flex-auto">
                             <p class="truncate text-sm font-medium">
-                                {{ mediaDisplayName(result) }}
+                                {{ mediaDisplayName(result.media) }}
                             </p>
                             <p class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
-                                <template v-if="isInstanceOf(result, Movie)">
+                                <template v-if="isInstanceOf(result.media, Movie)">
                                     <i-ph-film-slate class="size-4" />
                                     <span class="sr-only">{{ $t('app.search.movie') }} — </span>
                                 </template>
@@ -63,9 +63,19 @@
                                     <i-ph-television-simple class="size-4" />
                                     <span class="sr-only">{{ $t('app.search.show') }} — </span>
                                 </template>
-                                {{ result.releaseYear ?? '—' }}
+                                {{ result.media.releaseYear ?? '—' }}
                             </p>
                         </div>
+                        <MovieWatchingStatus
+                            v-if="result.collectionEntry && isInstanceOf(result.media, Movie)"
+                            :value="result.collectionEntry.status as MovieWatchingStatus"
+                            class="shrink-0 text-xs font-normal"
+                        />
+                        <ShowWatchingStatus
+                            v-else-if="result.collectionEntry"
+                            :value="result.collectionEntry.status as ShowWatchingStatus"
+                            class="shrink-0 text-xs font-normal"
+                        />
                     </li>
                 </HeadlessComboboxOption>
             </HeadlessComboboxGroup>
@@ -77,21 +87,23 @@
 import { isInstanceOf } from '@noeldemartin/utils';
 import { useTemplateRef } from 'vue';
 
-import type { SearchResult } from '@/lib/composables/useMediaSearch';
+import type { MediaSearchResult } from '@/lib/composables/useMediaSearch';
 import { mediaDisplayName } from '@/lib/media';
 import Movie from '@/models/Movie';
+import type { ShowWatchingStatus } from '@/models/ShowWatching';
+import type { MovieWatchingStatus } from '@/models/WatchAction';
 
 defineProps<{
     open: boolean;
     query: string;
     loading: boolean;
-    results: SearchResult[];
+    results: MediaSearchResult[];
 }>();
 
 defineEmits<{
     'update:open': [value: boolean];
     'update:query': [value: string];
-    select: [value: SearchResult];
+    select: [value: MediaSearchResult];
     exit: [];
     blur: [];
 }>();

@@ -15,7 +15,7 @@ export const AllStatuses: Story = {
     render: () => (
         <div class="flex flex-col gap-2">
             {(Object.keys(SHOW_WATCHING_STATUSES) as Status[]).map((status) => (
-                <ShowWatchingStatus key={status} status={status} />
+                <ShowWatchingStatus key={status} value={status} />
             ))}
         </div>
     ),

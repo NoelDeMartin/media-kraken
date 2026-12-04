@@ -20,7 +20,7 @@
                     </DropdownMenu>
                 </div>
                 <div class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-gray-600 dark:text-gray-400">
-                    <ShowWatchingStatus :status="show.watchingStatus" class="lowercase">
+                    <ShowWatchingStatus :value="show.watchingStatus" class="lowercase">
                         <ShowPendingEpisodesCount
                             v-if="show.watchingStatus === 'watching'"
                             :show

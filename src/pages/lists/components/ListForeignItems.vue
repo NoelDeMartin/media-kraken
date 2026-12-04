@@ -55,12 +55,12 @@
                 />
                 <MovieWatchingStatus
                     v-if="isInstanceOf(item.resolvedMedia, Movie)"
-                    :movie="item.resolvedMedia"
+                    :value="item.resolvedMedia.watchingStatus"
                     class="mt-1 text-xs sm:hidden"
                 />
                 <ShowWatchingStatus
                     v-else-if="isInstanceOf(item.resolvedMedia, Show)"
-                    :status="item.resolvedMedia.watchingStatus"
+                    :value="item.resolvedMedia.watchingStatus"
                     class="mt-1 text-xs sm:hidden"
                 />
                 <Button
@@ -80,12 +80,12 @@
             <ListItemMissingMedia v-else :media-url="item.model.mediaUrl" />
             <MovieWatchingStatus
                 v-if="isInstanceOf(item.resolvedMedia, Movie)"
-                :movie="item.resolvedMedia"
+                :value="item.resolvedMedia.watchingStatus"
                 class="hidden shrink-0 text-sm sm:flex"
             />
             <ShowWatchingStatus
                 v-else-if="isInstanceOf(item.resolvedMedia, Show)"
-                :status="item.resolvedMedia.watchingStatus"
+                :value="item.resolvedMedia.watchingStatus"
                 class="hidden shrink-0 text-sm sm:flex"
             />
             <Button
