@@ -16,14 +16,14 @@ export default class Episode extends Model {
         return date.getTime() < NOW;
     }
 
-    public async watch(): Promise<void> {
+    public async watch(date: Date = new Date()): Promise<void> {
         await this.loadRelationIfUnloaded('watched');
 
         if (this.watched) {
             return;
         }
 
-        await this.relatedWatched.save(this.relatedWatched.attach({ date: new Date() }));
+        await this.relatedWatched.save(this.relatedWatched.attach({ date }));
     }
 
     public async unwatch(): Promise<void> {

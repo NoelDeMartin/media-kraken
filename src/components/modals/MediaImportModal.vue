@@ -11,14 +11,14 @@
                     @click="importFrom(source)"
                 >
                     <component :is="sourceIcons[source]" v-if="sourceIcons[source]" class="size-16" />
-                    <span class="mt-2 font-semibold text-slate-700 dark:text-gray-300">{{
-                        sourceTranslations[source]?.name
-                    }}</span>
+                    <span class="mt-2 font-semibold text-slate-700 dark:text-gray-300">
+                        {{ sourceTranslations[source]?.name }}
+                    </span>
                 </button>
                 <button
                     v-if="sourceTranslations[source] && 'helpTitle' in sourceTranslations[source]"
                     type="button"
-                    class="absolute top-2 right-2 cursor-pointer text-blue-500 hover:text-blue-700"
+                    class="clickable absolute top-2 right-2 cursor-pointer text-blue-500 hover:text-blue-700"
                     :title="$t('import.helpForSource', { source: sourceTranslations[source].name })"
                     @click="showHelp(source)"
                 >
@@ -42,6 +42,7 @@ import IconCustom from '~icons/material-symbols-light/code-xml';
 import IconNetflix from '~icons/selfhst/netflix';
 
 import ImportMedia from '@/jobs/ImportMedia';
+import type { MediaType } from '@/lib/media';
 import CustomParser from '@/lib/parsers/CustomParser';
 import type { ExternalMedia } from '@/lib/parsers/MediaParser';
 import NetflixParser from '@/lib/parsers/NetflixParser';
@@ -52,6 +53,7 @@ import MediaImportResultModal from './MediaImportResultModal.vue';
 
 type MediaSource = (typeof sources)[number];
 
+const { defaultType } = defineProps<{ defaultType?: MediaType }>();
 const { close } = useModal();
 const $fileInput = useTemplateRef('fileInput');
 const currentSource = ref<MediaSource | null>(null);
@@ -161,7 +163,7 @@ async function parseFileContents(file: File, source: MediaSource): Promise<Exter
         case 'netflix':
             return NetflixParser.parse(data);
         case 'custom':
-            return CustomParser.parse(data);
+            return CustomParser.parse(data, { defaultType });
     }
 }
 

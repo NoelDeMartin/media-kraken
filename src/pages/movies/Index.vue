@@ -9,7 +9,7 @@
                 {
                     icon: IconUpload,
                     label: $t('movies.import'),
-                    click: () => $ui.modal(MediaImportModal),
+                    click: () => $ui.modal(MediaImportModal, { defaultType: 'movie' }),
                 },
                 {
                     icon: IconSync,

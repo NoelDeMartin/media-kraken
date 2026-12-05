@@ -28,6 +28,8 @@
 import { useForm, useModal } from '@aerogel/core';
 import { z } from 'zod';
 
+import { extractImdbUrls } from '@/lib/imdb';
+
 type Match = { imdbId: string; url: string };
 type Result = { matches: Match[] };
 
@@ -37,14 +39,6 @@ const { close } = useModal<Result>();
 const form = useForm({ urls: z.string() });
 
 function submit() {
-    let match: RegExpExecArray | null;
-    const matches: Match[] = [];
-    const regex = /(?:https?:\/\/)?(?:www\.)?(?:m\.)?imdb\.com\/title\/([a-zA-Z0-9]+)/g;
-
-    while ((match = regex.exec(form.urls)) !== null) {
-        matches.push({ imdbId: String(match[1]), url: match[0] });
-    }
-
-    close({ matches });
+    close({ matches: extractImdbUrls(form.urls) });
 }
 </script>

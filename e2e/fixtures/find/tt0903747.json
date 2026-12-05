@@ -1,0 +1,24 @@
+{
+    "movie_results": [],
+    "person_results": [],
+    "tv_results": [
+        {
+            "adult": false,
+            "backdrop_path": "/tsRy63Mu5cu8etL1E7ZQxfE8WZJ.jpg",
+            "id": 1396,
+            "name": "Breaking Bad",
+            "original_name": "Breaking Bad",
+            "overview": "When an unassuming high school chemistry teacher discovers he has a rare form of lung cancer, he decides to team up with a former student and create a top of the line crystal meth in a used RV, to provide for his family once he is gone.",
+            "poster_path": "/ggFHVNu6YYI5L9pCfOacjizxH.jpg",
+            "media_type": "tv",
+            "original_language": "en",
+            "genre_ids": [18, 80],
+            "popularity": 100,
+            "first_air_date": "2008-01-20",
+            "vote_average": 8.9,
+            "vote_count": 14000
+        }
+    ],
+    "tv_episode_results": [],
+    "tv_season_results": []
+}

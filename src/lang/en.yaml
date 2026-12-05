@@ -28,7 +28,7 @@ footer:
 welcome:
     title: 'Welcome to Media Kraken!'
     message: |
-        I will help you keep track of your movies and TV shows so that you don't miss a beat. Build **your own collection**,
+        I will help you keep track of your movies and shows so that you don't miss a beat. Build **your own collection**,
         create lists, and check out what the people you follow are watching.
 
         Let's get started. Do you have some movies or shows from another service that you'd like to import?
@@ -125,6 +125,7 @@ movies:
 
 shows:
     title: 'Shows'
+    import: 'Import shows'
     watch: 'Watch'
     watchEpisode: 'Mark episode as watched'
     status: 'Status'
@@ -218,25 +219,25 @@ media:
     synchronizeModal:
         empty:
             movies: 'There are no movies to synchronize.'
-            shows: 'There are no TV shows to synchronize.'
+            shows: 'There are no shows to synchronize.'
         upToDate:
             movies: 'All {total} movies already have metadata.'
-            shows: 'All {total} TV shows already have metadata.'
+            shows: 'All {total} shows already have metadata.'
         pendingOne:
             movies: '1 of {total} movies is missing metadata and will be synchronized.'
-            shows: '1 of {total} TV shows is missing metadata and will be synchronized.'
+            shows: '1 of {total} shows is missing metadata and will be synchronized.'
         pending:
             movies: '{count} of {total} movies are missing metadata and will be synchronized.'
-            shows: '{count} of {total} TV shows are missing metadata and will be synchronized.'
+            shows: '{count} of {total} shows are missing metadata and will be synchronized.'
         force: 'Force refresh all metadata'
         forceDescription:
             movies: 'Re-fetch metadata from TMDB for all {total} movies, even those already synchronized. This may take a while.'
-            shows: 'Re-fetch metadata from TMDB for all {total} TV shows, even those already synchronized. This may take a while.'
+            shows: 'Re-fetch metadata from TMDB for all {total} shows, even those already synchronized. This may take a while.'
         submit: 'Synchronize'
     identify:
         title: 'Identify source'
-        searchPlaceholder: 'Search movies or TV shows...'
-        noResults: 'No movies or TV shows found.'
+        searchPlaceholder: 'Search movies or shows...'
+        noResults: 'No movies or shows found.'
         update: 'Update'
         updateA11y: 'Identify with {name}'
     detach:
@@ -504,11 +505,11 @@ cloud:
                 deletedRemotely: 'Some details of the movie *{name}* were deleted on another device, but they have changes on this device that have not been synchronized yet. Do you want to delete them, or restore them with your changes?'
                 deletedLocally: 'You deleted some details of the movie *{name}* on this device, but they were changed on another device in the meantime. Do you want to delete them, or restore them with those changes?'
         show:
-            deletedRemotely: 'The TV show *{name}* was deleted on another device, but it has changes on this device that have not been synchronized yet. Do you want to delete it, or restore it with your changes?'
-            deletedLocally: 'You deleted the TV show *{name}* on this device, but it was changed on another device in the meantime. Do you want to delete it, or restore it with those changes?'
+            deletedRemotely: 'The show *{name}* was deleted on another device, but it has changes on this device that have not been synchronized yet. Do you want to delete it, or restore it with your changes?'
+            deletedLocally: 'You deleted the show *{name}* on this device, but it was changed on another device in the meantime. Do you want to delete it, or restore it with those changes?'
             details:
-                deletedRemotely: 'Some details of the TV show *{name}* were deleted on another device, but they have changes on this device that have not been synchronized yet. Do you want to delete them, or restore them with your changes?'
-                deletedLocally: 'You deleted some details of the TV show *{name}* on this device, but they were changed on another device in the meantime. Do you want to delete them, or restore them with those changes?'
+                deletedRemotely: 'Some details of the show *{name}* were deleted on another device, but they have changes on this device that have not been synchronized yet. Do you want to delete them, or restore them with your changes?'
+                deletedLocally: 'You deleted some details of the show *{name}* on this device, but they were changed on another device in the meantime. Do you want to delete them, or restore them with those changes?'
         list:
             deletedRemotely: 'The list *{name}* was deleted on another device, but it has changes on this device that have not been synchronized yet. Do you want to delete it, or restore it with your changes?'
             deletedLocally: 'You deleted the list *{name}* on this device, but it was changed on another device in the meantime. Do you want to delete it, or restore it with those changes?'
@@ -603,9 +604,9 @@ seedCollection:
 
 import:
     title: 'Import Media'
-    description: 'You can import movies from the following sources:'
+    description: 'You can import movies and shows from the following sources:'
     helpForSource: 'Help for {source}'
-    importing: 'Importing movies...'
+    importing: 'Importing media...'
     stop: 'Stop'
     errorDetails: 'Error details'
     invalidFileTitle: 'Invalid file'
@@ -613,9 +614,9 @@ import:
     imdb:
         name: 'IMDb'
         title: 'Import from IMDb'
-        description: 'Introduce a text containing movie URLs from imdb.com and they will be added to your collection.'
+        description: 'Introduce a text containing movie or show URLs from imdb.com and they will be added to your collection.'
         urls: 'Urls'
-        noMatches: 'No IMDb movies found'
+        noMatches: 'No IMDb URLs found'
         placeholder: |
             Examples of valid urls:
             - https://www.imdb.com/title/tt2576852
@@ -626,35 +627,61 @@ import:
         name: 'Netflix'
         title: 'Import from Netflix'
         description: |
-            You can import the movies you've watched in Netflix by [exporting your viewing history](https://help.netflix.com/en/node/101917).
+            You can import the movies and shows you've watched in Netflix by [exporting your viewing history](https://help.netflix.com/en/node/101917).
 
             Essentially, you'll have to open your [viewing activity](http://www.netflix.com/settings/viewing-history), and download a CSV file.
     custom:
         name: 'Others'
         title: 'Import from other sources'
-        description: If you need to import your data from some other service, you simply need to create a CSV using the format below.
+        description: If you need to import your data from some other service, you can create a CSV using the format below.
         formatDetails: CSV format
         aiInstructions: No idea how to do this? Ask your favorite AI assistant to help you!
         aiInstructionsContent: |
-            Help me create a CSV file to import my movie watch history into Media Kraken.
+            Help me create a CSV file to import my movies, shows, and watched episodes into Media Kraken.
 
             ## CSV format
 
-            Create a CSV with exactly these column headers: Name, IMDb, Date, Rating
+            Create a single CSV with these column headers: Type, Name, IMDb, TMDB, Show Name, Show IMDb, Show TMDB, Season, Number, Status, Date, Rating
+            Each row represents one movie, show, or watched episode. You can mix all three types in the same CSV.
 
-            - Name — Required if IMDb is missing. The movie title. Used to search TMDB when no IMDb ID is available.
-            - IMDb — Required if Name is missing. The IMDb ID (e.g. tt0137523). Prefer this when the source provides it.
-            - Date — Optional. When I watched the movie, using any date format accepted by JavaScript's Date.parse(). If omitted, the movie will be added to watch later.
-            - Rating — Optional. My rating for the movie, as a whole number from 0 to 10. If the source uses a different scale, convert it proportionally (e.g. 4.5/5 stars becomes 9).
+            ### Movies (Type: movie)
+            - Type — Required. Set to "movie".
+            - Name — One of IMDb, TMDB, or Name is required. The movie title, used to search TMDB.
+            - IMDb — One of IMDb, TMDB, or Name is required. The movie's IMDb ID (e.g. tt0245429) or IMDb URL.
+            - TMDB — One of IMDb, TMDB, or Name is required. The movie's numeric TMDB ID (e.g. 129) or TMDB URL.
+            - Status — Optional. One of: "pending", "watched", or "dropped". Defaults to "watched" if Date is set, otherwise "pending".
+            - Date — Optional. Watch date in any format accepted by JavaScript's Date.parse().
+            - Rating — Optional. Whole number from 0 to 10 (convert proportionally if the source uses a different scale, e.g. 4.5/5 becomes 9).
 
-            Each row is one movie. At least one of Name or IMDb must be filled in per row. Only movies are supported — skip TV shows.
+            ### Shows (Type: show)
+            - Type — Required. Set to "show".
+            - Name — One of IMDb, TMDB, or Name is required. The show title, used to search TMDB.
+            - IMDb — One of IMDb, TMDB, or Name is required. The show's IMDb ID (e.g. tt0903747) or IMDb URL.
+            - TMDB — One of IMDb, TMDB, or Name is required. The show's numeric TMDB ID (e.g. 1396) or TMDB URL.
+            - Status — Optional. One of: "pending", "watching", "completed", or "dropped". Defaults to "pending".
+            - Date — Leave empty (dates apply to episodes instead).
+            - Rating — Optional. Whole number from 0 to 10.
+
+            ### Episodes (Type: episode)
+            Episodes are matched against a show already in the collection or listed in an earlier row of the CSV, so always put the parent show row before its episode rows.
+            - Type — Required. Set to "episode".
+            - Show Name — One of Show IMDb, Show TMDB, or Show Name is required. The parent show's title.
+            - Show IMDb — One of Show IMDb, Show TMDB, or Show Name is required. The parent show's IMDb ID (e.g. tt0903747) or IMDb URL.
+            - Show TMDB — One of Show IMDb, Show TMDB, or Show Name is required. The parent show's TMDB ID (e.g. 1396) or TMDB URL.
+            - Season — Either Season & Number, or Name is required. The season number (e.g. 1). Must be provided together with Number.
+            - Number — Either Season & Number, or Name is required. The episode number within the season (e.g. 1). Must be provided together with Season.
+            - Name — Either Season & Number, or Name is required. The episode title (e.g. "Pilot"), used as a fallback if Season & Number are omitted.
+            - Status — Leave empty (episodes are always imported as watched).
+            - Date — Required. Date when the episode was watched.
+            - Rating — Leave empty (not used for episodes).
 
             ## Example
 
-            Name,IMDb,Date,Rating
-            Spirited Away,tt0245429,2024-03-15,10
-            The Matrix,tt0133093,2024-01-20,9
-            Inception,,2023-12-01,
+            Type,Name,IMDb,TMDB,Show Name,Show IMDb,Show TMDB,Season,Number,Status,Date,Rating
+            movie,Spirited Away,tt0245429,129,,,,,,watched,2024-03-15,10
+            show,Breaking Bad,tt0903747,1396,,,,,,watching,,10
+            episode,Pilot,,,Breaking Bad,tt0903747,1396,1,1,,2024-01-20,
+            movie,Inception,,,,,,,,,2023-12-01,
 
             ## What to do next
 
@@ -662,35 +689,102 @@ import:
         aiInstructionsCopy: Copy AI instructions
         aiInstructionsCopied: AI instructions copied to clipboard
         csv:
+            intro: 'Each row can be a `movie`, `show`, or `episode` (set via the `Type` column). You can mix all three in the same CSV.'
+            episodeNote: 'Episodes are matched against a show already in your collection or listed in an earlier row of the CSV.'
             column: Column
             format: Format
             description: Description
-            name: 'Name'
-            nameFormat: Required if IMDb is missing
-            nameDescription: 'The name of the movie. If the IMDb id is missing, this will be used to search [TMDB](https://www.themoviedb.org/) for a match.'
-            date: 'Date'
-            dateFormat: Optional
-            dateDescription: "The date when you watched the movie, using any standard JavaScript format. If this isn't provided, it will be added to watch later."
-            imdb: 'IMDb'
-            imdbFormat: Required if Name is missing
-            imdbDescription: 'The IMDb ID of the movie.'
-            rating: 'Rating'
-            ratingFormat: Optional
-            ratingDescription: 'Your rating for the movie, as a whole number from 0 to 10.'
+            tabs:
+                movie: Movies
+                show: Shows
+                episode: Episodes
+            columns:
+                name: Name
+                imdb: IMDb
+                tmdb: TMDB
+                showName: Show Name
+                showImdb: Show IMDb
+                showTmdb: Show TMDB
+                season: Season
+                number: Number
+                type: Type
+                status: Status
+                date: Date
+                rating: Rating
+            movie:
+                nameFormat: One of IMDb, TMDB, or Name is required
+                nameDescription: 'The movie title, used to search [TMDB](https://www.themoviedb.org/) for a match.'
+                imdbFormat: One of IMDb, TMDB, or Name is required
+                imdbDescription: 'The IMDb ID of the movie (e.g. `tt0245429`) or IMDb URL, used to look it up on [TMDB](https://www.themoviedb.org/).'
+                tmdbFormat: One of IMDb, TMDB, or Name is required
+                tmdbDescription: 'The numeric [TMDB](https://www.themoviedb.org/) ID of the movie (e.g. `129`) or TMDB URL, used to fetch it directly.'
+                typeFormat: Required
+                typeDescription: 'Must be `movie`.'
+                statusFormat: Optional
+                statusDescription: 'One of `pending`, `watched`, or `dropped`. Defaults to `watched` if `Date` is set, otherwise `pending`.'
+                dateFormat: Optional
+                dateDescription: 'The date when you watched the movie, using any standard JavaScript format.'
+                ratingFormat: Optional
+                ratingDescription: 'Your rating for the movie, as a whole number from 0 to 10.'
+            show:
+                nameFormat: One of IMDb, TMDB, or Name is required
+                nameDescription: 'The show title, used to search [TMDB](https://www.themoviedb.org/) for a match.'
+                imdbFormat: One of IMDb, TMDB, or Name is required
+                imdbDescription: 'The IMDb ID of the show (e.g. `tt0903747`) or IMDb URL, used to look it up on [TMDB](https://www.themoviedb.org/).'
+                tmdbFormat: One of IMDb, TMDB, or Name is required
+                tmdbDescription: 'The numeric [TMDB](https://www.themoviedb.org/) ID of the show (e.g. `1396`) or TMDB URL, used to fetch it directly.'
+                typeFormat: Required
+                typeDescription: 'Must be `show`.'
+                statusFormat: Optional
+                statusDescription: 'One of `pending`, `watching`, `completed`, or `dropped`. Defaults to `pending`.'
+                ratingFormat: Optional
+                ratingDescription: 'Your rating for the show, as a whole number from 0 to 10.'
+            episode:
+                typeFormat: Required
+                typeDescription: 'Must be `episode`.'
+                showNameFormat: One of Show IMDb, Show TMDB, or Show Name is required
+                showNameDescription: "The parent show's title, used to match it in your collection."
+                showImdbFormat: One of Show IMDb, Show TMDB, or Show Name is required
+                showImdbDescription: "The parent show's IMDb ID (e.g. `tt0903747`) or IMDb URL, used to match it in your collection."
+                showTmdbFormat: One of Show IMDb, Show TMDB, or Show Name is required
+                showTmdbDescription: "The parent show's [TMDB](https://www.themoviedb.org/) ID (e.g. `1396`) or TMDB URL, used to match it in your collection."
+                seasonFormat: Either Season & Number, or Name is required
+                seasonDescription: 'The season number (e.g. `1`). Must be used together with `Number`.'
+                numberFormat: Either Season & Number, or Name is required
+                numberDescription: 'The episode number within the season (e.g. `1`). Must be used together with `Season`.'
+                nameFormat: Either Season & Number, or Name is required
+                nameDescription: 'The episode title (e.g. `Pilot`), used to match the episode when `Season` and `Number` are not provided.'
+                dateFormat: Required
+                dateDescription: 'The date when you watched the episode, using any standard JavaScript format.'
     result:
         title: 'Import completed'
         watchedAdded: '**1** watched movie has been added.|**{count}** watched movies have been added.'
         pendingAdded: '**1** movie has been added to watch later.|**{count}** movies have been added to watch later.'
+        droppedAdded: '**1** dropped movie has been added.|**{count}** dropped movies have been added.'
+        showsWatchingAdded: '**1** show has been added as watching.|**{count}** shows have been added as watching.'
+        showsCompletedAdded: '**1** completed show has been added.|**{count}** completed shows have been added.'
+        showsPendingAdded: '**1** show has been added to watch later.|**{count}** shows have been added to watch later.'
+        showsDroppedAdded: '**1** dropped show has been added.|**{count}** dropped shows have been added.'
+        episodesWatchedAdded: '**1** episode has been marked as watched.|**{count}** episodes have been marked as watched.'
         ignored: 'were ignored.'
         unprocessed: "weren't processed because you stopped the operation."
         invalid: 'contained validation errors.'
         failed: 'failed on import.'
         viewDetails: 'view details'
-        movieAlreadyInCollection: 'You already have **{title}** in your collection.'
-        movieAlreadyInCollectionRated: 'You already have **{title}** in your collection, but its rating has been imported.'
+        mediaAlreadyInCollection: 'You already have **{title}** in your collection.'
+        mediaAlreadyInCollectionRated: 'You already have **{title}** in your collection, but its rating has been imported.'
+        episodeAlreadyWatched: 'You already watched **{episode}** from **{show}**.'
+        episodeShowFailed: 'Skipped because **{show}** failed to import.'
+        invalidStatusForType: 'Status "{status}" is not valid for {type} (valid: {valid}).'
         details:
             watchedTitle: 'Watched movies added'
             pendingTitle: 'Pending movies added'
+            droppedTitle: 'Dropped movies added'
+            showsWatchingTitle: 'Watching shows added'
+            showsCompletedTitle: 'Completed shows added'
+            showsPendingTitle: 'Pending shows added'
+            showsDroppedTitle: 'Dropped shows added'
+            episodesWatchedTitle: 'Episodes marked as watched'
             ignoredTitle: 'Ignored items'
             unprocessedTitle: 'Unprocessed items'
             unprocessedItem: 'Item'

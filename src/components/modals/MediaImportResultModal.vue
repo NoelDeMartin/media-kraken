@@ -1,28 +1,31 @@
 <template>
     <Modal :title="$t('import.result.title')">
         <ul class="mt-2 flex flex-col gap-3">
-            <li v-if="watchedCount > 0" class="flex flex-col">
+            <li v-for="section in addedSections" :key="section.titleKey" class="flex flex-col">
                 <div class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                    <i-material-symbols-check class="size-5 text-green-600 dark:text-green-400" />
-                    <Markdown :text="$t('import.result.watchedAdded', { count: watchedCount })" inline />
+                    <component :is="section.icon" class="size-5" :class="section.iconClass" />
+                    <Markdown :text="$t(section.titleKey, { count: section.items.length })" inline />
                 </div>
                 <button
                     type="button"
                     class="ml-7 cursor-pointer text-left text-xs text-blue-600 hover:underline dark:text-blue-400"
-                    @click="inspectWatched"
+                    @click="inspectAdded(section.detailsTitleKey, section.items)"
                 >
                     {{ $t('import.result.viewDetails') }}
                 </button>
             </li>
-            <li v-if="pendingCount > 0" class="flex flex-col">
+            <li v-if="result.episodesWatched.length > 0" class="flex flex-col">
                 <div class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                    <i-mdi-clock-outline class="size-5 text-blue-600 dark:text-blue-400" />
-                    <Markdown :text="$t('import.result.pendingAdded', { count: pendingCount })" inline />
+                    <i-material-symbols-check class="size-5 text-green-600 dark:text-green-400" />
+                    <Markdown
+                        :text="$t('import.result.episodesWatchedAdded', { count: result.episodesWatched.length })"
+                        inline
+                    />
                 </div>
                 <button
                     type="button"
                     class="ml-7 cursor-pointer text-left text-xs text-blue-600 hover:underline dark:text-blue-400"
-                    @click="inspectPending"
+                    @click="inspectEpisodesWatched"
                 >
                     {{ $t('import.result.viewDetails') }}
                 </button>
@@ -94,25 +97,89 @@
 <script setup lang="ts">
 import { translate, UI, useModal } from '@aerogel/core';
 import { computed } from 'vue';
+import IconCheck from '~icons/material-symbols/check';
+import IconClockOutline from '~icons/mdi/clock-outline';
+import IconPlayCircleOutline from '~icons/mdi/play-circle-outline';
+import IconArchiveFill from '~icons/ph/archive-fill';
 
 import type { ImportMediaJobResult } from '@/jobs/ImportMedia';
+import { mediaDisplayName, type Media } from '@/lib/media';
+import Movie from '@/models/Movie';
+import Show from '@/models/Show';
 
 const { result } = defineProps<{ result: ImportMediaJobResult }>();
 const { close } = useModal();
 
-const watchedCount = computed(() => result.added.filter((m) => m.watchingStatus === 'watched').length);
-const pendingCount = computed(() => result.added.filter((m) => m.watchingStatus === 'pending').length);
+const addedSections = computed(() => {
+    const movies = result.added.filter((media): media is Movie => media instanceof Movie);
+    const shows = result.added.filter((media): media is Show => media instanceof Show);
 
-function inspectWatched() {
-    const lines = result.added.filter((m) => m.watchingStatus === 'watched').map((m, i) => `${i + 1}. ${m.title}`);
+    return [
+        {
+            items: movies.filter((movie) => movie.watchingStatus === 'watched'),
+            titleKey: 'import.result.watchedAdded',
+            detailsTitleKey: 'import.result.details.watchedTitle',
+            icon: IconCheck,
+            iconClass: 'text-green-600 dark:text-green-400',
+        },
+        {
+            items: movies.filter((movie) => movie.watchingStatus === 'pending'),
+            titleKey: 'import.result.pendingAdded',
+            detailsTitleKey: 'import.result.details.pendingTitle',
+            icon: IconClockOutline,
+            iconClass: 'text-blue-600 dark:text-blue-400',
+        },
+        {
+            items: movies.filter((movie) => movie.watchingStatus === 'dropped'),
+            titleKey: 'import.result.droppedAdded',
+            detailsTitleKey: 'import.result.details.droppedTitle',
+            icon: IconArchiveFill,
+            iconClass: 'text-gray-600 dark:text-gray-400',
+        },
+        {
+            items: shows.filter((show) => show.watchingStatus === 'watching'),
+            titleKey: 'import.result.showsWatchingAdded',
+            detailsTitleKey: 'import.result.details.showsWatchingTitle',
+            icon: IconPlayCircleOutline,
+            iconClass: 'text-blue-600 dark:text-blue-400',
+        },
+        {
+            items: shows.filter((show) => show.watchingStatus === 'completed'),
+            titleKey: 'import.result.showsCompletedAdded',
+            detailsTitleKey: 'import.result.details.showsCompletedTitle',
+            icon: IconCheck,
+            iconClass: 'text-green-600 dark:text-green-400',
+        },
+        {
+            items: shows.filter((show) => show.watchingStatus === 'pending'),
+            titleKey: 'import.result.showsPendingAdded',
+            detailsTitleKey: 'import.result.details.showsPendingTitle',
+            icon: IconClockOutline,
+            iconClass: 'text-blue-600 dark:text-blue-400',
+        },
+        {
+            items: shows.filter((show) => show.watchingStatus === 'dropped'),
+            titleKey: 'import.result.showsDroppedAdded',
+            detailsTitleKey: 'import.result.details.showsDroppedTitle',
+            icon: IconArchiveFill,
+            iconClass: 'text-gray-600 dark:text-gray-400',
+        },
+    ].filter((section) => section.items.length > 0);
+});
 
-    UI.alert(translate('import.result.details.watchedTitle'), lines.join('\n'));
+function inspectAdded(titleKey: string, items: Media[]) {
+    const lines = items.map((media, i) => `${i + 1}. ${mediaDisplayName(media)}`);
+
+    UI.alert(translate(titleKey), lines.join('\n'));
 }
 
-function inspectPending() {
-    const lines = result.added.filter((m) => m.watchingStatus === 'pending').map((m, i) => `${i + 1}. ${m.title}`);
+function inspectEpisodesWatched() {
+    const lines = result.episodesWatched.map(
+        ({ show, seasonNumber, episode }, i) =>
+            `${i + 1}. ${show.name} — ${seasonNumber}x${episode.number} ${episode.name}`,
+    );
 
-    UI.alert(translate('import.result.details.pendingTitle'), lines.join('\n'));
+    UI.alert(translate('import.result.details.episodesWatchedTitle'), lines.join('\n'));
 }
 
 function inspectIgnored() {

@@ -1,11 +1,9 @@
-import { parseDate, required } from '@noeldemartin/utils';
+import { parseDate, required, stringToSlug } from '@noeldemartin/utils';
 import { z } from 'zod';
 
-import type { ExternalMedia } from './MediaParser';
+import { ExternalEpisodeSchema, ExternalMovieSchema, ExternalShowSchema, type ExternalMedia } from './MediaParser';
 import MediaParser from './MediaParser';
 import NetflixDateParser from './NetflixDateParser';
-
-const SHOW_TITLE_REGEX = /((season|series)\s+\d+|limited\s+series):/i;
 
 const RowSchema = z.object({
     title: z.string(),
@@ -21,6 +19,7 @@ export default class NetflixParser extends MediaParser {
 
     async parse(csvRows: object[]): Promise<ExternalMedia[]> {
         const data: ExternalMedia[] = [];
+        const seenShows = new Set<string>();
         const parsedRows = csvRows.map((row) => RowSchema.safeParse(row));
         const dateParser = NetflixDateParser.fromDates(parsedRows.map((row) => row.data?.date).filter(Boolean));
 
@@ -31,18 +30,57 @@ export default class NetflixParser extends MediaParser {
                 continue;
             }
 
-            if (SHOW_TITLE_REGEX.test(parsedRow.data.title)) {
-                data.push({ skippedMessage: 'Not a movie', raw: parsedRow.data });
+            const watchedAt = dateParser?.parseDate(parsedRow.data.date) ?? parseDate(parsedRow.data.date);
+            const episode = this.parseSeasonTitleEpisode(parsedRow.data.title);
+
+            if (episode) {
+                const slug = stringToSlug(episode.showName);
+
+                if (!seenShows.has(slug)) {
+                    seenShows.add(slug);
+
+                    data.push(
+                        this.validateSchema(
+                            ExternalShowSchema,
+                            {
+                                type: 'show',
+                                name: episode.showName,
+                                watchingStatus: 'watching',
+                                raw: parsedRow.data,
+                            },
+                            parsedRow.data,
+                        ),
+                    );
+                }
+
+                data.push(
+                    this.validateSchema(
+                        ExternalEpisodeSchema,
+                        {
+                            type: 'episode',
+                            ...episode,
+                            watchedAt,
+                            raw: parsedRow.data,
+                        },
+                        parsedRow.data,
+                    ),
+                );
 
                 continue;
             }
 
-            data.push({
-                name: parsedRow.data.title,
-                type: 'movie',
-                watchedAt: dateParser?.parseDate(parsedRow.data.date) ?? parseDate(parsedRow.data.date),
-                raw: parsedRow.data,
-            });
+            data.push(
+                this.validateSchema(
+                    ExternalMovieSchema,
+                    {
+                        type: 'movie',
+                        name: parsedRow.data.title,
+                        watchedAt,
+                        raw: parsedRow.data,
+                    },
+                    parsedRow.data,
+                ),
+            );
         }
 
         return data;

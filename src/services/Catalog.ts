@@ -23,7 +23,7 @@ import MediaNotFoundError from '@/lib/errors/MediaNotFoundError';
 import { keywordGenreUrls } from '@/lib/genres';
 import { imdbUrl } from '@/lib/imdb';
 import type { Media } from '@/lib/media';
-import type { ExternalMedia } from '@/lib/parsers/MediaParser';
+import type { ExternalMovie, ExternalShow, ExternalUntypedMedia } from '@/lib/parsers/MediaParser';
 import { tmdbBackdropUrl, tmdbGenreUrl, tmdbMovieUrl, tmdbPosterUrl, tmdbProfileUrl, tmdbShowUrl } from '@/lib/tmdb';
 import type Episode from '@/models/Episode';
 import Movie from '@/models/Movie';
@@ -39,7 +39,6 @@ import TMDB, {
     type TMDBMediaWithStaff,
     type TMDBMovie,
     type TMDBMovieWithStaff,
-    type TMDBMovieSearchResult,
     type TMDBPerson,
     type TMDBSeason,
     type TMDBShow,
@@ -49,10 +48,14 @@ import TMDB, {
 
 const WATCHING_STATUSES_WITHOUT_SEASONS = ['dropped', 'pending'] satisfies ShowWatchingStatus[];
 
-type NewMovieOptions = {
+type MovieImportOptions = {
+    watchingStatus?: Nullable<MovieWatchingStatus>;
     watchedAt?: Nullable<Date>;
     rating?: Nullable<number>;
+    notes?: Nullable<string>;
 };
+
+export type ResolvedExternalMedia = { type: 'movie'; tmdb: TMDBMovie } | { type: 'show'; tmdb: TMDBShow };
 
 export class CatalogService extends Service {
     public ignoresSeasons(watchingStatus: ShowWatchingStatus): boolean {
@@ -148,30 +151,39 @@ export class CatalogService extends Service {
         await this.sync(model);
     }
 
-    public async newFromExternal(media: ExternalMedia): Promise<Movie> {
-        const options = { watchedAt: media.watchedAt, rating: media.rating };
+    public async resolveFromExternal(
+        media: ExternalMovie | ExternalShow | ExternalUntypedMedia,
+    ): Promise<ResolvedExternalMedia> {
+        let lastError: unknown;
+
+        if (media.tmdbId !== undefined && media.type) {
+            try {
+                return await this.resolveFromTmdb(media.tmdbId, media.type);
+            } catch (error) {
+                lastError = error;
+            }
+        }
 
         if (media.imdbId) {
-            return this.newMovieFromImdb(media.imdbId, options);
+            try {
+                return await this.resolveFromImdb(media.imdbId, media.type);
+            } catch (error) {
+                lastError = error;
+            }
         }
 
-        if (media.type && media.type !== 'movie') {
-            throw new Error(`Importing ${media.type} is not supported yet`);
+        if (media.name) {
+            return this.resolveFromName(media.name, {
+                type: media.type,
+                watchedAt: 'watchedAt' in media ? media.watchedAt : undefined,
+            });
         }
 
-        if (!media.name) {
-            throw new MediaNotFoundError();
-        }
-
-        return this.newMovieFromName(media.name, options);
+        throw lastError ?? new MediaNotFoundError();
     }
 
-    public async newMovieFromImdb(imdbId: string, options: NewMovieOptions = {}): Promise<Movie> {
-        const { movie, show } = await TMDB.findByImdbId(imdbId);
-
-        if (show) {
-            throw new Error(`Importing shows is not supported yet`);
-        }
+    public async newMovieFromImdb(imdbId: string, options: MovieImportOptions = {}): Promise<Movie> {
+        const { movie } = await TMDB.findByImdbId(imdbId);
 
         if (!movie) {
             throw new MediaNotFoundError();
@@ -182,30 +194,9 @@ export class CatalogService extends Service {
 
     public async importMovieFromTMDB(
         tmdbMovieId: number,
-        options: {
-            watchingStatus?: Nullable<MovieWatchingStatus>;
-            rating?: Nullable<number>;
-            notes?: Nullable<string>;
-        } = {},
+        options: MovieImportOptions = {},
     ): Promise<ModelWithUrl<Movie>> {
-        const details = await TMDB.getMovie(tmdbMovieId, { includeCredits: true, includeKeywords: true });
-        const movie = new Movie(this.getMovieAttributes(details));
-
-        movie.mintUrl();
-
-        this.attachStaff(movie, details);
-
-        if (options.watchingStatus) {
-            movie.setWatchingStatus(options.watchingStatus);
-        }
-
-        if (!isNullable(options.rating)) {
-            movie.setRating(options.rating);
-        }
-
-        if (options.notes) {
-            movie.setNotes(options.notes);
-        }
+        const movie = await this.newMovieFromTMDB(tmdbMovieId, options);
 
         return movie.save();
     }
@@ -536,26 +527,62 @@ export class CatalogService extends Service {
         return !!person && !!crew?.some((crewMember) => crewMember.url === person.url);
     }
 
-    private async newMovieFromName(name: string, options: NewMovieOptions = {}): Promise<Movie> {
+    private async resolveFromTmdb(tmdbId: number, type: 'movie' | 'show'): Promise<ResolvedExternalMedia> {
+        if (type === 'movie') {
+            const movie = await TMDB.getMovie(tmdbId, { includeCredits: false, includeKeywords: false });
+
+            return { type: 'movie', tmdb: movie };
+        }
+
+        const { details } = await TMDB.getShow(tmdbId, {
+            includeSeasons: false,
+            includeCredits: false,
+            includeKeywords: false,
+        });
+
+        return { type: 'show', tmdb: details };
+    }
+
+    private async resolveFromImdb(imdbId: string, type?: 'movie' | 'show'): Promise<ResolvedExternalMedia> {
+        const { movie, show } = await TMDB.findByImdbId(imdbId);
+
+        if (movie && type !== 'show') {
+            return { type: 'movie', tmdb: movie };
+        }
+
+        if (show && type !== 'movie') {
+            return { type: 'show', tmdb: show };
+        }
+
+        throw new MediaNotFoundError();
+    }
+
+    private async resolveFromName(
+        name: string,
+        options: { type?: 'movie' | 'show'; watchedAt?: Nullable<Date> } = {},
+    ): Promise<ResolvedExternalMedia> {
         const slug = stringToSlug(name);
-        const results = await TMDB.search(name, { types: 'movie' });
-        const match =
-            results.find(
-                (result): result is TMDBMovieSearchResult =>
-                    result.media_type === 'movie' &&
-                    !!result.release_date &&
-                    (!options.watchedAt || new Date(result.release_date) <= options.watchedAt) &&
-                    stringToSlug(result.title) === slug,
-            ) ?? null;
+        const types = options.type === 'movie' ? 'movie' : options.type === 'show' ? 'tv' : undefined;
+        const results = await TMDB.search(name, { types });
+        const match = results.find((result) => {
+            const title = result.media_type === 'movie' ? result.title : result.name;
+            const releaseDate = result.media_type === 'movie' ? result.release_date : result.first_air_date;
+
+            return (
+                !!releaseDate &&
+                (!options.watchedAt || new Date(releaseDate) <= options.watchedAt) &&
+                stringToSlug(title) === slug
+            );
+        });
 
         if (!match) {
             throw new MediaNotFoundError();
         }
 
-        return this.newMovieFromTMDB(match.id, options);
+        return match.media_type === 'movie' ? { type: 'movie', tmdb: match } : { type: 'show', tmdb: match };
     }
 
-    private async newMovieFromTMDB(tmdbId: number, options: NewMovieOptions = {}): Promise<Movie> {
+    private async newMovieFromTMDB(tmdbId: number, options: MovieImportOptions = {}): Promise<Movie> {
         const details = await TMDB.getMovie(tmdbId, { includeCredits: true, includeKeywords: true });
         const movie = new Movie(this.getMovieAttributes(details));
 
@@ -563,12 +590,18 @@ export class CatalogService extends Service {
 
         this.attachStaff(movie, details);
 
-        if (options.watchedAt) {
+        if (options.watchingStatus) {
+            movie.setWatchingStatus(options.watchingStatus, options.watchedAt ?? undefined);
+        } else if (options.watchedAt) {
             movie.setWatchingStatus('watched', options.watchedAt);
         }
 
         if (!isNullable(options.rating)) {
             movie.setRating(options.rating);
+        }
+
+        if (options.notes) {
+            movie.setNotes(options.notes);
         }
 
         return movie;

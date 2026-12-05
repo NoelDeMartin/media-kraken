@@ -7,6 +7,11 @@
             :loading
             :menu="[
                 {
+                    icon: IconUpload,
+                    label: $t('shows.import'),
+                    click: () => $ui.modal(MediaImportModal, { defaultType: 'show' }),
+                },
+                {
                     icon: IconSync,
                     label: $t('media.synchronizeAll'),
                     click: () => $ui.modal(MediaSynchronizeModal, { media: allShows, type: 'shows' }),
@@ -82,7 +87,9 @@ import { useModels } from '@aerogel/reactivity';
 import { arraySorted } from '@noeldemartin/utils';
 import { computed, useTemplateRef } from 'vue';
 import IconSync from '~icons/mdi/sync';
+import IconUpload from '~icons/mdi/upload';
 
+import MediaImportModal from '@/components/modals/MediaImportModal.vue';
 import MediaSynchronizeModal from '@/components/modals/MediaSynchronizeModal.vue';
 import ShowsFilterModal from '@/components/modals/ShowsFilterModal.vue';
 import { useMediaFilters } from '@/lib/composables/useMediaFilters';
