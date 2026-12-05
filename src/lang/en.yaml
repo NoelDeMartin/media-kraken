@@ -215,6 +215,24 @@ media:
     synchronized: 'Metadata synchronized'
     synchronizeAll: 'Synchronize all metadata'
     synchronizing: 'Synchronizing metadata...'
+    synchronizeModal:
+        empty:
+            movies: 'There are no movies to synchronize.'
+            shows: 'There are no TV shows to synchronize.'
+        upToDate:
+            movies: 'All {total} movies already have metadata.'
+            shows: 'All {total} TV shows already have metadata.'
+        pendingOne:
+            movies: '1 of {total} movies is missing metadata and will be synchronized.'
+            shows: '1 of {total} TV shows is missing metadata and will be synchronized.'
+        pending:
+            movies: '{count} of {total} movies are missing metadata and will be synchronized.'
+            shows: '{count} of {total} TV shows are missing metadata and will be synchronized.'
+        force: 'Force refresh all metadata'
+        forceDescription:
+            movies: 'Re-fetch metadata from TMDB for all {total} movies, even those already synchronized. This may take a while.'
+            shows: 'Re-fetch metadata from TMDB for all {total} TV shows, even those already synchronized. This may take a while.'
+        submit: 'Synchronize'
     identify:
         title: 'Identify source'
         searchPlaceholder: 'Search movies or TV shows...'
@@ -244,12 +262,16 @@ genres:
     artificialIntelligence: 'Artificial Intelligence'
     biopic: 'Biopic'
     christmas: 'Christmas'
+    courtroom: 'Courtroom'
+    disaster: 'Disaster'
     dystopia: 'Dystopia'
     foundFootage: 'Found Footage'
     heist: 'Heist'
+    lgbtq: 'LGBTQ+'
     martialArts: 'Martial Arts'
     mecha: 'Mecha'
     musical: 'Musical'
+    noir: 'Noir'
     postApocalyptic: 'Post-apocalyptic'
     prison: 'Prison'
     slasher: 'Slasher'
@@ -257,6 +279,7 @@ genres:
     spy: 'Spy'
     stopMotion: 'Stop Motion'
     superhero: 'Superhero'
+    survival: 'Survival'
     timeTravel: 'Time Travel'
     vampire: 'Vampire'
     zombie: 'Zombie'

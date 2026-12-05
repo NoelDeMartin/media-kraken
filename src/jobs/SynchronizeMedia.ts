@@ -9,9 +9,17 @@ import ProcessingJob from './ProcessingJob';
 
 const CHUNK_SIZE = 10;
 
+export interface SynchronizeMediaOptions {
+    force?: boolean;
+}
+
 export default class SynchronizeMedia extends ProcessingJob<Media, void> {
-    constructor(media: Media[]) {
+    private readonly force: boolean;
+
+    constructor(media: Media[], options: SynchronizeMediaOptions = {}) {
         super(media);
+
+        this.force = options.force ?? false;
     }
 
     protected override async run(): Promise<void> {
@@ -28,7 +36,9 @@ export default class SynchronizeMedia extends ProcessingJob<Media, void> {
 
             await Promise.all(
                 media.map(async (item, itemIndex) => {
-                    await Catalog.syncIfNeeded(item).catch((error) =>
+                    const sync = this.force ? Catalog.sync(item) : Catalog.syncIfNeeded(item);
+
+                    await sync.catch((error) =>
                         Errors.report(
                             new Error(`Failed to synchronize media (${routeUrl(item.route)})`, { cause: error }),
                         ),

@@ -9,10 +9,7 @@
                 {
                     icon: IconSync,
                     label: $t('media.synchronizeAll'),
-                    click: () =>
-                        $ui.runJob(new SynchronizeMedia(allShows), {
-                            message: $t('media.synchronizing'),
-                        }),
+                    click: () => $ui.modal(MediaSynchronizeModal, { media: allShows, type: 'shows' }),
                 },
             ]"
         >
@@ -49,6 +46,7 @@
                         <span class="sr-only">{{ $t('shows.advancedFilters.button') }}</span>
                     </Button>
                     <FluidSearch
+                        ref="quickFilter"
                         v-model="quickFilter"
                         :placeholder="$t('shows.quickFilter')"
                         :label="$t('shows.quickFilterTitle')"
@@ -79,14 +77,14 @@
 </template>
 
 <script setup lang="ts">
-import { UI } from '@aerogel/core';
+import { UI, useKeyboardShortcut } from '@aerogel/core';
 import { useModels } from '@aerogel/reactivity';
 import { arraySorted } from '@noeldemartin/utils';
-import { computed } from 'vue';
+import { computed, useTemplateRef } from 'vue';
 import IconSync from '~icons/mdi/sync';
 
+import MediaSynchronizeModal from '@/components/modals/MediaSynchronizeModal.vue';
 import ShowsFilterModal from '@/components/modals/ShowsFilterModal.vue';
-import SynchronizeMedia from '@/jobs/SynchronizeMedia';
 import { useMediaFilters } from '@/lib/composables/useMediaFilters';
 import { toSearchText } from '@/lib/media';
 import {
@@ -100,6 +98,7 @@ import {
 } from '@/lib/shows';
 import Show from '@/models/Show';
 
+const $quickFilter = useTemplateRef('quickFilter');
 const { models: allShows, loading } = useModels(Show);
 const {
     quickFilter,
@@ -136,4 +135,6 @@ async function updateAdvancedFilters() {
         advancedFilters.value = filters;
     }
 }
+
+useKeyboardShortcut('f', () => $quickFilter.value?.focus());
 </script>

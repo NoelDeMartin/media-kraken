@@ -37,6 +37,14 @@ const renderedLabel = computed(() => label ?? translate('ui.searchLabel'));
 const renderedSearchingLabel = computed(() => searchingLabel ?? translate('ui.searchLabel'));
 const renderedPlaceholder = computed(() => placeholder ?? translate('ui.searchPlaceholder'));
 
+async function focus() {
+    query.value ??= '';
+
+    await nextTick();
+
+    $input.value?.focus();
+}
+
 function onBlur() {
     if (query.value !== '') {
         return;
@@ -54,4 +62,6 @@ watch(query, async (newValue, oldValue) => {
 
     $input.value?.focus();
 });
+
+defineExpose({ focus });
 </script>

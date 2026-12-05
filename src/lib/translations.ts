@@ -14,7 +14,9 @@ export function translateGenre(genre: GenreKey): string | null {
     }
 
     if (wikidataName) {
-        return translate(`genres.${stringToCamelCase(wikidataName)}`);
+        const key = stringToCamelCase(wikidataName.replace(/\+/g, '').replace(/^[A-Z]+$/, (s) => s.toLowerCase()));
+
+        return translate(`genres.${key}`);
     }
 
     return null;

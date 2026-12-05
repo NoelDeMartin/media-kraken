@@ -32,16 +32,27 @@ describe('Genres', () => {
         expect(keywordGenreUrls(['christmas spirit'])).toEqual(['http://www.wikidata.org/entity/Q28026639']);
         expect(keywordGenreUrls(['post-apocalyptic future'])).toEqual(['http://www.wikidata.org/entity/Q1341051']);
         expect(keywordGenreUrls(['claymation'])).toEqual(['http://www.wikidata.org/entity/Q18089587']);
+        expect(keywordGenreUrls(['lgbt teen'])).toEqual(['http://www.wikidata.org/entity/Q20442589']);
+        expect(keywordGenreUrls(['natural disaster'])).toEqual(['http://www.wikidata.org/entity/Q846544']);
+        expect(keywordGenreUrls(['courtroom drama'])).toEqual(['http://www.wikidata.org/entity/Q643873']);
+        expect(keywordGenreUrls(['survival horror'])).toEqual(['http://www.wikidata.org/entity/Q15898171']);
+        expect(keywordGenreUrls(['neo-noir'])).toEqual(['http://www.wikidata.org/entity/Q185867']);
     });
 
     it('Detects genres from exact keywords', () => {
         expect(keywordGenreUrls(['Prison'])).toEqual(['http://www.wikidata.org/entity/Q586250']);
+        expect(keywordGenreUrls(['jail'])).toEqual(['http://www.wikidata.org/entity/Q586250']);
+        expect(keywordGenreUrls(['prison break'])).toEqual(['http://www.wikidata.org/entity/Q586250']);
+        expect(keywordGenreUrls(['death row'])).toEqual(['http://www.wikidata.org/entity/Q586250']);
         expect(keywordGenreUrls(['artificial intelligence (a.i.)'])).toEqual([
             'http://www.wikidata.org/entity/Q25933185',
         ]);
         expect(keywordGenreUrls(['giant robot'])).toEqual(['http://www.wikidata.org/entity/Q4292083']);
         expect(keywordGenreUrls(["women's prison"])).toEqual(['http://www.wikidata.org/entity/Q586250']);
-        expect(keywordGenreUrls(['prison guard', 'sports car'])).toEqual([]);
+        expect(keywordGenreUrls(['coming out'])).toEqual(['http://www.wikidata.org/entity/Q20442589']);
+        expect(keywordGenreUrls(['murder trial'])).toEqual(['http://www.wikidata.org/entity/Q643873']);
+        expect(keywordGenreUrls(['stranded'])).toEqual(['http://www.wikidata.org/entity/Q15898171']);
+        expect(keywordGenreUrls(['prison guard', 'sports car', 'time trial'])).toEqual([]);
         expect(keywordGenreUrls(['animated', 'animal'])).toEqual([]);
     });
 });
