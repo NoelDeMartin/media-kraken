@@ -3,12 +3,19 @@ app:
     nav:
         search: 'Press "s" to start searching'
         label: 'Main navigation'
+        menu: 'Open menu'
+        closeMenu: 'Close menu'
+        errorLogs: 'Error logs'
+        home: 'Home'
         discover: 'Discover'
         collection: 'My Collection'
         movies: 'My Movies'
         shows: 'My Shows'
         lists: 'My Lists'
         stats: 'Stats'
+        mobileMovies: 'Movies'
+        mobileShows: 'Shows'
+        mobileLists: 'Lists'
     search:
         label: 'Search movies and shows'
         placeholder: 'Search movies and shows...'
@@ -38,6 +45,7 @@ welcome:
 
 home:
     title: 'Home'
+    viewAll: 'View all'
     shows: 'Continue watching'
     showsAll: 'View all shows'
     movies: 'Prepare the popcorn'
@@ -68,7 +76,8 @@ movies:
     quickFilterLabel: 'Movies filter'
     quickFilterTitle: 'Filter movies by title'
     noResults: "I couldn't find any movie with those filters, try with a different search."
-    emptyCollection: "You don't have any movies in your collection yet, add one using the search box at the top!"
+    emptyCollection: "You don't have any movies in your collection yet, {search} to add one!"
+    emptyCollectionSearch: 'use the search'
     viewGrid: 'View as grid'
     viewList: 'View as list'
     clearFilters: 'Clear filters'
@@ -158,7 +167,8 @@ shows:
     quickFilterLabel: 'Shows filter'
     quickFilterTitle: 'Filter shows by name'
     noResults: "I couldn't find any show with those filters, try with a different search."
-    emptyCollection: "You don't have any shows in your collection yet, add one using the search box at the top!"
+    emptyCollection: "You don't have any shows in your collection yet, {search} to add one!"
+    emptyCollectionSearch: 'use the search'
     viewGrid: 'View as grid'
     viewList: 'View as list'
     clearFilters: 'Clear filters'

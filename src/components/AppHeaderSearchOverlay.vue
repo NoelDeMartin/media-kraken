@@ -1,14 +1,14 @@
 <template>
-    <div class="bg-background right-edge absolute top-8 bottom-0 left-16 z-10 flex items-center pl-2">
+    <div class="flex items-center">
         <MediaSearch
-            ref="$mediaSearchRef"
+            ref="mediaSearch"
             :loading
             :results
             v-model:open="open"
             v-model:query="query"
             @select="selectResult($event)"
             @exit="close({ refocusButton: true })"
-            @blur="close({ refocusButton: false })"
+            @blur="onBlur()"
         />
         <div class="sr-only" aria-live="polite" aria-atomic="true">
             <template v-if="trimmedQuery.length > 0">
@@ -53,9 +53,13 @@ interface CollectionSearchIndex {
 
 const COLLECTION_INDEX_CACHE_KEY = 'search-collection-index';
 
-const emit = defineEmits<{ close: [options: { refocusButton: boolean }] }>();
+const emit = defineEmits<{
+    close: [options: { refocusButton: boolean }];
+    blur: [];
+}>();
+const { autofocus } = defineProps<{ autofocus?: boolean }>();
 
-const $mediaSearchRef = useTemplateRef('$mediaSearchRef');
+const $mediaSearch = useTemplateRef('mediaSearch');
 const open = ref(false);
 const { query, trimmedQuery, loading, results: searchResults, getTMDBResult } = useMediaSearch();
 const { value: cachedIndex } = useCache<CollectionSearchIndex>(COLLECTION_INDEX_CACHE_KEY, {
@@ -119,6 +123,12 @@ function close(options: { refocusButton: boolean }) {
     emit('close', options);
 }
 
+function onBlur() {
+    open.value = false;
+
+    emit('blur');
+}
+
 async function selectResult(result: MediaSearchResult) {
     if (result.collectionEntry) {
         close({ refocusButton: false });
@@ -160,8 +170,14 @@ watch(trimmedQuery, (newQuery) => {
 });
 
 onMounted(async () => {
+    if (!autofocus) {
+        return;
+    }
+
     await nextTick();
 
-    $mediaSearchRef.value?.focus();
+    $mediaSearch.value?.focus();
 });
+
+defineExpose({ focus: () => $mediaSearch.value?.focus() });
 </script>

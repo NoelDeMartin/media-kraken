@@ -1,15 +1,28 @@
 <template>
     <section>
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <SectionTitle>
+            <SectionTitle class="w-full md:w-auto">
                 <i-ph-compass class="size-6" />
                 {{ $t('discover.recommendations.title') }}
+                <template #actions>
+                    <Button
+                        variant="ghost"
+                        :disabled="loading"
+                        :title="$t('discover.recommendations.shuffle')"
+                        class="md:hidden"
+                        @click="shuffleRecommendations()"
+                    >
+                        <i-ph-shuffle class="size-5" />
+                        <span class="sr-only">{{ $t('discover.recommendations.shuffle') }}</span>
+                    </Button>
+                </template>
             </SectionTitle>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
                 <Button
                     variant="ghost"
                     :disabled="loading"
                     :title="$t('discover.recommendations.shuffle')"
+                    class="hidden md:inline-flex"
                     @click="shuffleRecommendations()"
                 >
                     <i-ph-shuffle class="size-5" />
@@ -24,12 +37,13 @@
                     :render-option="(source) => source.label"
                     :compare-options="(a, b) => a.name === b.name"
                     :aria-label="$t('discover.recommendations.filterByCategory')"
-                    class="w-48"
+                    class="order-2 w-full md:order-none md:w-48"
                 />
                 <RadioTabs
                     v-model="mediaType"
                     :options="mediaTypeOptions"
                     :aria-label="$t('discover.recommendations.filter')"
+                    class="order-1 w-full md:order-none md:w-auto"
                 />
             </div>
         </div>

@@ -28,7 +28,8 @@
 
         <HeadlessComboboxContent
             id="search-results"
-            class="bg-surface mt-1 max-h-[calc(100dvh-(--spacing(26)))] w-full overflow-auto rounded-md p-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm dark:ring-white/10"
+            class="bg-surface z-20 mt-1 max-h-[calc(100dvh-(--spacing(26)))] w-full overflow-auto rounded-md p-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden max-md:w-[calc(100vw-2*var(--spacing-edge))] sm:text-sm dark:ring-white/10"
+            :collision-padding="16"
         >
             <div
                 v-if="loading"

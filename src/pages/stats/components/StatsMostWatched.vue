@@ -6,6 +6,7 @@
                 v-model="mediaFilter"
                 :options="mediaFilterOptions"
                 :aria-label="$t('stats.mostWatched.filter')"
+                class="w-full md:w-auto"
             />
         </div>
         <div class="mt-4 grid gap-4 md:grid-cols-2">

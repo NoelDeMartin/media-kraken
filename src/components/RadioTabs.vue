@@ -4,7 +4,7 @@
             v-for="option in options"
             :key="option.value"
             :value="option.value"
-            class="focus-visible:outline-primary-500 hover:text-primary-text data-[state=checked]:bg-surface data-[state=checked]:text-primary-text cursor-pointer rounded-sm px-3 py-1 text-sm font-medium text-gray-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 data-[state=checked]:shadow-sm dark:text-gray-400"
+            class="focus-visible:outline-primary-500 hover:text-primary-text data-[state=checked]:bg-surface data-[state=checked]:text-primary-text flex-1 cursor-pointer rounded-sm px-3 py-1 text-center text-sm font-medium whitespace-nowrap text-gray-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 data-[state=checked]:shadow-sm dark:text-gray-400"
         >
             {{ option.label }}
         </RadioGroupItem>

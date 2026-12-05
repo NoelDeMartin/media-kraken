@@ -11,12 +11,18 @@
         leave-from-class="opacity-100"
         leave-to-class="opacity-0"
     >
-        <AppHeaderSearchOverlay v-if="searching" @close="closeSearch($event)" />
+        <AppHeaderSearchOverlay
+            v-if="searching"
+            autofocus
+            class="bg-background right-edge absolute top-8 bottom-0 left-16 z-10 pl-2"
+            @close="closeSearch($event)"
+            @blur="closeSearch({ refocusButton: false })"
+        />
     </Transition>
 </template>
 
 <script setup lang="ts">
-import { useKeyboardShortcut } from '@aerogel/core';
+import { useEvent, useKeyboardShortcut } from '@aerogel/core';
 import { nextTick, ref, useTemplateRef, watch } from 'vue';
 
 let refocusButton = false;
@@ -32,6 +38,7 @@ function closeSearch(options: { refocusButton: boolean }) {
     searching.value = false;
 }
 
+useEvent('search:open', () => (searching.value = true));
 useKeyboardShortcut('s', () => (searching.value = true));
 
 watch(searching, async () => {

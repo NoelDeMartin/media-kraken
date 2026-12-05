@@ -1,7 +1,7 @@
 <template>
     <Page>
-        <PageTitle>{{ $t('discover.title') }}</PageTitle>
-        <div class="mt-6 flex flex-col gap-10">
+        <PageTitle class="sr-only">{{ $t('discover.title') }}</PageTitle>
+        <div class="flex flex-col gap-10">
             <DiscoverFollowSuggestions />
             <DiscoverFollowingLists />
             <DiscoverRecommendations />

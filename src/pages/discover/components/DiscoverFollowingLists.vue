@@ -4,14 +4,9 @@
             <i-ph-users-three class="size-6" />
             {{ $t('discover.followingLists') }}
             <template #actions>
-                <Button
-                    variant="secondary"
-                    size="small"
-                    :title="$t('discover.manageFollows.action')"
-                    @click="$ui.modal(FollowsModal)"
-                >
-                    <i-ph-users class="size-4" />
-                    <span class="sr-only sm:not-sr-only">{{ $t('discover.manageFollows.action') }}</span>
+                <Button variant="ghost" :title="$t('discover.manageFollows.action')" @click="$ui.modal(FollowsModal)">
+                    <i-ph-user-list class="size-5" />
+                    <span class="sr-only">{{ $t('discover.manageFollows.action') }}</span>
                 </Button>
             </template>
         </SectionTitle>
