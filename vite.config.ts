@@ -4,8 +4,7 @@ import Workspace from 'vite-plugin-multi-root-workspace';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
-    base: '/',
-    plugins: [Aerogel({ name: 'Media Kraken' }), Workspace()],
+    plugins: [Aerogel({ baseUrl: 'https://media-kraken.noeldemartin.com', name: 'Media Kraken' }), Workspace()],
     fmt,
     lint: { extends: [lint] },
 });
