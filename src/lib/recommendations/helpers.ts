@@ -1,6 +1,7 @@
 import { Cache } from '@aerogel/core';
 import { DAY_MILLISECONDS, arrayUnique, isInstanceOf } from '@noeldemartin/utils';
 
+import { normalizeExternalUrl } from '@/lib/domains';
 import { mediaDisplayName } from '@/lib/media';
 import { tmdbPosterUrl } from '@/lib/tmdb';
 import Movie from '@/models/Movie';
@@ -42,14 +43,14 @@ export function getMediaCanonicalId(media: Movie | Show): string {
     }
 
     return (
-        media.externalUrls[0] ??
+        media.externalUrls.map(normalizeExternalUrl)[0] ??
         media.url ??
         `${isInstanceOf(media, Movie) ? 'movie' : 'show'}:${mediaDisplayName(media)}`
     );
 }
 
 export function getMediaIdentityKeys(media: Movie | Show): string[] {
-    const keys = [getMediaCanonicalId(media), ...media.externalUrls];
+    const keys = [getMediaCanonicalId(media), ...media.externalUrls.map(normalizeExternalUrl)];
 
     if (media.url) {
         keys.push(media.url);

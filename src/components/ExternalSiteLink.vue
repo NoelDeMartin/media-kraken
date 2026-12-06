@@ -9,27 +9,25 @@
 
 <script setup lang="ts">
 import { urlParse } from '@noeldemartin/utils';
-import { computed } from 'vue';
+import { computed, type Component } from 'vue';
 import IconImdb from '~icons/app/imdb';
 import IconTmdb from '~icons/app/tmdb';
+import IconWikidata from '~icons/app/wikidata';
 import IconExternalLink from '~icons/mdi/open-in-new';
 
-const ICONS = {
-    'themoviedb.org': {
-        component: IconTmdb,
-        class: 'w-10 h-6',
-    },
-    'imdb.com': {
-        component: IconImdb,
-        class: 'w-10 h-6',
-    },
-    default: {
-        component: IconExternalLink,
-        class: 'size-6',
-    },
+import { externalSite, type ExternalSite } from '@/lib/domains';
+
+const SITE_ICONS: Record<ExternalSite, Component> = {
+    tmdb: IconTmdb,
+    imdb: IconImdb,
+    wikidata: IconWikidata,
 };
 
 const { url } = defineProps<{ url: string }>();
 const domain = computed(() => urlParse(url)?.domain?.replace(/^www\./, ''));
-const icon = computed(() => ICONS[domain.value as keyof typeof ICONS] ?? ICONS.default);
+const icon = computed(() => {
+    const site = externalSite(url);
+
+    return site ? { component: SITE_ICONS[site], class: 'w-10 h-6' } : { component: IconExternalLink, class: 'size-6' };
+});
 </script>

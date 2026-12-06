@@ -651,23 +651,25 @@ import:
 
             ## CSV format
 
-            Create a single CSV with these column headers: Type, Name, IMDb, TMDB, Show Name, Show IMDb, Show TMDB, Season, Number, Status, Date, Rating
+            Create a single CSV with these column headers: Type, Name, IMDb, TMDB, Wikidata, Show Name, Show IMDb, Show TMDB, Show Wikidata, Season, Number, Status, Date, Rating
             Each row represents one movie, show, or watched episode. You can mix all three types in the same CSV.
 
             ### Movies (Type: movie)
             - Type — Required. Set to "movie".
-            - Name — One of IMDb, TMDB, or Name is required. The movie title, used to search TMDB.
-            - IMDb — One of IMDb, TMDB, or Name is required. The movie's IMDb ID (e.g. tt0245429) or IMDb URL.
-            - TMDB — One of IMDb, TMDB, or Name is required. The movie's numeric TMDB ID (e.g. 129) or TMDB URL.
+            - Name — One of IMDb, TMDB, Wikidata, or Name is required. The movie title, used to search TMDB.
+            - IMDb — One of IMDb, TMDB, Wikidata, or Name is required. The movie's IMDb ID (e.g. tt0245429) or IMDb URL.
+            - TMDB — One of IMDb, TMDB, Wikidata, or Name is required. The movie's numeric TMDB ID (e.g. 129) or TMDB URL.
+            - Wikidata — One of IMDb, TMDB, Wikidata, or Name is required. The movie's Wikidata ID (e.g. Q155653) or Wikidata URL.
             - Status — Optional. One of: "pending", "watched", or "dropped". Defaults to "watched" if Date is set, otherwise "pending".
             - Date — Optional. Watch date in any format accepted by JavaScript's Date.parse().
             - Rating — Optional. Whole number from 0 to 10 (convert proportionally if the source uses a different scale, e.g. 4.5/5 becomes 9).
 
             ### Shows (Type: show)
             - Type — Required. Set to "show".
-            - Name — One of IMDb, TMDB, or Name is required. The show title, used to search TMDB.
-            - IMDb — One of IMDb, TMDB, or Name is required. The show's IMDb ID (e.g. tt0903747) or IMDb URL.
-            - TMDB — One of IMDb, TMDB, or Name is required. The show's numeric TMDB ID (e.g. 1396) or TMDB URL.
+            - Name — One of IMDb, TMDB, Wikidata, or Name is required. The show title, used to search TMDB.
+            - IMDb — One of IMDb, TMDB, Wikidata, or Name is required. The show's IMDb ID (e.g. tt0903747) or IMDb URL.
+            - TMDB — One of IMDb, TMDB, Wikidata, or Name is required. The show's numeric TMDB ID (e.g. 1396) or TMDB URL.
+            - Wikidata — One of IMDb, TMDB, Wikidata, or Name is required. The show's Wikidata ID (e.g. Q1079) or Wikidata URL.
             - Status — Optional. One of: "pending", "watching", "completed", or "dropped". Defaults to "pending".
             - Date — Leave empty (dates apply to episodes instead).
             - Rating — Optional. Whole number from 0 to 10.
@@ -675,9 +677,10 @@ import:
             ### Episodes (Type: episode)
             Episodes are matched against a show already in the collection or listed in an earlier row of the CSV, so always put the parent show row before its episode rows.
             - Type — Required. Set to "episode".
-            - Show Name — One of Show IMDb, Show TMDB, or Show Name is required. The parent show's title.
-            - Show IMDb — One of Show IMDb, Show TMDB, or Show Name is required. The parent show's IMDb ID (e.g. tt0903747) or IMDb URL.
-            - Show TMDB — One of Show IMDb, Show TMDB, or Show Name is required. The parent show's TMDB ID (e.g. 1396) or TMDB URL.
+            - Show Name — One of Show IMDb, Show TMDB, Show Wikidata, or Show Name is required. The parent show's title.
+            - Show IMDb — One of Show IMDb, Show TMDB, Show Wikidata, or Show Name is required. The parent show's IMDb ID (e.g. tt0903747) or IMDb URL.
+            - Show TMDB — One of Show IMDb, Show TMDB, Show Wikidata, or Show Name is required. The parent show's TMDB ID (e.g. 1396) or TMDB URL.
+            - Show Wikidata — One of Show IMDb, Show TMDB, Show Wikidata, or Show Name is required. The parent show's Wikidata ID (e.g. Q1079) or Wikidata URL.
             - Season — Either Season & Number, or Name is required. The season number (e.g. 1). Must be provided together with Number.
             - Number — Either Season & Number, or Name is required. The episode number within the season (e.g. 1). Must be provided together with Season.
             - Name — Either Season & Number, or Name is required. The episode title (e.g. "Pilot"), used as a fallback if Season & Number are omitted.
@@ -687,11 +690,11 @@ import:
 
             ## Example
 
-            Type,Name,IMDb,TMDB,Show Name,Show IMDb,Show TMDB,Season,Number,Status,Date,Rating
-            movie,Spirited Away,tt0245429,129,,,,,,watched,2024-03-15,10
-            show,Breaking Bad,tt0903747,1396,,,,,,watching,,10
-            episode,Pilot,,,Breaking Bad,tt0903747,1396,1,1,,2024-01-20,
-            movie,Inception,,,,,,,,,2023-12-01,
+            Type,Name,IMDb,TMDB,Wikidata,Show Name,Show IMDb,Show TMDB,Show Wikidata,Season,Number,Status,Date,Rating
+            movie,Spirited Away,tt0245429,129,Q155653,,,,,,,watched,2024-03-15,10
+            show,Breaking Bad,tt0903747,1396,Q1079,,,,,,,watching,,10
+            episode,Pilot,,,,Breaking Bad,tt0903747,1396,Q1079,1,1,,2024-01-20,
+            movie,Inception,,,,,,,,,,,2023-12-01,
 
             ## What to do next
 
@@ -712,9 +715,11 @@ import:
                 name: Name
                 imdb: IMDb
                 tmdb: TMDB
+                wikidata: Wikidata
                 showName: Show Name
                 showImdb: Show IMDb
                 showTmdb: Show TMDB
+                showWikidata: Show Wikidata
                 season: Season
                 number: Number
                 type: Type
@@ -722,12 +727,14 @@ import:
                 date: Date
                 rating: Rating
             movie:
-                nameFormat: One of IMDb, TMDB, or Name is required
+                nameFormat: One of IMDb, TMDB, Wikidata, or Name is required
                 nameDescription: 'The movie title, used to search [TMDB](https://www.themoviedb.org/) for a match.'
-                imdbFormat: One of IMDb, TMDB, or Name is required
+                imdbFormat: One of IMDb, TMDB, Wikidata, or Name is required
                 imdbDescription: 'The IMDb ID of the movie (e.g. `tt0245429`) or IMDb URL, used to look it up on [TMDB](https://www.themoviedb.org/).'
-                tmdbFormat: One of IMDb, TMDB, or Name is required
+                tmdbFormat: One of IMDb, TMDB, Wikidata, or Name is required
                 tmdbDescription: 'The numeric [TMDB](https://www.themoviedb.org/) ID of the movie (e.g. `129`) or TMDB URL, used to fetch it directly.'
+                wikidataFormat: One of IMDb, TMDB, Wikidata, or Name is required
+                wikidataDescription: 'The [Wikidata](https://www.wikidata.org/) ID of the movie (e.g. `Q155653`) or Wikidata URL, used to look it up on [TMDB](https://www.themoviedb.org/).'
                 typeFormat: Required
                 typeDescription: 'Must be `movie`.'
                 statusFormat: Optional
@@ -737,12 +744,14 @@ import:
                 ratingFormat: Optional
                 ratingDescription: 'Your rating for the movie, as a whole number from 0 to 10.'
             show:
-                nameFormat: One of IMDb, TMDB, or Name is required
+                nameFormat: One of IMDb, TMDB, Wikidata, or Name is required
                 nameDescription: 'The show title, used to search [TMDB](https://www.themoviedb.org/) for a match.'
-                imdbFormat: One of IMDb, TMDB, or Name is required
+                imdbFormat: One of IMDb, TMDB, Wikidata, or Name is required
                 imdbDescription: 'The IMDb ID of the show (e.g. `tt0903747`) or IMDb URL, used to look it up on [TMDB](https://www.themoviedb.org/).'
-                tmdbFormat: One of IMDb, TMDB, or Name is required
+                tmdbFormat: One of IMDb, TMDB, Wikidata, or Name is required
                 tmdbDescription: 'The numeric [TMDB](https://www.themoviedb.org/) ID of the show (e.g. `1396`) or TMDB URL, used to fetch it directly.'
+                wikidataFormat: One of IMDb, TMDB, Wikidata, or Name is required
+                wikidataDescription: 'The [Wikidata](https://www.wikidata.org/) ID of the show (e.g. `Q1079`) or Wikidata URL, used to look it up on [TMDB](https://www.themoviedb.org/).'
                 typeFormat: Required
                 typeDescription: 'Must be `show`.'
                 statusFormat: Optional
@@ -752,12 +761,14 @@ import:
             episode:
                 typeFormat: Required
                 typeDescription: 'Must be `episode`.'
-                showNameFormat: One of Show IMDb, Show TMDB, or Show Name is required
+                showNameFormat: One of Show IMDb, Show TMDB, Show Wikidata, or Show Name is required
                 showNameDescription: "The parent show's title, used to match it in your collection."
-                showImdbFormat: One of Show IMDb, Show TMDB, or Show Name is required
+                showImdbFormat: One of Show IMDb, Show TMDB, Show Wikidata, or Show Name is required
                 showImdbDescription: "The parent show's IMDb ID (e.g. `tt0903747`) or IMDb URL, used to match it in your collection."
-                showTmdbFormat: One of Show IMDb, Show TMDB, or Show Name is required
+                showTmdbFormat: One of Show IMDb, Show TMDB, Show Wikidata, or Show Name is required
                 showTmdbDescription: "The parent show's [TMDB](https://www.themoviedb.org/) ID (e.g. `1396`) or TMDB URL, used to match it in your collection."
+                showWikidataFormat: One of Show IMDb, Show TMDB, Show Wikidata, or Show Name is required
+                showWikidataDescription: "The parent show's [Wikidata](https://www.wikidata.org/) ID (e.g. `Q1079`) or Wikidata URL, used to match it in your collection."
                 seasonFormat: Either Season & Number, or Name is required
                 seasonDescription: 'The season number (e.g. `1`). Must be used together with `Number`.'
                 numberFormat: Either Season & Number, or Name is required

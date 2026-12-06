@@ -184,4 +184,46 @@ describe('Catalog service', () => {
         expect(freshShow.creators).toHaveLength(0);
         expect(freshShow.cast?.map((role) => role.actor?.url)).toEqual([person.url]);
     });
+
+    it('Syncs movie external urls', async () => {
+        const { movie } = await createMovieWithSharedPerson();
+
+        vi.spyOn(TMDB.requireInstance(), 'getMovie').mockResolvedValue({
+            ...tmdbMovie({}),
+            imdb_id: 'tt0078748',
+            external_ids: { wikidata_id: 'Q103569' },
+        });
+
+        await Catalog.sync(movie);
+
+        const freshMovie = await Movie.findOrFail(movie.url);
+
+        expect(freshMovie.externalUrls).toEqual([
+            tmdbMovieUrl(348),
+            'https://www.imdb.com/title/tt0078748/',
+            'http://www.wikidata.org/entity/Q103569',
+        ]);
+        expect(freshMovie.wikidataId).toBe('Q103569');
+    });
+
+    it('Syncs show external urls', async () => {
+        const { show } = await createShowWithSharedPerson();
+
+        vi.spyOn(TMDB.requireInstance(), 'getShow').mockResolvedValue({
+            details: tmdbShow({}),
+            externalIds: { imdb_id: 'tt0903747', wikidata_id: 'Q1079' },
+            seasons: [],
+        });
+
+        await Catalog.sync(show);
+
+        const freshShow = await Show.findOrFail(show.url);
+
+        expect(freshShow.externalUrls).toEqual([
+            tmdbShowUrl(1396),
+            'https://www.imdb.com/title/tt0903747/',
+            'http://www.wikidata.org/entity/Q1079',
+        ]);
+        expect(freshShow.wikidataId).toBe('Q1079');
+    });
 });

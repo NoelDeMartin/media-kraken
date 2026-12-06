@@ -153,9 +153,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
         }
 
         const existingCollection: Media[] = resolved.type === 'movie' ? existingMovies : existingShows;
-        const matchingInCollection = existingCollection.find((existing) =>
-            this.isSameMedia(existing, resolved, media.imdbId),
-        );
+        const matchingInCollection = existingCollection.find((existing) => this.isSameMedia(existing, resolved, media));
 
         if (matchingInCollection) {
             const importedRating = matchingInCollection.rating === null ? media.rating : null;
@@ -215,7 +213,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
             if (this.isFromFailedShow(media)) {
                 result.ignored.push({
                     reason: translate('import.result.episodeShowFailed', {
-                        show: media.showName ?? media.showImdbId ?? String(media.showTmdbId),
+                        show: media.showName ?? media.showImdbId ?? media.showWikidataId ?? String(media.showTmdbId),
                     }),
                     data: media.raw,
                 });
@@ -273,13 +271,17 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
         });
     }
 
-    private recordFailedShow(show: { name?: string; imdbId?: string; tmdbId?: number }): void {
+    private recordFailedShow(show: { name?: string; imdbId?: string; tmdbId?: number; wikidataId?: string }): void {
         if (show.tmdbId !== undefined) {
             this.failedShows.add(`tmdb:${show.tmdbId}`);
         }
 
         if (show.imdbId) {
             this.failedShows.add(`imdb:${show.imdbId}`);
+        }
+
+        if (show.wikidataId) {
+            this.failedShows.add(`wikidata:${show.wikidataId}`);
         }
 
         if (show.name) {
@@ -291,6 +293,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
         return (
             (media.showTmdbId !== undefined && this.failedShows.has(`tmdb:${media.showTmdbId}`)) ||
             (!!media.showImdbId && this.failedShows.has(`imdb:${media.showImdbId}`)) ||
+            (!!media.showWikidataId && this.failedShows.has(`wikidata:${media.showWikidataId}`)) ||
             (!!media.showName && this.failedShows.has(`name:${stringToSlug(media.showName)}`))
         );
     }
@@ -309,6 +312,14 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
 
             if (byImdb) {
                 return byImdb;
+            }
+        }
+
+        if (media.showWikidataId) {
+            const byWikidata = existingShows.find((show) => show.wikidataId === media.showWikidataId);
+
+            if (byWikidata) {
+                return byWikidata;
             }
         }
 
@@ -381,12 +392,20 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
         });
     }
 
-    private isSameMedia(existing: Media, resolved: ResolvedExternalMedia, imdbId?: string): boolean {
+    private isSameMedia(
+        existing: Media,
+        resolved: ResolvedExternalMedia,
+        media: { imdbId?: string; wikidataId?: string },
+    ): boolean {
         if (existing.tmdbId === resolved.tmdb.id) {
             return true;
         }
 
-        if (imdbId && existing.imdbId === imdbId) {
+        if (media.imdbId && existing.imdbId === media.imdbId) {
+            return true;
+        }
+
+        if (media.wikidataId && existing.wikidataId === media.wikidataId) {
             return true;
         }
 

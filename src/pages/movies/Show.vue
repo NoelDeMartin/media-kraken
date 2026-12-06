@@ -89,7 +89,7 @@
                         </template>
                     </dl>
                     <ul :aria-label="$t('movies.externalSites')" class="ml-auto flex items-center gap-2">
-                        <li v-for="(url, index) in movie.externalUrls" :key="index">
+                        <li v-for="(url, index) in externalUrls" :key="index">
                             <ExternalSiteLink :url />
                         </li>
                     </ul>
@@ -131,6 +131,7 @@ import IconDelete from '~icons/ph/trash';
 import ListManageModal from '@/components/modals/ListManageModal.vue';
 import MediaIdentifyModal from '@/components/modals/MediaIdentifyModal.vue';
 import MediaNotesModal from '@/components/modals/MediaNotesModal.vue';
+import { sortExternalUrls } from '@/lib/domains';
 import { formatDate, formatDuration, formatCountries, formatGenres, formatLanguages } from '@/lib/formatting';
 import Movie from '@/models/Movie';
 import type PerformanceRole from '@/models/PerformanceRole';
@@ -142,6 +143,7 @@ import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
 
 const { movie } = defineProps<{ movie: ModelWithUrl<Movie> }>();
 const { loading: syncing, run: runSync } = useLoading();
+const externalUrls = computed(() => sortExternalUrls(movie.externalUrls));
 const watchingStatusOptions = computed(() => {
     const statuses = [
         {

@@ -30,6 +30,15 @@ describe('Show model', () => {
         expect(show([]).imdbId).toBeNull();
     });
 
+    it('Parses Wikidata urls', () => {
+        expect(show(['http://www.wikidata.org/entity/Q1079']).wikidataId).toBe('Q1079');
+        expect(show(['https://www.wikidata.org/wiki/Q1079']).wikidataId).toBe('Q1079');
+        expect(show(['https://www.wikidata.org/wiki/Q1079#P345']).wikidataId).toBe('Q1079');
+        expect(show(['https://www.wikidata.org/wiki/Property:P345']).wikidataId).toBeNull();
+        expect(show(['https://www.imdb.com/title/tt0137523/']).wikidataId).toBeNull();
+        expect(show([]).wikidataId).toBeNull();
+    });
+
     it('Parses both TMDB and IMDb urls', () => {
         const instance = show(['https://www.themoviedb.org/tv/1396', 'https://www.imdb.com/title/tt0903747/']);
 

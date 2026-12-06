@@ -52,6 +52,29 @@ describe('List model', () => {
         expect(list.sortedItems.map((item) => item.position)).toEqual([1, 2]);
     });
 
+    it('Matches media by Wikidata urls in any format', async () => {
+        alien.setAttributes({ externalUrls: ['https://www.wikidata.org/wiki/Q103569'] });
+
+        const list = await createList([alien]);
+        const otherAlien = newMovie('local://other/alien#it', 'Alien');
+
+        otherAlien.setAttributes({ externalUrls: ['http://www.wikidata.org/entity/Q103569'] });
+
+        expect(list.hasMedia(otherAlien)).toBe(true);
+        expect(list.hasMedia(jaws)).toBe(false);
+    });
+
+    it('Matches media by external urls regardless of trailing slashes', async () => {
+        alien.setAttributes({ externalUrls: ['https://www.imdb.com/title/tt0078748'] });
+
+        const list = await createList([alien]);
+        const otherAlien = newMovie('local://other/alien#it', 'Alien');
+
+        otherAlien.setAttributes({ externalUrls: ['https://www.imdb.com/title/tt0078748/'] });
+
+        expect(list.hasMedia(otherAlien)).toBe(true);
+    });
+
     it('Moves items down and up', async () => {
         const list = await createList([alien, jaws, scream]);
 

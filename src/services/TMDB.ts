@@ -86,9 +86,15 @@ const TMDBMediaDetailsSchema = z.object({
         .default([]),
 });
 
+const TMDBExternalIdsSchema = z.object({
+    imdb_id: z.string().nullable().optional(),
+    wikidata_id: z.string().nullable().optional(),
+});
+
 const TMDBMovieDetailsSchema = TMDBMovieSchema.extend(TMDBMediaDetailsSchema.shape).extend({
     imdb_id: z.string().nullable().optional(),
     runtime: z.number().nullable().optional(),
+    external_ids: TMDBExternalIdsSchema.nullish(),
 });
 
 const TMDBShowSchema = z.object({
@@ -98,10 +104,6 @@ const TMDBShowSchema = z.object({
     first_air_date: z.string().optional(),
     poster_path: z.string().nullable(),
     backdrop_path: z.string().nullable(),
-});
-
-const TMDBShowExternalIdsSchema = z.object({
-    imdb_id: z.string().nullable().optional(),
 });
 
 const TMDBSeasonSchema = z.object({
@@ -125,6 +127,7 @@ const TMDBEpisodeSchema = z.object({
 
 const TMDBShowDetailsSchema = TMDBShowSchema.extend(TMDBMediaDetailsSchema.shape).extend({
     seasons: z.array(TMDBSeasonSchema),
+    external_ids: TMDBExternalIdsSchema.nullish(),
     created_by: z
         .array(
             z.object({
@@ -281,7 +284,8 @@ export type TMDBShow = z.infer<typeof TMDBShowSchema>;
 export type TMDBSeason = z.infer<typeof TMDBSeasonSchema>;
 export type TMDBEpisode = z.infer<typeof TMDBEpisodeSchema>;
 export type TMDBShowDetails = z.infer<typeof TMDBShowDetailsSchema>;
-export type TMDBShowExternalIds = z.infer<typeof TMDBShowExternalIdsSchema>;
+export type TMDBExternalIds = z.infer<typeof TMDBExternalIdsSchema>;
+export type TMDBFindResult = { movie: TMDBMovie | null; show: TMDBShow | null };
 export type TMDBMovieSearchResult = z.infer<typeof SearchMovieResultSchema>;
 export type TMDBShowSearchResult = z.infer<typeof SearchShowResultSchema>;
 export type TMDBSearchResult = TMDBMovieSearchResult | TMDBShowSearchResult;
@@ -324,9 +328,17 @@ export class TMDBService extends Service {
         return response.results.filter((result): result is TMDBSearchResult => types.includes(result.media_type));
     }
 
-    public async findByImdbId(imdbId: string): Promise<{ movie: TMDBMovie | null; show: TMDBShow | null }> {
-        const response = await this.request(FindResponseSchema, `find/${imdbId}`, {
-            external_source: 'imdb_id',
+    public async findByImdbId(imdbId: string): Promise<TMDBFindResult> {
+        return this.findByExternalId(imdbId, 'imdb_id');
+    }
+
+    public async findByWikidataId(wikidataId: string): Promise<TMDBFindResult> {
+        return this.findByExternalId(wikidataId, 'wikidata_id');
+    }
+
+    private async findByExternalId(id: string, source: 'imdb_id' | 'wikidata_id'): Promise<TMDBFindResult> {
+        const response = await this.request(FindResponseSchema, `find/${id}`, {
+            external_source: source,
         });
 
         return {
@@ -342,7 +354,11 @@ export class TMDBService extends Service {
         const { credits, ...details } = await this.request(
             TMDBMovieDetailsSchema,
             `movie/${id}`,
-            this.getAppendToResponseParameters(options),
+            this.getAppendToResponseParameters([
+                'external_ids',
+                options.includeCredits && 'credits',
+                options.includeKeywords && 'keywords',
+            ]),
         );
 
         if (!options.includeCredits) {
@@ -364,16 +380,13 @@ export class TMDBService extends Service {
         options: { includeSeasons: boolean; includeCredits: boolean; includeKeywords: boolean },
     ): Promise<{
         details: TMDBShowWithStaff;
-        externalIds: TMDBShowExternalIds;
+        externalIds: TMDBExternalIds;
         seasons: { season: TMDBShowDetails['seasons'][number]; details: TMDBSeasonDetails }[];
     }> {
-        const [details, externalIds] = await Promise.all([
-            this.getShowDetails(id, {
-                includeCredits: options.includeCredits,
-                includeKeywords: options.includeKeywords,
-            }),
-            this.getShowExternalIds(id),
-        ]);
+        const details = await this.getShowDetails(id, {
+            includeCredits: options.includeCredits,
+            includeKeywords: options.includeKeywords,
+        });
         const seasons = options.includeSeasons
             ? await Promise.all(
                   details.seasons.map(async (season) => ({
@@ -383,11 +396,11 @@ export class TMDBService extends Service {
               )
             : [];
 
-        return { details, externalIds, seasons };
+        return { details, externalIds: details.external_ids ?? {}, seasons };
     }
 
-    public async getShowExternalIds(id: number): Promise<TMDBShowExternalIds> {
-        return this.request(TMDBShowExternalIdsSchema, `tv/${id}/external_ids`);
+    public async getShowExternalIds(id: number): Promise<TMDBExternalIds> {
+        return this.request(TMDBExternalIdsSchema, `tv/${id}/external_ids`);
     }
 
     public async discoverMovies(params: TMDBDiscoverParams = {}): Promise<TMDBMovieResult[]> {
@@ -442,7 +455,15 @@ export class TMDBService extends Service {
             credits,
             created_by: creators,
             ...details
-        } = await this.request(TMDBShowDetailsSchema, `tv/${id}`, this.getAppendToResponseParameters(options));
+        } = await this.request(
+            TMDBShowDetailsSchema,
+            `tv/${id}`,
+            this.getAppendToResponseParameters([
+                'external_ids',
+                options.includeCredits && 'credits',
+                options.includeKeywords && 'keywords',
+            ]),
+        );
 
         if (!options.includeCredits) {
             return details;
@@ -455,14 +476,8 @@ export class TMDBService extends Service {
         };
     }
 
-    private getAppendToResponseParameters(options: {
-        includeCredits: boolean;
-        includeKeywords: boolean;
-    }): Record<string, string> {
-        const appendToResponse = arrayFilter([
-            options.includeCredits && 'credits',
-            options.includeKeywords && 'keywords',
-        ]);
+    private getAppendToResponseParameters(subresources: (string | false)[]): Record<string, string> {
+        const appendToResponse = arrayFilter(subresources);
 
         return appendToResponse.length > 0 ? { append_to_response: appendToResponse.join(',') } : {};
     }

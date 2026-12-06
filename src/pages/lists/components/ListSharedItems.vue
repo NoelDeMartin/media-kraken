@@ -43,11 +43,10 @@ import { arrayUnique, isInstanceOf } from '@noeldemartin/utils';
 import { computed } from 'vue';
 
 import { useResolvedListItems } from '@/lib/composables/useResolvedListItems';
+import { externalSite, sortExternalUrls } from '@/lib/domains';
 import { mediaDisplayName } from '@/lib/media';
 import type List from '@/models/List';
 import Movie from '@/models/Movie';
-
-const EXTERNAL_SITES = ['https://www.imdb.com/', 'https://www.themoviedb.org/'];
 
 const { list, foreign } = defineProps<{ list: List; foreign?: boolean }>();
 const { items: resolvedItems } = useResolvedListItems(() => list, { foreign });
@@ -63,7 +62,12 @@ const items = computed(() =>
             isMovie: isInstanceOf(media, Movie),
             posterUrl: itemMedia?.posterUrl ?? localMedia?.posterUrl,
             releaseYear: itemMedia?.releaseYear ?? localMedia?.releaseYear,
-            externalUrls: EXTERNAL_SITES.flatMap((site) => externalUrls.find((url) => url.startsWith(site)) ?? []),
+            externalUrls: sortExternalUrls(
+                arrayUnique(
+                    externalUrls.filter((url) => externalSite(url) !== null),
+                    (url) => externalSite(url) ?? url,
+                ),
+            ),
         };
     }),
 );

@@ -319,6 +319,78 @@ describe('ImportMedia job', () => {
         expect((result.added[1] as Show).watchedEpisodes.value).toEqual({ episodes: 1, seasons: 0 });
     });
 
+    it('imports shows and episodes using Wikidata IDs', async () => {
+        // Arrange
+        vi.spyOn(TMDB.requireInstance(), 'findByWikidataId').mockResolvedValue({
+            movie: null,
+            show: {
+                id: 1396,
+                name: 'Breaking Bad',
+                first_air_date: '2008-01-20',
+                poster_path: null,
+                backdrop_path: null,
+            },
+        });
+        vi.spyOn(TMDB.requireInstance(), 'getShow').mockResolvedValue(tmdbShow());
+
+        const job = new ImportMedia([
+            { wikidataId: 'Q1079', watchingStatus: 'watching', raw: {} },
+            {
+                type: 'episode',
+                showWikidataId: 'Q1079',
+                seasonNumber: 1,
+                episodeNumber: 1,
+                watchedAt: new Date('2024-01-20'),
+                raw: {},
+            },
+        ]);
+
+        // Act
+        const result = await job.process();
+
+        // Assert
+        expect(result.failed).toHaveLength(0);
+        expect(result.added).toHaveLength(1);
+        expect(result.episodesWatched).toHaveLength(1);
+
+        const show = result.added[0] as Show;
+        expect(show.name).toBe('Breaking Bad');
+        expect(show.wikidataId).toBe('Q1079');
+    });
+
+    it('ignores media already in collection matched by Wikidata ID', async () => {
+        // Arrange
+        const existingShow = new Show({
+            name: 'Breaking Bad',
+            externalUrls: ['https://www.wikidata.org/wiki/Q1079'],
+        });
+
+        existingShow.mintUrl();
+        await existingShow.save();
+
+        vi.spyOn(TMDB.requireInstance(), 'findByWikidataId').mockResolvedValue({
+            movie: null,
+            show: {
+                id: 1396,
+                name: 'Breaking Bad',
+                first_air_date: '2008-01-20',
+                poster_path: null,
+                backdrop_path: null,
+            },
+        });
+        const getShowSpy = vi.spyOn(TMDB.requireInstance(), 'getShow');
+
+        const job = new ImportMedia([{ wikidataId: 'Q1079', raw: {} }]);
+
+        // Act
+        const result = await job.process();
+
+        // Assert
+        expect(getShowSpy).not.toHaveBeenCalled();
+        expect(result.added).toHaveLength(0);
+        expect(result.ignored).toHaveLength(1);
+    });
+
     it('falls back from TMDB ID to IMDb ID to name when resolving', async () => {
         // Arrange
         vi.spyOn(TMDB.requireInstance(), 'getMovie').mockImplementation(async (id) => {
@@ -395,7 +467,7 @@ describe('ImportMedia job', () => {
 
     function tmdbShow(): {
         details: TMDBShowWithStaff;
-        externalIds: { imdb_id: string };
+        externalIds: { imdb_id: string; wikidata_id: string };
         seasons: { season: TMDBShowWithStaff['seasons'][number]; details: TMDBSeasonDetails }[];
     } {
         const season = {
@@ -425,7 +497,7 @@ describe('ImportMedia job', () => {
                 cast: [],
                 creators: [],
             } as unknown as TMDBShowWithStaff,
-            externalIds: { imdb_id: 'tt0903747' },
+            externalIds: { imdb_id: 'tt0903747', wikidata_id: 'Q1079' },
             seasons: [
                 {
                     season,

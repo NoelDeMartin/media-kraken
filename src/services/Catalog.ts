@@ -25,6 +25,7 @@ import { imdbUrl } from '@/lib/imdb';
 import type { Media } from '@/lib/media';
 import type { ExternalMovie, ExternalShow, ExternalUntypedMedia } from '@/lib/parsers/MediaParser';
 import { tmdbBackdropUrl, tmdbGenreUrl, tmdbMovieUrl, tmdbPosterUrl, tmdbProfileUrl, tmdbShowUrl } from '@/lib/tmdb';
+import { wikidataUrl } from '@/lib/wikidata';
 import type Episode from '@/models/Episode';
 import Movie from '@/models/Movie';
 import PerformanceRole from '@/models/PerformanceRole';
@@ -42,7 +43,8 @@ import TMDB, {
     type TMDBPerson,
     type TMDBSeason,
     type TMDBShow,
-    type TMDBShowExternalIds,
+    type TMDBExternalIds,
+    type TMDBFindResult,
     type TMDBShowWithStaff,
 } from '@/services/TMDB';
 
@@ -172,6 +174,14 @@ export class CatalogService extends Service {
             }
         }
 
+        if (media.wikidataId) {
+            try {
+                return await this.resolveFromWikidata(media.wikidataId, media.type);
+            } catch (error) {
+                lastError = error;
+            }
+        }
+
         if (media.name) {
             return this.resolveFromName(media.name, {
                 type: media.type,
@@ -268,6 +278,10 @@ export class CatalogService extends Service {
             externalUrls.push(imdbUrl(details.imdb_id));
         }
 
+        if (details.external_ids?.wikidata_id) {
+            externalUrls.push(wikidataUrl(details.external_ids.wikidata_id));
+        }
+
         const duration = details.runtime && details.runtime > 0 ? minutesToISODuration(details.runtime) : undefined;
 
         return {
@@ -281,14 +295,15 @@ export class CatalogService extends Service {
         };
     }
 
-    private getShowAttributes(
-        details: TMDBShowWithStaff,
-        externalIds: TMDBShowExternalIds,
-    ): GetModelInput<typeof Show> {
+    private getShowAttributes(details: TMDBShowWithStaff, externalIds: TMDBExternalIds): GetModelInput<typeof Show> {
         const externalUrls = [tmdbShowUrl(details.id)];
 
         if (externalIds.imdb_id) {
             externalUrls.push(imdbUrl(externalIds.imdb_id));
+        }
+
+        if (externalIds.wikidata_id) {
+            externalUrls.push(wikidataUrl(externalIds.wikidata_id));
         }
 
         return {
@@ -544,8 +559,14 @@ export class CatalogService extends Service {
     }
 
     private async resolveFromImdb(imdbId: string, type?: 'movie' | 'show'): Promise<ResolvedExternalMedia> {
-        const { movie, show } = await TMDB.findByImdbId(imdbId);
+        return this.resolveFromFindResult(await TMDB.findByImdbId(imdbId), type);
+    }
 
+    private async resolveFromWikidata(wikidataId: string, type?: 'movie' | 'show'): Promise<ResolvedExternalMedia> {
+        return this.resolveFromFindResult(await TMDB.findByWikidataId(wikidataId), type);
+    }
+
+    private resolveFromFindResult({ movie, show }: TMDBFindResult, type?: 'movie' | 'show'): ResolvedExternalMedia {
         if (movie && type !== 'show') {
             return { type: 'movie', tmdb: movie };
         }

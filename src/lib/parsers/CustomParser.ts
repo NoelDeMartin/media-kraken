@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { parseImdbInput } from '@/lib/imdb';
 import type { MediaType } from '@/lib/media';
+import { parseWikidataInput } from '@/lib/wikidata';
 
 import {
     ExternalEpisodeSchema,
@@ -30,9 +31,11 @@ const RowSchema = z.object({
     date: z.string().optional(),
     imdb: z.string().optional(),
     tmdb: z.string().optional(),
+    wikidata: z.string().optional(),
     showName: z.string().optional(),
     showImdb: z.string().optional(),
     showTmdb: z.string().optional(),
+    showWikidata: z.string().optional(),
     season: z.string().optional(),
     number: z.string().optional(),
     rating: z.string().optional(),
@@ -94,7 +97,11 @@ export default class CustomParser extends MediaParser {
                 continue;
             }
 
-            const parsedImdb = this.parseImdb(parsedRow.data.imdb, 'IMDb must be an IMDb ID or IMDb URL');
+            const parsedImdb = this.parseExternalId(
+                parsedRow.data.imdb,
+                parseImdbInput,
+                'IMDb must be an IMDb ID or IMDb URL',
+            );
 
             if (parsedImdb && 'error' in parsedImdb) {
                 data.push({ validationError: parsedImdb.error, raw: parsedRow.data });
@@ -110,6 +117,18 @@ export default class CustomParser extends MediaParser {
                 continue;
             }
 
+            const parsedWikidata = this.parseExternalId(
+                parsedRow.data.wikidata,
+                parseWikidataInput,
+                'Wikidata must be a Wikidata ID or Wikidata URL',
+            );
+
+            if (parsedWikidata && 'error' in parsedWikidata) {
+                data.push({ validationError: parsedWikidata.error, raw: parsedRow.data });
+
+                continue;
+            }
+
             if (parsedType && parsedTmdb?.inferredType && parsedType !== parsedTmdb.inferredType) {
                 data.push({
                     validationError: `TMDB URL is for a ${parsedTmdb.inferredType}, but Type is ${parsedType}`,
@@ -121,10 +140,11 @@ export default class CustomParser extends MediaParser {
 
             const imdbId = parsedImdb?.id;
             const tmdbId = parsedTmdb?.id;
+            const wikidataId = parsedWikidata?.id;
             const type =
                 parsedType ??
                 parsedTmdb?.inferredType ??
-                (!imdbId || tmdbId !== undefined ? this.defaultType : undefined);
+                ((!imdbId && !wikidataId) || tmdbId !== undefined ? this.defaultType : undefined);
 
             if (tmdbId !== undefined && !type) {
                 data.push({ validationError: 'Type is required when using a TMDB ID', raw: parsedRow.data });
@@ -143,6 +163,7 @@ export default class CustomParser extends MediaParser {
                         name,
                         imdbId,
                         tmdbId,
+                        wikidataId,
                         watchingStatus,
                         watchedAt,
                         rating,
@@ -160,12 +181,20 @@ export default class CustomParser extends MediaParser {
         row: z.infer<typeof RowSchema>,
         common: { name?: string; watchedAt?: Date | null },
     ): ExternalMedia {
-        if (row.imdb?.trim() || row.tmdb?.trim()) {
-            return { validationError: 'Use Show IMDb / Show TMDB instead of IMDb / TMDB for episodes', raw: row };
+        if (row.imdb?.trim() || row.tmdb?.trim() || row.wikidata?.trim()) {
+            return {
+                validationError:
+                    'Use Show IMDb / Show TMDB / Show Wikidata instead of IMDb / TMDB / Wikidata for episodes',
+                raw: row,
+            };
         }
 
         const showName = row.showName?.trim() || undefined;
-        const parsedShowImdb = this.parseImdb(row.showImdb, 'Show IMDb must be an IMDb ID or IMDb URL');
+        const parsedShowImdb = this.parseExternalId(
+            row.showImdb,
+            parseImdbInput,
+            'Show IMDb must be an IMDb ID or IMDb URL',
+        );
 
         if (parsedShowImdb && 'error' in parsedShowImdb) {
             return { validationError: parsedShowImdb.error, raw: row };
@@ -175,6 +204,16 @@ export default class CustomParser extends MediaParser {
 
         if (parsedShowTmdb && 'error' in parsedShowTmdb) {
             return { validationError: parsedShowTmdb.error, raw: row };
+        }
+
+        const parsedShowWikidata = this.parseExternalId(
+            row.showWikidata,
+            parseWikidataInput,
+            'Show Wikidata must be a Wikidata ID or Wikidata URL',
+        );
+
+        if (parsedShowWikidata && 'error' in parsedShowWikidata) {
+            return { validationError: parsedShowWikidata.error, raw: row };
         }
 
         if (parsedShowTmdb?.inferredType === 'movie') {
@@ -200,6 +239,7 @@ export default class CustomParser extends MediaParser {
                 showName,
                 showImdbId: parsedShowImdb?.id,
                 showTmdbId: parsedShowTmdb?.id,
+                showWikidataId: parsedShowWikidata?.id,
                 seasonNumber,
                 episodeNumber,
                 episodeName: common.name,
@@ -238,14 +278,18 @@ export default class CustomParser extends MediaParser {
         return parsed >= min ? parsed : errorMessage;
     }
 
-    private parseImdb(imdb: string | undefined, errorMessage: string): { id: string } | { error: string } | undefined {
-        const imdbText = imdb?.trim();
+    private parseExternalId(
+        value: string | undefined,
+        parser: (input: string) => string | null,
+        errorMessage: string,
+    ): { id: string } | { error: string } | undefined {
+        const text = value?.trim();
 
-        if (!imdbText) {
+        if (!text) {
             return undefined;
         }
 
-        const id = parseImdbInput(imdbText);
+        const id = parser(text);
 
         return id ? { id } : { error: errorMessage };
     }

@@ -31,6 +31,15 @@ describe('Movie model', () => {
         expect(movie([]).imdbId).toBeNull();
     });
 
+    it('Parses Wikidata urls', () => {
+        expect(movie(['http://www.wikidata.org/entity/Q190050']).wikidataId).toBe('Q190050');
+        expect(movie(['https://www.wikidata.org/wiki/Q190050']).wikidataId).toBe('Q190050');
+        expect(movie(['https://www.wikidata.org/wiki/Q190050#P345']).wikidataId).toBe('Q190050');
+        expect(movie(['https://www.wikidata.org/wiki/Property:P345']).wikidataId).toBeNull();
+        expect(movie(['https://www.imdb.com/title/tt0137523/']).wikidataId).toBeNull();
+        expect(movie([]).wikidataId).toBeNull();
+    });
+
     it('Parses both TMDB and IMDb urls', () => {
         const instance = movie(['https://www.themoviedb.org/movie/550', 'https://www.imdb.com/title/tt0137523/']);
 

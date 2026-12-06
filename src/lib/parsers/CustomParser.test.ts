@@ -229,6 +229,41 @@ describe('CustomParser', () => {
         );
     });
 
+    it('parses Wikidata IDs and URLs', async () => {
+        const media = await CustomParser.parse([
+            { wikidata: 'Q155653' },
+            { type: 'show', wikidata: 'https://www.wikidata.org/wiki/Q1079' },
+            { wikidata: 'http://www.wikidata.org/entity/q155653' },
+            {
+                type: 'episode',
+                showWikidata: 'Q1079',
+                season: '1',
+                number: '1',
+                date: '2024-01-20',
+            },
+            { wikidata: 'not-a-wikidata-id' },
+            { type: 'episode', showWikidata: 'tt0903747', season: '1', number: '1', date: '2024-01-20' },
+            { type: 'episode', wikidata: 'Q1079', season: '1', number: '1', date: '2024-01-20' },
+        ]);
+
+        expect(media.slice(0, 4)).toEqual([
+            expect.objectContaining({ type: undefined, wikidataId: 'Q155653' }),
+            expect.objectContaining({ type: 'show', wikidataId: 'Q1079' }),
+            expect.objectContaining({ type: undefined, wikidataId: 'Q155653' }),
+            expect.objectContaining({ type: 'episode', showWikidataId: 'Q1079' }),
+        ]);
+
+        expect(isInvalidExternalMedia(media[4]!) && media[4].validationError).toContain(
+            'Wikidata must be a Wikidata ID or Wikidata URL',
+        );
+        expect(isInvalidExternalMedia(media[5]!) && media[5].validationError).toContain(
+            'Show Wikidata must be a Wikidata ID or Wikidata URL',
+        );
+        expect(isInvalidExternalMedia(media[6]!) && media[6].validationError).toContain(
+            'Use Show IMDb / Show TMDB / Show Wikidata instead of IMDb / TMDB / Wikidata for episodes',
+        );
+    });
+
     it('rejects mismatched TMDB URLs, invalid dates, and imdb/tmdb columns on episodes', async () => {
         const media = await CustomParser.parse([
             { type: 'movie', tmdb: 'https://www.themoviedb.org/tv/1396-breaking-bad' },
@@ -251,7 +286,7 @@ describe('CustomParser', () => {
         );
         expect(isInvalidExternalMedia(media[2]!) && media[2].validationError).toContain('Date must be a valid date');
         expect(isInvalidExternalMedia(media[3]!) && media[3].validationError).toContain(
-            'Use Show IMDb / Show TMDB instead of IMDb / TMDB for episodes',
+            'Use Show IMDb / Show TMDB / Show Wikidata instead of IMDb / TMDB / Wikidata for episodes',
         );
     });
 });

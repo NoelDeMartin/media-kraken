@@ -5,6 +5,7 @@ import { countryCodeFromUrl } from '@/lib/countries';
 import { findExternalId } from '@/lib/domains';
 import { genreKeysFromUrls, type GenreKey } from '@/lib/genres';
 import { parseImdbId } from '@/lib/imdb';
+import { parseWikidataId } from '@/lib/wikidata';
 
 import Model from './BaseMedia.schema';
 import { normalizeRating } from './Rating';
@@ -16,6 +17,10 @@ export default class BaseMedia extends Model {
 
     public get imdbId(): string | null {
         return findExternalId('https://www.imdb.com/title/', this.externalUrls, parseImdbId);
+    }
+
+    public get wikidataId(): string | null {
+        return this.externalUrls.map(parseWikidataId).find(isTruthy) ?? null;
     }
 
     public get genreKeys(): GenreKey[] {

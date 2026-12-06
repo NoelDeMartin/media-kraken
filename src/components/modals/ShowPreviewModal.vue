@@ -21,11 +21,8 @@
                 <span class="sr-only">{{ $t('ui.loading') }}</span>
             </div>
             <ul :aria-label="$t('movies.externalSites')" class="ml-auto flex items-center gap-2">
-                <li>
-                    <ExternalSiteLink :url="tmdbShowUrl(tmdbId)" />
-                </li>
-                <li v-if="externalIds?.imdb_id">
-                    <ExternalSiteLink :url="imdbUrl(externalIds.imdb_id)" />
+                <li v-for="url of externalUrls" :key="url">
+                    <ExternalSiteLink :url />
                 </li>
             </ul>
             <div class="mt-auto flex items-end justify-end gap-2">
@@ -47,15 +44,17 @@
 
 <script setup lang="ts">
 import { Errors, translate, UI, useModal } from '@aerogel/core';
-import { isInstanceOf, required } from '@noeldemartin/utils';
+import { arrayFilter, isInstanceOf, required } from '@noeldemartin/utils';
 import { computed, onMounted, ref, shallowRef } from 'vue';
 
+import { sortExternalUrls } from '@/lib/domains';
 import { imdbUrl } from '@/lib/imdb';
 import { tmdbShowUrl } from '@/lib/tmdb';
+import { wikidataUrl } from '@/lib/wikidata';
 import Show from '@/models/Show';
 import { SHOW_WATCHING_STATUSES, type ShowWatchingStatus } from '@/models/ShowWatching';
 import Catalog from '@/services/Catalog';
-import type { TMDBShow, TMDBShowExternalIds, TMDBShowWithStaff } from '@/services/TMDB';
+import type { TMDBShow, TMDBExternalIds, TMDBShowWithStaff } from '@/services/TMDB';
 import TMDB from '@/services/TMDB';
 
 const { show } = defineProps<{ show: TMDBShow | Show }>();
@@ -71,7 +70,16 @@ const model = computed(() => {
 });
 const statusOptions = Object.keys(SHOW_WATCHING_STATUSES) as ShowWatchingStatus[];
 const status = ref<ShowWatchingStatus>('pending');
-const externalIds = shallowRef<TMDBShowExternalIds | null>(null);
+const externalIds = shallowRef<TMDBExternalIds | null>(null);
+const externalUrls = computed(() =>
+    sortExternalUrls(
+        arrayFilter([
+            tmdbShowUrl(tmdbId),
+            externalIds.value?.imdb_id && imdbUrl(externalIds.value.imdb_id),
+            externalIds.value?.wikidata_id && wikidataUrl(externalIds.value.wikidata_id),
+        ]),
+    ),
+);
 
 function renderStatus(option: ShowWatchingStatus): string {
     return translate(`shows.statuses.${option}`);

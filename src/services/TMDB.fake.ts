@@ -12,7 +12,7 @@ type Fixture = {
     name?: string;
     imdb_id?: string | null;
     genres?: { id: number; name: string }[];
-    external_ids?: { imdb_id: string | null };
+    external_ids?: { imdb_id?: string | null; wikidata_id?: string | null };
     seasons?: { season_number: number }[];
     created_by?: { id: number; name: string }[];
     credits?: {
@@ -39,12 +39,17 @@ export class FakeTMDBService extends TMDBService {
         switch (resource) {
             case 'search':
                 return this.searchFixtures(String(parameters.query), String(parameters.type));
-            case 'find':
+            case 'find': {
+                const source = parameters.external_source === 'wikidata_id' ? 'wikidata_id' : 'imdb_id';
+                const matches = (fixture: Fixture) =>
+                    (source === 'imdb_id' && fixture.imdb_id === id) || fixture.external_ids?.[source] === id;
+
                 return {
-                    movie_results: MOVIES.filter((movie) => movie.imdb_id === id),
-                    tv_results: SHOWS.filter((show) => show.external_ids?.imdb_id === id),
+                    movie_results: MOVIES.filter(matches),
+                    tv_results: SHOWS.filter(matches),
                     person_results: [],
                 };
+            }
             case 'genre':
                 return {
                     genres: arrayUnique(
@@ -80,7 +85,7 @@ export class FakeTMDBService extends TMDBService {
                     return this.paginate(this.toResults(MOVIES.filter((item) => item.id !== movie.id)));
                 }
 
-                return movie;
+                return { ...movie, external_ids: movie.external_ids ?? { imdb_id: movie.imdb_id ?? null } };
             }
             case 'tv': {
                 if (id === 'top_rated') {

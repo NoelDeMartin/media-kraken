@@ -20,6 +20,7 @@ const BaseMediaFields = {
     name: z.string().min(1).optional(),
     imdbId: z.string().min(1).optional(),
     tmdbId: z.number().int().positive().optional(),
+    wikidataId: z.string().min(1).optional(),
     rating: RatingSchema,
     raw: z.unknown(),
 };
@@ -45,8 +46,8 @@ export const ExternalMovieSchema = z
         watchedAt: z.date().nullish(),
         ...BaseMediaFields,
     })
-    .refine((media) => !!media.name || !!media.imdbId || media.tmdbId !== undefined, {
-        message: 'Either name, IMDb, or TMDB is required',
+    .refine((media) => !!media.name || !!media.imdbId || media.tmdbId !== undefined || !!media.wikidataId, {
+        message: 'Either name, IMDb, TMDB, or Wikidata is required',
     });
 
 export const ExternalShowSchema = z
@@ -59,8 +60,8 @@ export const ExternalShowSchema = z
             .optional(),
         ...BaseMediaFields,
     })
-    .refine((media) => !!media.name || !!media.imdbId || media.tmdbId !== undefined, {
-        message: 'Either name, IMDb, or TMDB is required',
+    .refine((media) => !!media.name || !!media.imdbId || media.tmdbId !== undefined || !!media.wikidataId, {
+        message: 'Either name, IMDb, TMDB, or Wikidata is required',
     });
 
 export const ExternalEpisodeSchema = z
@@ -69,15 +70,18 @@ export const ExternalEpisodeSchema = z
         showName: z.string().min(1).optional(),
         showImdbId: z.string().min(1).optional(),
         showTmdbId: z.number().int().positive().optional(),
+        showWikidataId: z.string().min(1).optional(),
         seasonNumber: z.number().int().min(0).optional(),
         episodeNumber: z.number().int().min(1).optional(),
         episodeName: z.string().min(1).optional(),
         watchedAt: z.date({ message: 'Date is required for episodes' }),
         raw: z.unknown(),
     })
-    .refine((episode) => !!episode.showName || !!episode.showImdbId || episode.showTmdbId !== undefined, {
-        message: 'Either show name, IMDb, or TMDB is required',
-    })
+    .refine(
+        (episode) =>
+            !!episode.showName || !!episode.showImdbId || episode.showTmdbId !== undefined || !!episode.showWikidataId,
+        { message: 'Either show name, IMDb, TMDB, or Wikidata is required' },
+    )
     .refine(
         (episode) =>
             (episode.seasonNumber !== undefined && episode.episodeNumber !== undefined) || !!episode.episodeName,
@@ -97,8 +101,8 @@ export const ExternalUntypedMediaSchema = z
         watchedAt: z.date().nullish(),
         ...BaseMediaFields,
     })
-    .refine((media) => !!media.name || !!media.imdbId, {
-        message: 'Either name or IMDb is required',
+    .refine((media) => !!media.name || !!media.imdbId || !!media.wikidataId, {
+        message: 'Either name, IMDb, or Wikidata is required',
     });
 
 export type ExternalMovie = z.infer<typeof ExternalMovieSchema>;

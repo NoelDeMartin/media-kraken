@@ -21,11 +21,8 @@
                 <span class="sr-only">{{ $t('ui.loading') }}</span>
             </div>
             <ul :aria-label="$t('movies.externalSites')" class="ml-auto flex items-center gap-2">
-                <li>
-                    <ExternalSiteLink :url="tmdbMovieUrl(tmdbId)" />
-                </li>
-                <li v-if="details?.imdb_id">
-                    <ExternalSiteLink :url="imdbUrl(details.imdb_id)" />
+                <li v-for="url of externalUrls" :key="url">
+                    <ExternalSiteLink :url />
                 </li>
             </ul>
             <div class="mt-auto flex justify-end gap-2">
@@ -44,11 +41,13 @@
 
 <script setup lang="ts">
 import { Errors, translate, UI, useModal } from '@aerogel/core';
-import { isInstanceOf, required } from '@noeldemartin/utils';
+import { arrayFilter, isInstanceOf, required } from '@noeldemartin/utils';
 import { computed, onMounted, ref, shallowRef } from 'vue';
 
+import { sortExternalUrls } from '@/lib/domains';
 import { imdbUrl } from '@/lib/imdb';
 import { tmdbMovieUrl } from '@/lib/tmdb';
+import { wikidataUrl } from '@/lib/wikidata';
 import Movie from '@/models/Movie';
 import type { MovieWatchingStatus } from '@/models/WatchAction';
 import Catalog from '@/services/Catalog';
@@ -61,6 +60,15 @@ const tmdbId = isInstanceOf(movie, Movie) ? required(movie.tmdbId) : movie.id;
 const details = shallowRef<TMDBMovieWithStaff | null>(null);
 const detailsFailed = ref(false);
 const loadingDetails = computed(() => !details.value && !detailsFailed.value && isInstanceOf(movie, Movie));
+const externalUrls = computed(() =>
+    sortExternalUrls(
+        arrayFilter([
+            tmdbMovieUrl(tmdbId),
+            details.value?.external_ids?.imdb_id && imdbUrl(details.value.external_ids.imdb_id),
+            details.value?.external_ids?.wikidata_id && wikidataUrl(details.value.external_ids.wikidata_id),
+        ]),
+    ),
+);
 const model = computed(() => {
     const tmdbMovie = details.value ?? (isInstanceOf(movie, Movie) ? null : movie);
 

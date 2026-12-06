@@ -87,9 +87,9 @@ const activeTab = ref<ExternalMediaType>('movie');
 const detailsOpen = ref(false);
 
 const columnsByType: Record<ExternalMediaType, string[]> = {
-    movie: ['type', 'name', 'imdb', 'tmdb', 'status', 'date', 'rating'],
-    show: ['type', 'name', 'imdb', 'tmdb', 'status', 'rating'],
-    episode: ['type', 'showName', 'showImdb', 'showTmdb', 'season', 'number', 'name', 'date'],
+    movie: ['type', 'name', 'imdb', 'tmdb', 'wikidata', 'status', 'date', 'rating'],
+    show: ['type', 'name', 'imdb', 'tmdb', 'wikidata', 'status', 'rating'],
+    episode: ['type', 'showName', 'showImdb', 'showTmdb', 'showWikidata', 'season', 'number', 'name', 'date'],
 };
 
 function onDetailsToggle(event: Event) {

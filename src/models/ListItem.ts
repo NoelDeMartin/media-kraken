@@ -1,3 +1,4 @@
+import { hasMatchingExternalUrl } from '@/lib/domains';
 import { type Media } from '@/lib/media';
 
 import Model from './ListItem.schema';
@@ -8,8 +9,6 @@ export default class ListItem extends Model {
     }
 
     public matches(media: Media): boolean {
-        const identityUrls = media.identityUrls;
-
-        return !!this.media?.externalUrls.some((url) => identityUrls.includes(url));
+        return !!this.media && hasMatchingExternalUrl(this.media.externalUrls, media.identityUrls);
     }
 }

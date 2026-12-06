@@ -14,6 +14,8 @@ export const TMDB: Story = {};
 
 export const IMDb: Story = { args: { url: 'https://www.imdb.com/title/tt17526714' } };
 
-export const Other: Story = { args: { url: 'https://www.wikidata.org/wiki/Q113380226' } };
+export const Wikidata: Story = { args: { url: 'http://www.wikidata.org/entity/Q113380226' } };
+
+export const Other: Story = { args: { url: 'https://en.wikipedia.org/wiki/Barbie_(film)' } };
 
 export default meta;
