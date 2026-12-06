@@ -1,24 +1,31 @@
 <template>
-    <div v-if="emptyCollection" class="mt-8 text-center text-gray-600 dark:text-gray-400">
-        <i18n-t keypath="shows.emptyCollection" tag="span" scope="global">
-            <template #search>
-                <Link @click="$events.emit('search:open')">
-                    {{ $t('shows.emptyCollectionSearch') }}
-                </Link>
-            </template>
-        </i18n-t>
-    </div>
-    <div v-else class="mt-8 flex flex-col items-center gap-3 text-center text-gray-600 dark:text-gray-400">
-        {{ $t('shows.noResults') }}
-
-        <Button variant="secondary" @click="$emit('clearFilters')">
-            {{ $t('shows.clearFilters') }}
-        </Button>
-    </div>
+    <EmptyState v-if="emptyCollection" :title="$t('shows.emptyCollection')" class="mt-8">
+        {{ $t('shows.emptyCollectionDescription') }}
+        <template #actions>
+            <Button @click="$events.emit('search:open')">
+                <i-mdi-plus class="size-4" />
+                {{ $t('shows.emptyCollectionSearch') }}
+            </Button>
+            <Button variant="secondary" @click="$ui.modal(MediaImportModal)">
+                <i-mdi-upload class="size-4" />
+                {{ $t('shows.emptyCollectionImport') }}
+            </Button>
+        </template>
+    </EmptyState>
+    <EmptyState v-else :title="$t('shows.noResults')" class="mt-8">
+        {{ $t('shows.noResultsDescription') }}
+        <template #actions>
+            <Button variant="secondary" @click="$emit('clearFilters')">
+                {{ $t('shows.clearFilters') }}
+            </Button>
+        </template>
+    </EmptyState>
 </template>
 
 <script setup lang="ts">
-import { Button, Link } from '@aerogel/core';
+import { Button } from '@aerogel/core';
+
+import MediaImportModal from '@/components/modals/MediaImportModal.vue';
 
 defineEmits<{ clearFilters: [] }>();
 defineProps<{ emptyCollection: boolean }>();

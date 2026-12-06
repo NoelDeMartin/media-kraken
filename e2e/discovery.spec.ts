@@ -61,11 +61,10 @@ test('Discover lists from followed users', async ({ page }) => {
     // Discover & follow suggestion
     await press(page, 'Discover');
     await see(page, 'Lists by people you follow');
-    await see(page, "You're not following anyone yet.");
-    await see(page, 'Want to follow their suggestions?');
+    await see(page, "You're not following anyone yet");
     await see(page, 'Bob Marley');
-    await press(page, 'Follow');
-    await expect(page.getByText('Want to follow their suggestions?')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Follow', exact: true }).click();
+    await expect(page.getByText("You're not following anyone yet")).toHaveCount(0);
     await see(page, 'Favorites');
     await expect(page.getByText('1 item')).toBeVisible();
     await expect(page.getByText('Groceries')).toHaveCount(0);
@@ -94,19 +93,18 @@ test('Discover lists from followed users', async ({ page }) => {
     await press(page, 'Unfollow');
     await expect(page.getByRole('button', { name: 'Follow', exact: true })).toBeVisible();
 
-    // Dismiss suggestions
+    // Suggest friends when not following anyone
     await press(page, 'Discover');
-    await see(page, 'Want to follow their suggestions?');
+    await see(page, "You're not following anyone yet");
     await see(page, 'Bob Marley');
-    await press(page, 'Open actions menu');
-    await press(page, 'Dismiss');
-    await expect(page.getByText('Want to follow their suggestions?')).toHaveCount(0);
-    await see(page, "You're not following anyone yet.");
+    await press(page, 'Manage follows');
+    await see(page, 'Not sure where to start? Follow some of your friends!');
+    await see(page, 'Bob Marley');
 
     // Own list with the same slug
     await page.goto('/lists/favorites');
     await see(page, 'My favorites (0)');
-    await expect(page.getByRole('button', { name: 'Add items' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Add items' }).first()).toBeVisible();
     await expect(page.getByText('Created by Bob Marley')).toHaveCount(0);
 
     // Guest view (shared list & shared profile)

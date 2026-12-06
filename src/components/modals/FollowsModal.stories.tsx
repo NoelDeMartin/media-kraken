@@ -14,6 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 type StoryArgs = {
     state: 'default' | 'loading' | 'empty';
+    friends: boolean;
 };
 
 const meta: Meta<StoryArgs> = {
@@ -23,6 +24,7 @@ const meta: Meta<StoryArgs> = {
     parameters: modalStoryParameters,
     args: {
         state: 'default',
+        friends: true,
     },
     argTypes: {
         state: {
@@ -38,7 +40,8 @@ const meta: Meta<StoryArgs> = {
             SolidFake.fakeProfile('Nina Simone'),
         ];
         const diana = SolidFake.fakeProfile('Diana Ross');
-        const allProfiles = [...initialFollowees, diana];
+        const friends = args.friends ? [diana, SolidFake.fakeProfile('Ella Fitzgerald')] : [];
+        const allProfiles = [...initialFollowees, ...friends, diana];
         const followees = ref<string[]>(args.state === 'empty' ? [] : initialFollowees.map((person) => person.webId));
 
         SolidFake.setState({
@@ -63,6 +66,9 @@ const meta: Meta<StoryArgs> = {
 
             return allProfiles.filter((person) => targetWebIds.includes(person.webId));
         });
+        spyOn(discovery, 'fetchFollowSuggestions').mockImplementation(async () =>
+            friends.filter((person) => !followees.value.includes(person.webId)),
+        );
         spyOn(solid, 'getUserProfile').mockImplementation(async (webId) => {
             return allProfiles.find((person) => person.webId === webId) ?? null;
         });
@@ -87,6 +93,10 @@ export const Loading: Story = {
 };
 
 export const Empty: Story = {
+    args: { state: 'empty', friends: false },
+};
+
+export const EmptyWithFriends: Story = {
     args: { state: 'empty' },
 };
 

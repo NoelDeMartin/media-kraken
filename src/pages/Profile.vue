@@ -32,7 +32,6 @@
                         {{ $t('profile.following') }}
                     </Button>
                     <Button v-else size="small" :loading="updatingFollow" @click="followProfile()">
-                        <i-ph-user-plus class="size-4 shrink-0" />
                         {{ $t('profile.follow') }}
                     </Button>
                 </div>
@@ -44,16 +43,14 @@
         <div v-if="loadingLists && lists.length === 0" class="flex items-center justify-center py-16">
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
         </div>
-        <p v-else-if="lists.length === 0" class="mt-8 text-center text-gray-600 dark:text-gray-400">
-            <i18n-t v-if="isSelf" keypath="profile.noListsSelf" tag="span" scope="global">
-                <template #lists>
-                    <Link route="lists.index">{{ $t('profile.noListsSelfLink') }}</Link>
-                </template>
-            </i18n-t>
-            <template v-else>
-                {{ $t('profile.noLists') }}
+        <EmptyState v-else-if="lists.length === 0" :title="$t('profile.noLists')" class="mt-8">
+            {{ isSelf ? $t('profile.noListsSelfDescription') : $t('profile.noListsDescription') }}
+            <template v-if="isSelf" #actions>
+                <Button variant="secondary" route="lists.index">
+                    {{ $t('profile.noListsSelfLink') }}
+                </Button>
             </template>
-        </p>
+        </EmptyState>
         <MediaGrid v-else class="mt-8" item-width="16rem">
             <ListCard v-for="list of sortedLists" :key="list.url" :list :sharing />
         </MediaGrid>

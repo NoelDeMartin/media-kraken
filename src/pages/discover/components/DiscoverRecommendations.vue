@@ -51,12 +51,9 @@
             <div v-if="loading && filteredRecommendations.length === 0" class="flex items-center justify-center py-16">
                 <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
             </div>
-            <p
-                v-else-if="filteredRecommendations.length === 0"
-                class="mt-4 text-center text-gray-600 dark:text-gray-400"
-            >
-                {{ $t('discover.recommendations.empty') }}
-            </p>
+            <EmptyState v-else-if="filteredRecommendations.length === 0" :title="$t('discover.recommendations.empty')">
+                {{ $t('discover.recommendations.emptyDescription') }}
+            </EmptyState>
             <VirtualMediaGrid v-else ref="gridRef" by="id" :items="visibleRecommendations">
                 <template #default="{ item: recommendation }">
                     <DiscoverRecommendationCard :recommendation />

@@ -1,7 +1,13 @@
 <template>
-    <p v-if="items.length === 0" class="mt-8 text-center text-gray-600 dark:text-gray-400">
-        {{ $t('lists.emptyList') }}
-    </p>
+    <EmptyState v-if="items.length === 0" :title="$t('lists.emptyList')" class="mt-8">
+        {{ $t('lists.emptyListDescription') }}
+        <template #actions>
+            <Button :disabled @click="$emit('addItems')">
+                <i-mdi-plus class="size-4" />
+                {{ $t('lists.addItems.action') }}
+            </Button>
+        </template>
+    </EmptyState>
     <ol v-else class="-mx-4 [counter-reset:list-items] sm:-mx-5">
         <li
             v-for="(item, index) of items"
@@ -111,7 +117,7 @@ import Show from '@/models/Show';
 type Item = (typeof items.value)[number];
 
 const { list: listProp, disabled } = defineProps<{ list: List; disabled?: boolean }>();
-const emit = defineEmits<{ move: [item: ListItem, target: ListItem]; remove: [item: ListItem] }>();
+const emit = defineEmits<{ move: [item: ListItem, target: ListItem]; remove: [item: ListItem]; addItems: [] }>();
 const { items: resolvedItems } = useResolvedListItems(() => listProp);
 const draggedItem = shallowRef<Item | null>(null);
 const dropTarget = shallowRef<Item | null>(null);

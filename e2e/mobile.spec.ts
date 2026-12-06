@@ -23,7 +23,7 @@ test('Mobile navigation', async ({ page }) => {
     await press(page, 'Movies', { role: 'link' });
     await dontSee(page, 'My Collection');
 
-    await press(page, 'use the search');
+    await press(page, 'Add your first movie');
     await see(page, 'My Collection');
     await expect(input(page, 'Search movies and shows')).toBeFocused();
 

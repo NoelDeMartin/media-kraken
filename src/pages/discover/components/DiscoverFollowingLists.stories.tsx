@@ -6,6 +6,7 @@ import { computed, ref } from 'vue';
 
 import { useFollowing } from '@/lib/composables/useFollowing';
 import lists from '@/lib/stubs/solid-lists';
+import FollowAction from '@/models/FollowAction';
 import type List from '@/models/List';
 import { provideFollowingLists } from '@/pages/discover/composables/useFollowingLists';
 import Discovery from '@/services/Discovery';
@@ -15,7 +16,7 @@ import DiscoverFollowingLists from './DiscoverFollowingLists.vue';
 type Story = StoryObj<typeof meta>;
 
 type StoryArgs = {
-    state: 'lists' | 'loading' | 'noLists' | 'noFollowing';
+    state: 'lists' | 'loading' | 'noLists' | 'noFollowing' | 'noFollowingWithFriends';
 };
 
 const meta: Meta<StoryArgs> = {
@@ -27,7 +28,8 @@ const meta: Meta<StoryArgs> = {
     beforeEach: ({ args }) => {
         const alice = SolidFake.fakeProfile();
         const followees = [SolidFake.fakeProfile('Bob Marley'), SolidFake.fakeProfile('Charlie Parker')];
-        const followeeWebIds = args.state === 'noFollowing' ? [] : followees.map((person) => person.webId);
+        const friends = [SolidFake.fakeProfile('Diana Ross'), SolidFake.fakeProfile('Nina Simone')];
+        const followeeWebIds = ref(args.state.startsWith('noFollowing') ? [] : followees.map((person) => person.webId));
         const discovery = Discovery.requireInstance();
 
         SolidFake.setState({
@@ -36,18 +38,28 @@ const meta: Meta<StoryArgs> = {
         });
 
         mocked(useFollowing).mockReturnValue({
-            followees: computed(() => followeeWebIds),
+            followees: computed(() => followeeWebIds.value),
             loading: ref(false),
-            isFollowing: (webId) => followeeWebIds.includes(webId),
+            isFollowing: (webId) => followeeWebIds.value.includes(webId),
+        });
+        spyOn(discovery, 'fetchFollowSuggestions').mockImplementation(async () =>
+            args.state === 'noFollowingWithFriends'
+                ? friends.filter((person) => !followeeWebIds.value.includes(person.webId))
+                : [],
+        );
+        spyOn(discovery, 'follow').mockImplementation(async (webId) => {
+            followeeWebIds.value = [...followeeWebIds.value, webId];
+
+            return new FollowAction({ followee: webId });
         });
         spyOn(discovery, 'fetchFollowees').mockImplementation(async (webIds) => {
             if (args.state === 'loading') {
                 return new Promise(() => {});
             }
 
-            const targetWebIds = webIds ?? followeeWebIds;
+            const targetWebIds = webIds ?? followeeWebIds.value;
 
-            return followees.filter((person) => targetWebIds.includes(person.webId));
+            return [...followees, ...friends].filter((person) => targetWebIds.includes(person.webId));
         });
         spyOn(discovery, 'fetchPublicLists').mockImplementation(async (owner) => {
             if (args.state === 'noLists') {
@@ -84,6 +96,10 @@ export const NoLists: Story = {
 
 export const NoFollowing: Story = {
     args: { state: 'noFollowing' },
+};
+
+export const NoFollowingWithFriends: Story = {
+    args: { state: 'noFollowingWithFriends' },
 };
 
 export default meta;

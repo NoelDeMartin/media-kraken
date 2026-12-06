@@ -31,6 +31,7 @@
             :disabled="updating"
             @move="(item, target) => runUpdate(list.moveItem(item, target))"
             @remove="(item) => runUpdate(list.removeItems([item]))"
+            @add-items="addItems()"
         />
     </Page>
 </template>

@@ -94,10 +94,6 @@ export class DiscoveryService extends Service {
     }
 
     public async fetchFollowSuggestions(): Promise<SolidUserProfile[]> {
-        if (this.followSuggestionsDismissed) {
-            return [];
-        }
-
         await this.ensureKnowsLoaded();
 
         const actions = await this.fetchMediaFollows();
@@ -108,10 +104,6 @@ export class DiscoveryService extends Service {
         const followSuggestionUrls = (Solid.user?.knows ?? []).filter((webId) => !excluded.has(webId));
 
         return this.fetchShallowProfiles(followSuggestionUrls);
-    }
-
-    public dismissFollowSuggestions(): void {
-        this.followSuggestionsDismissed = true;
     }
 
     public dismissRecommendation(id: string): void {
@@ -250,7 +242,7 @@ export class DiscoveryService extends Service {
         await super.boot();
 
         Events.on('auth:logout', () => {
-            this.setState({ followSuggestionsDismissed: false, dismissedRecommendations: [] });
+            this.setState({ dismissedRecommendations: [] });
 
             return this.clearRecommendationsCache();
         });

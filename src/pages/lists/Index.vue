@@ -23,9 +23,15 @@
         <div v-if="loading" class="flex items-center justify-center py-16">
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
         </div>
-        <p v-else-if="sortedLists.length === 0" class="mt-8 text-center text-gray-600 dark:text-gray-400">
-            {{ $t('lists.empty') }}
-        </p>
+        <EmptyState v-else-if="sortedLists.length === 0" :title="$t('lists.empty')" class="mt-8">
+            {{ $t('lists.emptyDescription') }}
+            <template #actions>
+                <Button @click="create()">
+                    <i-mdi-plus class="size-4" />
+                    {{ $t('lists.create.button') }}
+                </Button>
+            </template>
+        </EmptyState>
         <MediaGrid v-else class="mt-4" item-width="16rem">
             <ListCard v-for="list of sortedLists" :key="list.url" :list :show-visibility="$solid.hasLoggedIn()" />
         </MediaGrid>

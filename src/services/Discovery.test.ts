@@ -142,26 +142,6 @@ describe('Discovery', () => {
         expect(suggestions).toEqual([charlie]);
     });
 
-    it('returns no suggestions after global dismiss and resets on logout', async () => {
-        // Arrange
-        await Discovery.launch();
-
-        // Act
-        Discovery.dismissFollowSuggestions();
-        Discovery.dismissFollowSuggestions();
-
-        // Assert
-        expect(Discovery.followSuggestionsDismissed).toBe(true);
-        expect(await Discovery.fetchFollowSuggestions()).toEqual([]);
-
-        // Act - Logout
-        await Events.emit('auth:logout');
-
-        // Assert - Reset
-        expect(Discovery.followSuggestionsDismissed).toBe(false);
-        expect(await Discovery.fetchFollowSuggestions()).toEqual([bob, charlie]);
-    });
-
     it('returns non-excluded knows as suggestions', async () => {
         const suggestions = await Discovery.fetchFollowSuggestions();
 

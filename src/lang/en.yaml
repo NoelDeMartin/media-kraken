@@ -75,9 +75,12 @@ movies:
     quickFilter: 'Filter movies...'
     quickFilterLabel: 'Movies filter'
     quickFilterTitle: 'Filter movies by title'
-    noResults: "I couldn't find any movie with those filters, try with a different search."
-    emptyCollection: "You don't have any movies in your collection yet, {search} to add one!"
-    emptyCollectionSearch: 'use the search'
+    noResults: 'No matching movies'
+    noResultsDescription: "I couldn't find any movie with those filters, try with a different search."
+    emptyCollection: 'Your movie collection is empty'
+    emptyCollectionDescription: "Search for movies you've watched or want to watch, or bring them over from another app."
+    emptyCollectionSearch: 'Add your first movie'
+    emptyCollectionImport: 'Import'
     viewGrid: 'View as grid'
     viewList: 'View as list'
     clearFilters: 'Clear filters'
@@ -166,9 +169,12 @@ shows:
     quickFilter: 'Filter shows...'
     quickFilterLabel: 'Shows filter'
     quickFilterTitle: 'Filter shows by name'
-    noResults: "I couldn't find any show with those filters, try with a different search."
-    emptyCollection: "You don't have any shows in your collection yet, {search} to add one!"
-    emptyCollectionSearch: 'use the search'
+    noResults: 'No matching shows'
+    noResultsDescription: "I couldn't find any show with those filters, try with a different search."
+    emptyCollection: 'Your show collection is empty'
+    emptyCollectionDescription: "Search for shows you've watched or want to watch, or bring them over from another app."
+    emptyCollectionSearch: 'Add your first show'
+    emptyCollectionImport: 'Import'
     viewGrid: 'View as grid'
     viewList: 'View as list'
     clearFilters: 'Clear filters'
@@ -297,9 +303,12 @@ genres:
 
 lists:
     title: 'Lists'
-    empty: "You don't have any lists yet. Create one to start organizing your movies and shows!"
-    emptyList: 'This list is empty. Use the "Add items" button to add movies or shows from your collection.'
-    emptyReadonlyList: 'This list is empty.'
+    empty: "You don't have any lists yet"
+    emptyDescription: 'Create one to start organizing your movies and shows!'
+    emptyList: 'This list is empty'
+    emptyListDescription: 'Add movies or shows from your collection to get it going.'
+    emptyReadonlyList: 'This list is empty'
+    emptyReadonlyListDescription: 'Nothing has been added here yet, check back later.'
     notFound: 'List not found'
     goHome: 'Go home'
     createdBySomeoneElse: 'This list was created by someone else'
@@ -532,16 +541,21 @@ cloud:
 discover:
     title: 'Discover'
     followingLists: 'Lists by people you follow'
-    followSuggestions: 'Want to follow their suggestions?'
     follow: 'Follow'
-    dismiss: 'Dismiss'
-    noFollowing: "You're not following anyone yet. Follow people to see the lists they share here."
-    noLists: "The people you follow haven't shared any lists yet."
+    noFollowing: "You're not following anyone yet"
+    noFollowingDescription: 'Follow people to see the lists they share here.'
+    noFollowingFriendsDescription: 'Follow some of your friends to see the lists they share here.'
+    findPeople: 'Find people to follow'
+    noLists: 'No lists to show yet'
+    noListsDescription: "The people you follow haven't shared any lists yet."
     useMediaKraken: 'Create your collection with Media Kraken'
     manageFollows:
         action: 'Manage follows'
         title: 'Manage follows'
-        empty: "You're not following anyone yet."
+        empty: "You're not following anyone yet"
+        friendsSuggestion: 'Not sure where to start? Follow some of your friends!'
+        creatorSuggestion: 'Not sure where to start? Follow Noel, the creator of Media Kraken!'
+        suggestions: 'Suggestions'
         webId: 'WebID'
         webIdPlaceholder: 'https://example.com/profile/card#me'
         add: 'Follow'
@@ -559,7 +573,8 @@ discover:
         filters:
             movie: 'Movies'
             show: 'Shows'
-        empty: 'No recommendations available right now.'
+        empty: 'No recommendations right now'
+        emptyDescription: 'Add and rate more movies and shows, or try a different filter.'
         showMore: 'Show more'
         hide: 'Hide'
         dismiss: "Don't recommend again"
@@ -585,9 +600,10 @@ discover:
 profile:
     title: 'Profile'
     lists: 'Public lists'
-    noLists: "They haven't shared any lists yet."
-    noListsSelf: "You haven't shared any lists yet, you can do that from {lists}."
-    noListsSelfLink: 'your lists page'
+    noLists: 'No public lists yet'
+    noListsDescription: "They haven't shared any lists yet."
+    noListsSelfDescription: "You haven't shared any lists yet, you can do that from your lists page."
+    noListsSelfLink: 'Go to my lists'
     follow: 'Follow'
     following: 'Following'
     unfollow:

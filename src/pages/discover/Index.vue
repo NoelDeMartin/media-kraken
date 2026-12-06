@@ -2,7 +2,6 @@
     <Page>
         <PageTitle class="sr-only">{{ $t('discover.title') }}</PageTitle>
         <div class="flex flex-col gap-10">
-            <DiscoverFollowSuggestions />
             <DiscoverFollowingLists />
             <DiscoverRecommendations />
         </div>

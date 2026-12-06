@@ -15,12 +15,17 @@ import Discover from './Index.vue';
 
 type Story = StoryObj<typeof meta>;
 
-const meta: Meta = {
+type StoryArgs = {
+    following: boolean;
+};
+
+const meta: Meta<StoryArgs> = {
     title: 'Pages/Discover',
     component: Discover,
     tags: ['!autodocs'],
     parameters: { layout: 'fullscreen' },
-    beforeEach: () => {
+    args: { following: true },
+    beforeEach: ({ args }) => {
         const alice = SolidFake.fakeProfile();
         const initialFollowees = [SolidFake.fakeProfile('Bob Marley'), SolidFake.fakeProfile('Charlie Parker')];
         const followSuggestions = [
@@ -28,8 +33,7 @@ const meta: Meta = {
             SolidFake.fakeProfile('Nina Simone'),
             SolidFake.fakeProfile('Miles Davis'),
         ];
-        const followees = ref<string[]>(initialFollowees.map((person) => person.webId));
-        const dismissed = ref(false);
+        const followees = ref<string[]>(args.following ? initialFollowees.map((person) => person.webId) : []);
 
         SolidFake.setState({
             session: SolidFake.fakeSession(alice),
@@ -51,22 +55,15 @@ const meta: Meta = {
 
             return allProfiles.filter((person) => targetWebIds.includes(person.webId));
         });
-        spyOn(discovery, 'fetchFollowSuggestions').mockImplementation(async () => {
-            if (dismissed.value) {
-                return [];
-            }
-
-            return followSuggestions.filter((person) => !followees.value.includes(person.webId));
-        });
+        spyOn(discovery, 'fetchFollowSuggestions').mockImplementation(async () =>
+            followSuggestions.filter((person) => !followees.value.includes(person.webId)),
+        );
         spyOn(discovery, 'follow').mockImplementation(async (webId) => {
             if (!followees.value.includes(webId)) {
                 followees.value = [...followees.value, webId];
             }
 
             return new FollowAction({ followee: webId });
-        });
-        spyOn(discovery, 'dismissFollowSuggestions').mockImplementation(() => {
-            dismissed.value = true;
         });
         spyOn(discovery, 'fetchPublicLists').mockImplementation(async (owner) => {
             const ownerLists = owner === initialFollowees[0] ? lists.all.slice(0, 3) : lists.all.slice(3);
@@ -77,6 +74,11 @@ const meta: Meta = {
 };
 
 export const Default: Story = {
+    render: () => <PageStory route={{ name: 'discover' }} />,
+};
+
+export const NoFollowing: Story = {
+    args: { following: false },
     render: () => <PageStory route={{ name: 'discover' }} />,
 };
 
