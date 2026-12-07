@@ -635,7 +635,6 @@ seedCollection:
 import:
     title: 'Import Media'
     description: 'You can import movies and shows from the following sources:'
-    helpForSource: 'Help for {source}'
     importing: 'Importing media...'
     stop: 'Stop'
     errorDetails: 'Error details'
@@ -653,6 +652,9 @@ import:
             - https://m.imdb.com/title/tt2576852
             - https://imdb.com/title/tt2576852
         submit: 'Import'
+        exportDescription: |
+            You can also import a whole list, your watchlist, or your ratings. Open it on IMDb, choose **Export** in the list menu, and download the CSV file from [your exports](https://www.imdb.com/exports/). Rated movies will be marked as watched.
+        upload: 'Upload IMDb export (CSV)'
     netflix:
         name: 'Netflix'
         title: 'Import from Netflix'
@@ -660,10 +662,12 @@ import:
             You can import the movies and shows you've watched in Netflix by [exporting your viewing history](https://help.netflix.com/en/node/101917).
 
             Essentially, you'll have to open your [viewing activity](http://www.netflix.com/settings/viewing-history), and download a CSV file.
+        upload: 'Upload viewing activity (CSV)'
     custom:
         name: 'Others'
         title: 'Import from other sources'
         description: If you need to import your data from some other service, you can create a CSV using the format below.
+        upload: 'Upload CSV'
         formatDetails: CSV format
         aiInstructions: No idea how to do this? Ask your favorite AI assistant to help you!
         aiInstructionsContent: |

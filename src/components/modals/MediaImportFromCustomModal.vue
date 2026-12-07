@@ -73,14 +73,28 @@
             <i-ph-copy-bold class="size-4" />
             <span>{{ $t('import.custom.aiInstructionsCopy') }}</span>
         </Button>
+        <div class="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-4 dark:border-white/15">
+            <Button variant="secondary" @click="close()">
+                {{ $t('ui.cancel') }}
+            </Button>
+            <FileUploadButton @upload="close({ file: $event })">
+                {{ $t('import.custom.upload') }}
+            </FileUploadButton>
+        </div>
     </Modal>
 </template>
 
 <script setup lang="ts">
-import { copyToClipboard, translate, UI } from '@aerogel/core';
+import { copyToClipboard, translate, UI, useModal } from '@aerogel/core';
 import { ref } from 'vue';
 
 import type { ExternalMediaType } from '@/lib/parsers/MediaParser';
+
+type Result = { file?: File };
+
+defineEmits<{ close: [Result] }>();
+
+const { close } = useModal<Result>();
 
 const tabs: ExternalMediaType[] = ['movie', 'show', 'episode'];
 const activeTab = ref<ExternalMediaType>('movie');

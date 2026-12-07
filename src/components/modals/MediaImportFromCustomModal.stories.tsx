@@ -1,16 +1,16 @@
 import { ModalStory, modalStoryParameters } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import MediaImportCustomHelpModal from './MediaImportCustomHelpModal.vue';
+import MediaImportFromCustomModal from './MediaImportFromCustomModal.vue';
 
 type Story = StoryObj<typeof meta>;
 
 const meta: Meta = {
-    title: 'Modals/MediaImportCustomHelpModal',
-    component: MediaImportCustomHelpModal,
+    title: 'Modals/MediaImportFromCustomModal',
+    component: MediaImportFromCustomModal,
     tags: ['!autodocs'],
     parameters: modalStoryParameters,
-    render: () => <ModalStory component={MediaImportCustomHelpModal} />,
+    render: () => <ModalStory component={MediaImportFromCustomModal} />,
 };
 
 export const Default: Story = {};

@@ -50,3 +50,17 @@ test('Import movies and shows from CSV', async ({ page }) => {
     await page.goto('/shows');
     await see(page, 'Breaking Bad (Pending)');
 });
+
+test('Import movies and shows from IMDb exports', async ({ page }) => {
+    await press(page, "Yes, I have some content I'd like to import");
+    await press(page, 'IMDb');
+    await page.setInputFiles('input[type="file"]', 'e2e/fixtures/imports/imdb.csv');
+    await see(page, '1 watched movie has been added.');
+    await see(page, '1 show has been added to watch later.');
+
+    await page.goto('/movies');
+    await see(page, 'Jaws (Watched)');
+
+    await page.goto('/shows');
+    await see(page, 'Breaking Bad (Pending)');
+});
