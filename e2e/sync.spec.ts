@@ -200,8 +200,8 @@ test('Upload lists created before logging in', async ({ page }) => {
     // Log in
     await localFirstLogin(page, { waitSync: false });
     await press(page, 'Back up now');
-    await see(page, 'Backing up your data');
-    await dontSee(page, 'Backing up your data');
+    await see(page, 'Syncing your collection');
+    await dontSee(page, 'Syncing your collection');
 
     const requests = [...createList.all, ...patchList.all];
 

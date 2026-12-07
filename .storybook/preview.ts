@@ -1,3 +1,4 @@
+import { CloudFake } from '@aerogel/plugin-local-first';
 import { SolidFake } from '@aerogel/plugin-solid';
 import { preview, setup } from '@aerogel/storybook';
 import docs from '@storybook/addon-docs';
@@ -21,7 +22,18 @@ export default definePreview({
     addons: [docs()],
     tags: ['autodocs'],
     beforeEach: () => {
-        SolidFake.setState({ session: null, previousSession: null, profiles: {} });
+        SolidFake.setState({ loginOngoing: false, session: null, previousSession: null, profiles: {} });
+        CloudFake.setState({
+            status: 'disconnected',
+            setupState: null,
+            setupOngoing: false,
+            setupStopped: false,
+            setupDismissed: false,
+            setupRunning: false,
+            setupError: null,
+            syncError: null,
+            syncJob: null,
+        });
     },
     parameters: {
         options: {

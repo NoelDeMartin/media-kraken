@@ -2,6 +2,7 @@ import { bootstrap } from '@aerogel/core';
 import i18n from '@aerogel/plugin-i18n';
 
 import '@/assets/css/main.css';
+import components from '@/components/overrides';
 import cloud from '@/lib/cloud';
 import env from '@/lib/env';
 import solid from '@/lib/solid';
@@ -13,5 +14,6 @@ import App from './App.vue';
 export default await bootstrap(App, {
     env,
     services,
+    components,
     plugins: [i18n(), routing(), solid(), cloud()],
 });
