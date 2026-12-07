@@ -1,8 +1,5 @@
 <template>
-    <div
-        class="flex flex-col items-center rounded-xl border-2 border-dashed border-gray-300 px-6 text-center dark:border-white/10"
-        :class="compact ? 'py-8' : 'py-12'"
-    >
+    <div class="flex grow flex-col items-center justify-center px-6 py-12 text-center">
         <p class="text-primary-text text-lg font-semibold">
             {{ title }}
         </p>
@@ -16,5 +13,5 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ title: string; compact?: boolean }>();
+defineProps<{ title: string }>();
 </script>

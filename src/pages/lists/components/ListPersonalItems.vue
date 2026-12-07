@@ -1,5 +1,5 @@
 <template>
-    <EmptyState v-if="items.length === 0" :title="$t('lists.emptyList')" class="mt-8">
+    <EmptyState v-if="items.length === 0" :title="$t('lists.emptyList')">
         {{ $t('lists.emptyListDescription') }}
         <template #actions>
             <Button :disabled @click="$emit('addItems')">

@@ -70,7 +70,7 @@
         <VirtualMediaGrid
             v-else-if="display === 'grid'"
             by="url"
-            class="mt-2"
+            class="mt-2 flex grow flex-col"
             :items="sortedMovies"
             :animate="!loading"
         >

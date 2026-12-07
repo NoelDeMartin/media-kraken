@@ -1,5 +1,5 @@
 <template>
-    <footer v-if="sharing || $app.versionUrl" class="flex flex-col items-center gap-3 p-2">
+    <footer v-if="sharing || $app.versionUrl" class="flex flex-col items-center gap-3 p-2.5">
         <Link v-if="sharing" :to="appRoute" class="inline-flex items-center gap-2 text-sm">
             <span>{{ $t('discover.useMediaKraken') }}</span>
             <i-app-media-kraken class="h-6 w-4.5 shrink-0" />

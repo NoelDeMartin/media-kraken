@@ -43,7 +43,7 @@
         <div v-if="loadingLists && lists.length === 0" class="flex items-center justify-center py-16">
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
         </div>
-        <EmptyState v-else-if="lists.length === 0" :title="$t('profile.noLists')" class="mt-8">
+        <EmptyState v-else-if="lists.length === 0" :title="$t('profile.noLists')">
             {{ isSelf ? $t('profile.noListsSelfDescription') : $t('profile.noListsDescription') }}
             <template v-if="isSelf" #actions>
                 <Button variant="secondary" route="lists.index">

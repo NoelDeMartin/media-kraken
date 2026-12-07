@@ -16,7 +16,7 @@
         >
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
         </div>
-        <EmptyState v-else-if="followees.length === 0" :title="$t('discover.noFollowing')" class="mt-4">
+        <EmptyState v-else-if="followees.length === 0" :title="$t('discover.noFollowing')">
             {{
                 suggestions.length > 0
                     ? $t('discover.noFollowingFriendsDescription')
@@ -37,7 +37,7 @@
                 </Button>
             </template>
         </EmptyState>
-        <EmptyState v-else-if="followingLists.length === 0" :title="$t('discover.noLists')" class="mt-4">
+        <EmptyState v-else-if="followingLists.length === 0" :title="$t('discover.noLists')">
             {{ $t('discover.noListsDescription') }}
         </EmptyState>
         <MediaGrid v-else class="mt-4" item-width="16rem">

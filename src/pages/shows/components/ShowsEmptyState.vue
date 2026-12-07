@@ -1,5 +1,5 @@
 <template>
-    <EmptyState v-if="emptyCollection" :title="$t('shows.emptyCollection')" class="mt-8">
+    <EmptyState v-if="emptyCollection" :title="$t('shows.emptyCollection')">
         {{ $t('shows.emptyCollectionDescription') }}
         <template #actions>
             <Button @click="$events.emit('search:open')">
@@ -12,7 +12,7 @@
             </Button>
         </template>
     </EmptyState>
-    <EmptyState v-else :title="$t('shows.noResults')" class="mt-8">
+    <EmptyState v-else :title="$t('shows.noResults')">
         {{ $t('shows.noResultsDescription') }}
         <template #actions>
             <Button variant="secondary" @click="$emit('clearFilters')">

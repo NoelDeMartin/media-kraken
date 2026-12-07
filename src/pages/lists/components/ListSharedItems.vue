@@ -1,5 +1,5 @@
 <template>
-    <EmptyState v-if="items.length === 0" :title="$t('lists.emptyReadonlyList')" class="mt-8">
+    <EmptyState v-if="items.length === 0" :title="$t('lists.emptyReadonlyList')">
         {{ $t('lists.emptyReadonlyListDescription') }}
     </EmptyState>
     <ol v-else class="-mx-4 [counter-reset:list-items] sm:-mx-5">

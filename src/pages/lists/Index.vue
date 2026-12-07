@@ -23,7 +23,7 @@
         <div v-if="loading" class="flex items-center justify-center py-16">
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
         </div>
-        <EmptyState v-else-if="sortedLists.length === 0" :title="$t('lists.empty')" class="mt-8">
+        <EmptyState v-else-if="sortedLists.length === 0" :title="$t('lists.empty')">
             {{ $t('lists.emptyDescription') }}
             <template #actions>
                 <Button @click="create()">
