@@ -2,8 +2,8 @@
     <Table v-model:page="page" v-model:sort-by="sortBy" item-key="url" :loading :items-label="$t('shows.itemsName')">
         <TableColumn :header="$t('shows.table.name')" field="name" sortable>
             <template #default="{ item: show }">
-                <span class="inline-flex items-center gap-1.5">
-                    <Link class="text-normal" :to="show.route">
+                <span class="inline-flex min-w-40 items-center gap-1.5">
+                    <Link class="text-normal text-base leading-snug" :to="show.route">
                         {{ show.name }}
                     </Link>
                     <span v-if="show.hasNotes" :title="show.notesPreview" class="flex">

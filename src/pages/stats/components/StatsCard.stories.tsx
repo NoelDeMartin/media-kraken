@@ -10,7 +10,7 @@ const meta: Meta = {
     render: () => (
         <div class="w-56">
             <StatsCard title="Movies watched">
-                <span class="text-2xl font-semibold text-gray-900 tabular-nums">42</span>
+                <span class="text-primary-text text-2xl font-semibold tabular-nums">42</span>
             </StatsCard>
         </div>
     ),

@@ -13,9 +13,9 @@ const meta: Meta = {
 
 export const AllStatuses: Story = {
     render: () => (
-        <div class="flex gap-6">
+        <div class="flex flex-wrap gap-6">
             {shows.all.map((show) => (
-                <div key={show.url} class="flex flex-col items-center gap-1 text-xs text-gray-600">
+                <div key={show.url} class="flex flex-col items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
                     <ShowCardBadge show={show} />
                     {show.watchingStatus}
                 </div>

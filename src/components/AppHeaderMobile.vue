@@ -1,12 +1,12 @@
 <template>
     <div :class="open ? 'bg-background px-edge fixed inset-0 z-10 flex flex-col pt-2' : 'w-full'">
-        <div class="flex h-16 w-full shrink-0 items-center gap-2" @keydown.escape="close()">
+        <div class="flex h-14 w-full shrink-0 items-center gap-2" @keydown.escape="close()">
             <div class="flex" :class="{ 'flex-1': !open }">
                 <Button
                     ref="menuButton"
                     size="icon"
                     variant="ghost"
-                    class="relative"
+                    class="relative -ml-2.5"
                     aria-controls="mobile-menu"
                     :aria-expanded="open"
                     @click="open = !open"
@@ -28,7 +28,7 @@
                     <span class="sr-only">{{ $t('app.title') }}</span>
                     <i-app-media-kraken class="h-11 w-8" />
                 </Link>
-                <div class="flex flex-1 justify-end">
+                <div class="flex flex-1 justify-end [&>button]:-mr-2.5">
                     <Account />
                 </div>
             </template>
@@ -97,8 +97,8 @@ const open = ref(false);
 const autofocusSearch = ref(false);
 const homeLinkClass = computed(() => classes(menuItemClass, route.name === 'home' && 'font-bold'));
 const discoverLinkClass = computed(() => classes(menuItemClass, route.name === 'discover' && 'font-bold'));
-const collectionHeadingClass = computed(() => classes(menuItemClass, 'text-base font-normal'));
-const errorLogsButtonClass = computed(() => classes(menuItemClass, 'w-full text-left'));
+const collectionHeadingClass = computed(() => classes(menuItemClass, 'text-sm font-normal'));
+const errorLogsButtonClass = computed(() => classes(menuItemClass, 'w-full text-left text-sm'));
 const collectionSections = computed(() =>
     [
         { label: translate('app.nav.mobileMovies'), route: 'movies.index' },

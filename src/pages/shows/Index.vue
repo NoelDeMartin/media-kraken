@@ -2,8 +2,8 @@
     <Page :fullbleed="display === 'table'">
         <SectionTitle
             :level="1"
-            class="max-w-screen-content mx-auto w-full"
-            :class="{ 'px-edge': display === 'table' }"
+            class="mx-auto w-full"
+            :class="headerWidthClass"
             :loading
             :menu="[
                 {
@@ -20,7 +20,7 @@
         >
             {{ $t('shows.title') }} ({{ sortedShows.length }})
             <template v-if="!hasEmptyCollection" #actions>
-                <div class="-mr-3 flex items-center gap-1">
+                <div class="-mr-1.5 flex items-center gap-1">
                     <Button
                         @click="display = display === 'table' ? 'grid' : 'table'"
                         variant="ghost"
@@ -56,11 +56,14 @@
                         :placeholder="$t('shows.quickFilter')"
                         :label="$t('shows.quickFilterTitle')"
                         :searching-label="$t('shows.quickFilterLabel')"
-                        searching-class="pr-3"
+                        :searching-class="$ui.mobile ? undefined : 'pr-1.5'"
+                        :input-class="$ui.mobile ? 'w-full min-w-0' : undefined"
+                        :teleport-input-to="$ui.mobile ? $quickFilterRow : undefined"
                     />
                 </div>
             </template>
         </SectionTitle>
+        <div ref="quickFilterRow" class="mx-auto mt-2 w-full empty:hidden" :class="headerWidthClass" />
         <div v-if="loading && allShows.length === 0" class="flex items-center justify-center py-16">
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
         </div>
@@ -106,6 +109,7 @@ import {
 import Show from '@/models/Show';
 
 const $quickFilter = useTemplateRef('quickFilter');
+const $quickFilterRow = useTemplateRef('quickFilterRow');
 const { models: allShows, loading } = useModels(Show);
 const {
     quickFilter,
@@ -117,6 +121,11 @@ const {
 } = useMediaFilters<ShowsFilter, ShowTableItem>(SHOWS_FILTER_FIELDS);
 const hasEmptyCollection = computed(() => !loading.value && allShows.value.length === 0);
 const hasAdvancedFilters = computed(() => hasActiveShowFilters(advancedFilters.value));
+const headerWidthClass = computed(() =>
+    display.value === 'table'
+        ? 'max-w-[calc(var(--breakpoint-content)-2*var(--spacing-edge))]'
+        : 'max-w-screen-content',
+);
 
 const showsSearchIndex = computed(() => allShows.value.map(createShowSearchEntry));
 const filteredShows = computed(() => {

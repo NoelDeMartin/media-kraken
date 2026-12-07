@@ -2,7 +2,10 @@
     <article
         class="rounded-card bg-surface relative isolate flex flex-col overflow-hidden border border-slate-200 shadow-sm dark:border-white/10"
     >
-        <div class="grid aspect-4/3 grid-cols-4 gap-px bg-slate-100 dark:bg-white/5" aria-hidden="true">
+        <div
+            class="grid aspect-2/1 grid-cols-4 gap-px bg-slate-100 max-sm:aspect-8/3 dark:bg-white/5"
+            aria-hidden="true"
+        >
             <MediaImage
                 v-for="(media, index) of previews"
                 :key="media.url ?? index"

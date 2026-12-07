@@ -12,7 +12,7 @@
             <li
                 v-for="trait in traits"
                 :key="trait.name"
-                class="bg-primary-100 text-primary-800 rounded-full px-3 py-1 text-sm font-medium"
+                class="bg-primary-100 text-primary-800 dark:bg-primary-500/15 dark:text-primary-200 rounded-full px-3 py-1 text-sm font-medium"
                 :title="trait.title"
             >
                 {{ $t(`stats.traits.${trait.name}`) }}

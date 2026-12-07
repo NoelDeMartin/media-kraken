@@ -811,10 +811,10 @@ import:
         showsPendingAdded: '**1** show has been added to watch later.|**{count}** shows have been added to watch later.'
         showsDroppedAdded: '**1** dropped show has been added.|**{count}** dropped shows have been added.'
         episodesWatchedAdded: '**1** episode has been marked as watched.|**{count}** episodes have been marked as watched.'
-        ignored: 'were ignored.'
-        unprocessed: "weren't processed because you stopped the operation."
-        invalid: 'contained validation errors.'
-        failed: 'failed on import.'
+        ignored: '**1** item was ignored.|**{count}** items were ignored.'
+        unprocessed: "**1** item wasn't processed because you stopped the operation.|**{count}** items weren't processed because you stopped the operation."
+        invalid: '**1** item contained validation errors.|**{count}** items contained validation errors.'
+        failed: '**1** item failed on import.|**{count}** items failed on import.'
         viewDetails: 'view details'
         mediaAlreadyInCollection: 'You already have **{title}** in your collection.'
         mediaAlreadyInCollectionRated: 'You already have **{title}** in your collection, but its rating has been imported.'

@@ -1,6 +1,6 @@
 <template>
     <Page>
-        <SectionTitle :level="1" :loading>
+        <SectionTitle :level="1" class="flex-wrap gap-x-2 gap-y-1" :loading>
             {{ list.name }}
             <template #actions>
                 <ListAuthor :list fallback />
