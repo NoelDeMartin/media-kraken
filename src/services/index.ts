@@ -1,6 +1,7 @@
 import Catalog from './Catalog';
 import Discovery from './Discovery';
 import Lists from './Lists';
+import MediaKraken from './MediaKraken';
 import TMDB from './TMDB';
 
 export const services = {
@@ -8,6 +9,7 @@ export const services = {
     $discovery: Discovery,
     $lists: Lists,
     $tmdb: TMDB,
+    $mediaKraken: MediaKraken,
 };
 
 export type AppServices = typeof services;

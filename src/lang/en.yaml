@@ -32,6 +32,14 @@ footer:
     aboutTMDB: This product uses the TMDb API but is not endorsed or certified by TMDb.
     source: 'source'
 
+beta:
+    message: |
+        Hey, thanks for checking out Media Kraken!
+
+        You are using a beta version of the app. It should be stable for the most part, but it could still have some rough edges.
+        You can learn more about this and give any feedback in GitHub: [NoelDeMartin/media-kraken#TODO](#TODO).
+    acknowledge: 'I understand'
+
 welcome:
     title: 'Welcome to Media Kraken!'
     message: |

@@ -1,4 +1,5 @@
 import {
+    createPage,
     interceptRequests,
     localFirstLogin,
     podUrl,
@@ -108,7 +109,7 @@ test('Discover lists from followed users', async ({ page }) => {
     await expect(page.getByText('Created by Bob Marley')).toHaveCount(0);
 
     // Guest view (shared list & shared profile)
-    const guestPage = await page.context().browser()!.newPage();
+    const guestPage = await createPage(page, { isolated: true });
 
     await guestPage.goto(
         new URL(`/lists/favorites?url=${encodeURIComponent(bob.listUrl)}&sharing=true`, page.url()).href,

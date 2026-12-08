@@ -263,7 +263,7 @@ importers:
         version: 0.1.2-next.36b7b5ffed62741628aab3dea3488e41d062be57(@types/node@26.6.11)(supports-color@11.0.0)(vue@3.5.47(typescript@6.0.3))
       '@aerogel/playwright':
         specifier: next
-        version: 0.1.2-next.e612266a82edc8b6ee983906a830123605d000c4(@playwright/test@1.65.2)(soukai-bis@0.0.0-next.45ac78b31fedf99d0d9ea3a7acdcfc2348b08fa0(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)
+        version: 0.1.2-next.a2c09bdcbf10222cb7664408a975543471c6515d(@playwright/test@1.65.2)(soukai-bis@0.0.0-next.45ac78b31fedf99d0d9ea3a7acdcfc2348b08fa0(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)
       '@aerogel/storybook':
         specifier: next
         version: 0.1.2-next.59b0a1325d21d4cb1dc2e9b43472f6616898e2a0(2f89422645346975c71b329a32af97b6)
@@ -353,8 +353,8 @@ packages:
       vue: ^3.5.0
       zod: ^4.3.4
 
-  '@aerogel/playwright@0.1.2-next.e612266a82edc8b6ee983906a830123605d000c4':
-    resolution: {integrity: sha512-KWS/Ahp4dKpmnFzipoThmrPpVhrbSEPh/q1TVIk5qzsezfQvrs0U1Jq9g06jndL1wtvTrUpXmP51K0hcHXbj1Q==}
+  '@aerogel/playwright@0.1.2-next.a2c09bdcbf10222cb7664408a975543471c6515d':
+    resolution: {integrity: sha512-wTVBtZUqjSHbAr32VN6X7kib569dFJ52SM2AUBUh8ZKgjQGjYZwGpVl0aKDkN/AffpR7DQzNyLPDGdcAlQmBfQ==}
     peerDependencies:
       '@playwright/test': ^1.60.0
       soukai-bis: '*'
@@ -6975,7 +6975,7 @@ snapshots:
       - vitest
       - web-streams-polyfill
 
-  '@aerogel/playwright@0.1.2-next.e612266a82edc8b6ee983906a830123605d000c4(@playwright/test@1.65.2)(soukai-bis@0.0.0-next.45ac78b31fedf99d0d9ea3a7acdcfc2348b08fa0(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)':
+  '@aerogel/playwright@0.1.2-next.a2c09bdcbf10222cb7664408a975543471c6515d(@playwright/test@1.65.2)(soukai-bis@0.0.0-next.45ac78b31fedf99d0d9ea3a7acdcfc2348b08fa0(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)':
     dependencies:
       '@noeldemartin/solid-utils': 0.6.1-next.ac63de7f66a9277158a19c588d55d808064b772a(vitest@5.1.0)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)
       '@noeldemartin/utils': 0.8.0-next.670cbd43560a18409bb9544717519318c58af339(vue@3.5.47(typescript@6.0.3))
