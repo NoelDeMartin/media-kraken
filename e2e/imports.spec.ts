@@ -27,8 +27,8 @@ test('Import movies and shows from Netflix', async ({ page }) => {
     await see(page, '1 watched movie has been added.');
     await see(page, '1 show has been added as watching.');
     await see(page, '1 episode has been marked as watched.');
-    await see(page, '17 were ignored.');
-    await see(page, '15 failed on import.');
+    await see(page, '17 items were ignored.');
+    await see(page, '15 items failed on import.');
 
     await page.goto('/movies');
     await see(page, 'Jaws (Watched)');
