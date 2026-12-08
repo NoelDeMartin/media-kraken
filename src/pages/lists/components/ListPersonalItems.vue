@@ -12,7 +12,7 @@
         <li
             v-for="(item, index) of items"
             :key="item.model.url"
-            class="before:text-primary-600 relative flex items-center gap-3 rounded-lg px-2 py-2 transition-colors [counter-increment:list-items] before:-ml-2 before:w-7 before:shrink-0 before:text-right before:text-lg before:font-semibold before:tabular-nums before:content-[counter(list-items)'.'/''] hover:bg-gray-900/5 sm:gap-4 sm:px-3"
+            class="before:text-primary-600 hover:bg-hover relative flex items-center gap-3 rounded-lg px-2 py-2 transition-colors [counter-increment:list-items] before:-ml-2 before:w-7 before:shrink-0 before:text-right before:text-lg before:font-semibold before:tabular-nums before:content-[counter(list-items)'.'/''] sm:gap-4 sm:px-3"
             :class="{
                 'cursor-grab active:cursor-grabbing': !disabled,
                 'opacity-40': draggedItem === item,
