@@ -1,5 +1,4 @@
 import {
-    createPage,
     interceptRequests,
     localFirstLogin,
     podUrl,
@@ -12,7 +11,7 @@ import {
     webId,
 } from '@aerogel/playwright';
 import { requiredFixture } from '@e2e/lib/fixtures';
-import { test, expect } from '@e2e/lib/setup';
+import { createPage, test, expect } from '@e2e/lib/setup';
 import { asBob, solidMakePublic } from '@e2e/lib/solid';
 
 test.beforeEach(async ({ page }) => {
