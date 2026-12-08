@@ -1,9 +1,20 @@
-# Media Kraken
+# Media Kraken ![CI](https://github.com/NoelDeMartin/media-kraken/actions/workflows/ci.yml/badge.svg)
 
-Track your movies with Media Kraken: [noeldemartin.github.io/media-kraken](https://noeldemartin.github.io/media-kraken)
+Track your movies and shows with Media Kraken.
 
-Do you want to see how it works? Check out my presentation at Solid World February:
+- 🎬 Organize your own media collection.
+- 📱 Use it completely offline (it's a local-first PWA!).
+- 🔍 Search for any movies and shows, powered by [The Movie DB](https://themoviedb.org).
+- 🔐 Keep data safe in your [Solid POD](https://solidproject.org/).
+- 📝 Take private notes, write reviews, and make your own lists.
+- 🤝 Share lists with others, and discover new media from recommendations.
+- 📊 Explore your watching stats, and import from IMDb or Netflix.
 
-[![Media Kraken @ Solid World](docs/solid-world.png)](https://www.youtube.com/watch?v=cajBTJXmKhA)
+## Under the hood
 
-To learn more about implementation details and development status, [read the docs](docs).
+There is currently no documentation for developers, but you can get started by learning its main technologies:
+
+- [Vue](https://vuejs.org)
+- [Tailwind CSS](https://tailwindcss.com)
+- [Soukai](https://soukai.js.org/)
+- [Aerogel](https://aerogel.js.org/)
