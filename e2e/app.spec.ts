@@ -6,8 +6,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Seed sample media', async ({ page }) => {
-    await press(page, 'No, just give me something to watch');
-    await press(page, 'Add the top 100 rated movies from IMDb to my collection');
+    await press(page, 'Quick start');
+    await press(page, 'Add to my collection');
     await see(page, 'Prepare the popcorn');
     await see(page, 'The Shawshank Redemption (Pending)');
 });

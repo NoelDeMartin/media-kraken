@@ -3,7 +3,8 @@
         <div v-if="!upcomingShows || !pendingMovies" class="flex items-center justify-center py-16">
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
         </div>
-        <Welcome v-else-if="isEmpty" />
+        <HomeWelcome v-else-if="isEmpty" />
+        <HomeCaughtUp v-else-if="isCaughtUp" />
         <template v-else>
             <PageTitle class="sr-only">{{ $t('home.title') }}</PageTitle>
             <template v-if="upcomingShows.length > 0">
@@ -105,5 +106,6 @@ const upcomingShows = computedModels(
     },
     { watchComputedAttributes: ['pendingEpisodes'], cacheKey: 'upcomingShows' },
 );
-const isEmpty = computed(() => upcomingShows.value?.length === 0 && pendingMovies.value?.length === 0);
+const isEmpty = computed(() => movies.value?.length === 0 && shows.value?.length === 0);
+const isCaughtUp = computed(() => upcomingShows.value?.length === 0 && pendingMovies.value?.length === 0);
 </script>

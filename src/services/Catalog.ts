@@ -57,6 +57,12 @@ type MovieImportOptions = {
     notes?: Nullable<string>;
 };
 
+type ShowImportOptions = {
+    watchingStatus?: Nullable<ShowWatchingStatus>;
+    rating?: Nullable<number>;
+    notes?: Nullable<string>;
+};
+
 export type ResolvedExternalMedia = { type: 'movie'; tmdb: TMDBMovie } | { type: 'show'; tmdb: TMDBShow };
 
 export class CatalogService extends Service {
@@ -202,6 +208,16 @@ export class CatalogService extends Service {
         return this.newMovieFromTMDB(movie.id, options);
     }
 
+    public async importShowFromImdb(imdbId: string, options: ShowImportOptions = {}): Promise<ModelWithUrl<Show>> {
+        const { show } = await TMDB.findByImdbId(imdbId);
+
+        if (!show) {
+            throw new MediaNotFoundError();
+        }
+
+        return this.importShowFromTMDB(show.id, options);
+    }
+
     public async importMovieFromTMDB(
         tmdbMovieId: number,
         options: MovieImportOptions = {},
@@ -211,14 +227,7 @@ export class CatalogService extends Service {
         return movie.save();
     }
 
-    public async importShowFromTMDB(
-        tmdbShowId: number,
-        options: {
-            watchingStatus?: Nullable<ShowWatchingStatus>;
-            rating?: Nullable<number>;
-            notes?: Nullable<string>;
-        } = {},
-    ): Promise<ModelWithUrl<Show>> {
+    public async importShowFromTMDB(tmdbShowId: number, options: ShowImportOptions = {}): Promise<ModelWithUrl<Show>> {
         const { details, externalIds, seasons } = await TMDB.getShow(tmdbShowId, {
             includeSeasons: !!options.watchingStatus && !this.ignoresSeasons(options.watchingStatus),
             includeCredits: true,

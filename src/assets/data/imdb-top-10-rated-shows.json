@@ -1,0 +1,112 @@
+[
+    {
+        "name": "Breaking Bad",
+        "description": "Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.",
+        "startDate": "2008-01-20T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/1396",
+            "https://www.imdb.com/title/tt0903747/",
+            "http://www.wikidata.org/entity/Q1079"
+        ]
+    },
+    {
+        "name": "Planet Earth II",
+        "description": "David Attenborough presents a documentary series exploring how animals meet the challenges of surviving in the most iconic habitats on earth.",
+        "startDate": "2016-11-06T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/5maYKYzWpE68ycxGh1luu4P2LOS.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/68595",
+            "https://www.imdb.com/title/tt5491994/",
+            "http://www.wikidata.org/entity/Q24034578"
+        ]
+    },
+    {
+        "name": "Planet Earth",
+        "description": "David Attenborough celebrates the amazing variety of the natural world in this epic documentary series, filmed over four years across 64 different countries.",
+        "startDate": "2006-03-05T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/bNcNxUtZ520d5de5s78onoiSiwQ.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/1044",
+            "https://www.imdb.com/title/tt0795176/",
+            "http://www.wikidata.org/entity/Q377165"
+        ]
+    },
+    {
+        "name": "Band of Brothers",
+        "description": "Drawn from interviews with survivors of Easy Company, as well as their journals and letters, Band of Brothers chronicles the experiences of these men from paratrooper training in Georgia through the end of the war. As an elite rifle company parachuting into Normandy early on D-Day morning, participants in the Battle of the Bulge, and witness to the horrors of war, the men of Easy knew extraordinary bravery and extraordinary fear - and became the stuff of legend. Based on Stephen E. Ambrose's acclaimed book of the same name.",
+        "startDate": "2001-09-09T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/eLdcio9HBKzsdIJGeD80oObDfkr.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/4613",
+            "https://www.imdb.com/title/tt0185906/",
+            "http://www.wikidata.org/entity/Q208048"
+        ]
+    },
+    {
+        "name": "Chernobyl",
+        "description": "The true story of one of the worst man-made catastrophes in history: the catastrophic nuclear accident at Chernobyl. A tale of the brave men and women who sacrificed to save Europe from unimaginable disaster.",
+        "startDate": "2019-05-06T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/87108",
+            "https://www.imdb.com/title/tt7366338/",
+            "http://www.wikidata.org/entity/Q48741246"
+        ]
+    },
+    {
+        "name": "Avatar: The Last Airbender",
+        "description": "In a war-torn world of elemental magic, a young boy reawakens to undertake a dangerous mystic quest to fulfill his destiny as the Avatar, and bring peace to the world.",
+        "startDate": "2005-02-21T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/246",
+            "https://www.imdb.com/title/tt0417299/",
+            "http://www.wikidata.org/entity/Q11572"
+        ]
+    },
+    {
+        "name": "The Wire",
+        "description": "Told from the points of view of both the Baltimore homicide and narcotics detectives and their targets, the series captures a universe in which the national war on drugs has become a permanent, self-sustaining bureaucracy, and distinctions between good and evil are routinely obliterated.",
+        "startDate": "2002-06-02T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/1438",
+            "https://www.imdb.com/title/tt0306414/",
+            "http://www.wikidata.org/entity/Q478360"
+        ]
+    },
+    {
+        "name": "The Sopranos",
+        "description": "The story of New Jersey-based Italian-American mobster Tony Soprano and the difficulties he faces as he tries to balance the conflicting requirements of his home life and the criminal organization he heads. Those difficulties are often highlighted through his ongoing professional relationship with psychiatrist Jennifer Melfi. The show features Tony's family members and Mafia associates in prominent roles and story arcs, most notably his wife Carmela and his cousin and protégé Christopher Moltisanti.",
+        "startDate": "1999-01-10T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/1398",
+            "https://www.imdb.com/title/tt0141842/",
+            "http://www.wikidata.org/entity/Q23628"
+        ]
+    },
+    {
+        "name": "Blue Planet II",
+        "description": "There is nowhere more powerful and unforgiving yet more beautiful and compelling than the ocean. Join us and explore the greatest yet least known parts of our planet.",
+        "startDate": "2017-10-29T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/j1NsoYYDYHnPkRr7Enqr8tlexgO.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/74313",
+            "https://www.imdb.com/title/tt6769208/",
+            "http://www.wikidata.org/entity/Q28963175"
+        ]
+    },
+    {
+        "name": "Cosmos",
+        "description": "Famed astrophysicist Neil deGrasse Tyson provides clarity for the vision of the cosmos as he voyages across the universe with never-before-told stories that delve into the scientific concepts of the laws of gravity and the origins of space and time.",
+        "startDate": "2014-03-09T00:00:00.000Z",
+        "posterUrl": "https://image.tmdb.org/t/p/w500/5o07ps0QZ0bNoRYxTn9cPdRWlUu.jpg",
+        "externalUrls": [
+            "https://www.themoviedb.org/tv/58474",
+            "https://www.imdb.com/title/tt2395695/",
+            "http://www.wikidata.org/entity/Q86750416"
+        ]
+    }
+]

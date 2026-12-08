@@ -1,5 +1,5 @@
 <template>
-    <Modal :title="$t('import.imdb.title')" persistent>
+    <Modal :title="$t('import.imdb.title')">
         <p class="text-sm text-gray-600 dark:text-gray-400">
             {{ $t('import.imdb.description') }}
         </p>

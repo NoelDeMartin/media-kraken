@@ -8,7 +8,7 @@ import Movie from '@/models/Movie';
 import Show from '@/models/Show';
 
 import DiscoverIndex from './discover/Index.vue';
-import Home from './Home.vue';
+import HomeIndex from './home/Index.vue';
 import ListsIndex from './lists/Index.vue';
 import ListsNotFound from './lists/NotFound.vue';
 import ListsShow from './lists/Show.vue';
@@ -26,7 +26,7 @@ const bindings = defineRouteBindings({
 });
 
 const routes = defineRoutes([
-    { name: 'home', path: '/', component: Home },
+    { name: 'home', path: '/', component: HomeIndex },
     {
         name: 'movies.index',
         path: '/movies',

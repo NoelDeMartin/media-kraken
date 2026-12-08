@@ -2,27 +2,49 @@ import { isDevelopment } from '@noeldemartin/utils';
 import type { GetModelInput } from 'soukai-bis';
 
 import Movie from '@/models/Movie';
+import Show from '@/models/Show';
 import Catalog from '@/services/Catalog';
 
 import ProcessingJob from './ProcessingJob';
 
-export default class SeedCollection extends ProcessingJob<GetModelInput<typeof Movie>, void> {
-    constructor(movies: GetModelInput<typeof Movie>[]) {
-        super(movies);
+export type SeedCollectionItem =
+    | { type: 'movie'; attributes: GetModelInput<typeof Movie> }
+    | { type: 'show'; attributes: GetModelInput<typeof Show> };
+
+export default class SeedCollection extends ProcessingJob<SeedCollectionItem, void> {
+    constructor(items: SeedCollectionItem[]) {
+        super(items);
     }
 
     protected override async run(): Promise<void> {
-        for (const [index, attributes] of this.items.entries()) {
+        for (const [index, item] of this.items.entries()) {
             this.assertNotCancelled();
 
-            const movie = new Movie(attributes);
-            const imported = await this.importMovie(movie);
-
-            if (!imported) {
-                await movie.save();
+            if (item.type === 'movie') {
+                await this.seedMovie(item.attributes);
+            } else {
+                await this.seedShow(item.attributes);
             }
 
             await this.markItemCompleted(index);
+        }
+    }
+
+    private async seedMovie(attributes: GetModelInput<typeof Movie>): Promise<void> {
+        const movie = new Movie(attributes);
+        const imported = await this.importMovie(movie);
+
+        if (!imported) {
+            await movie.save();
+        }
+    }
+
+    private async seedShow(attributes: GetModelInput<typeof Show>): Promise<void> {
+        const show = new Show(attributes);
+        const imported = await this.importShow(show);
+
+        if (!imported) {
+            await show.save();
         }
     }
 
@@ -41,6 +63,23 @@ export default class SeedCollection extends ProcessingJob<GetModelInput<typeof M
             if (isDevelopment()) {
                 // oxlint-disable-next-line no-console
                 console.warn(`Failed to import movie ${movie.imdbId}:`, error);
+            }
+
+            return null;
+        }
+    }
+
+    private async importShow(show: Show): Promise<Show | null> {
+        try {
+            if (!show.imdbId) {
+                throw new Error('Show has no IMDB ID');
+            }
+
+            return await Catalog.importShowFromImdb(show.imdbId);
+        } catch (error) {
+            if (isDevelopment()) {
+                // oxlint-disable-next-line no-console
+                console.warn(`Failed to import show ${show.imdbId}:`, error);
             }
 
             return null;

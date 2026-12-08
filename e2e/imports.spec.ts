@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Import movies and shows from IMDb', async ({ page }) => {
-    await press(page, "Yes, I have some content I'd like to import");
+    await press(page, 'Import');
     await press(page, 'IMDb');
     await input(page, 'Urls').fill('https://www.imdb.com/title/tt0073195/\nhttps://www.imdb.com/title/tt0903747/');
     await press(page, 'Import');
@@ -21,7 +21,7 @@ test('Import movies and shows from IMDb', async ({ page }) => {
 });
 
 test('Import movies and shows from Netflix', async ({ page }) => {
-    await press(page, "Yes, I have some content I'd like to import");
+    await press(page, 'Import');
     await press(page, 'Netflix');
     await page.setInputFiles('input[type="file"]', 'e2e/fixtures/imports/netflix.csv');
     await see(page, '1 watched movie has been added.');
@@ -38,7 +38,7 @@ test('Import movies and shows from Netflix', async ({ page }) => {
 });
 
 test('Import movies and shows from CSV', async ({ page }) => {
-    await press(page, "Yes, I have some content I'd like to import");
+    await press(page, 'Import');
     await press(page, 'Others');
     await page.setInputFiles('input[type="file"]', 'e2e/fixtures/imports/custom.csv');
     await see(page, '1 movie has been added to watch later.');
@@ -52,7 +52,7 @@ test('Import movies and shows from CSV', async ({ page }) => {
 });
 
 test('Import movies and shows from IMDb exports', async ({ page }) => {
-    await press(page, "Yes, I have some content I'd like to import");
+    await press(page, 'Import');
     await press(page, 'IMDb');
     await page.setInputFiles('input[type="file"]', 'e2e/fixtures/imports/imdb.csv');
     await see(page, '1 watched movie has been added.');

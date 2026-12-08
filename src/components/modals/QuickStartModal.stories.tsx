@@ -1,16 +1,16 @@
 import { ModalStory, modalStoryParameters } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
-import SeedCollectionModal from './SeedCollectionModal.vue';
+import QuickStartModal from './QuickStartModal.vue';
 
 type Story = StoryObj<typeof meta>;
 
 const meta: Meta = {
-    title: 'Modals/SeedCollectionModal',
-    component: SeedCollectionModal,
+    title: 'Modals/QuickStartModal',
+    component: QuickStartModal,
     tags: ['!autodocs'],
     parameters: modalStoryParameters,
-    render: () => <ModalStory component={SeedCollectionModal} />,
+    render: () => <ModalStory component={QuickStartModal} />,
 };
 
 export const Default: Story = {};

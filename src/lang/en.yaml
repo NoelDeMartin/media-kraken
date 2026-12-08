@@ -38,13 +38,16 @@ welcome:
         I will help you keep track of your movies and shows so that you don't miss a beat. Build **your own collection**,
         create lists, and check out what the people you follow are watching.
 
-        Let's get started. Do you have some movies or shows from another service that you'd like to import?
-    import: "Yes, I have some content I'd like to import"
-    discover: 'No, help me discover something new'
-    getStarted: 'No, just give me something to watch'
+        Let's get started.
+    quickStart: 'Quick start'
+    login: 'Log in'
+    discover: 'Discover'
+    import: 'Import'
 
 home:
     title: 'Home'
+    caughtUpTitle: "You're all caught up!"
+    caughtUpMessage: "Maybe it's time to visit the [Discover](#route:discover) page to find something new."
     viewAll: 'View all'
     shows: 'Continue watching'
     showsAll: 'View all shows'
@@ -623,13 +626,15 @@ profile:
         copyUrl: 'Copy link'
         urlCopied: 'Link copied to clipboard'
 
-seedCollection:
-    title: 'Kickstart'
+quickStart:
+    title: 'Quick start'
     description: |
-        Ok, if you really don't know where to start I can help you. I understand how intimidating a blank canvas can be!
+        If you really don't know where to start I can help you. I understand how intimidating a blank canvas can be!
 
-        Using the button below, I'll add the top 100 rated movies from IMDb to your collection. But after this, you're not getting any more suggestions from me! Ask others for recommendations, and every time that you come across something you like, come back to save it. Never forget a movie again!
-    submit: 'Add the top 100 rated movies from IMDb to my collection'
+        Select what you want to add below, and I'll seed your collection with top rated titles from IMDb.
+    movies: 'Top 100 rated movies from IMDb'
+    shows: 'Top 10 rated shows from IMDb'
+    submit: 'Add to my collection'
     seeding: 'Seeding collection...'
 
 import:
