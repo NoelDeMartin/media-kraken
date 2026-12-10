@@ -1,5 +1,6 @@
 .env
 *storybook.log
+/.vitest
 /dist
 /node_modules
 /playwright-report
