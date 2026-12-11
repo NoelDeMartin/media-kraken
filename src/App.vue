@@ -2,6 +2,8 @@
     <AppLayout>
         <AppHeader />
         <router-view />
-        <AppFooter />
+        <template #footer>
+            <AppFooter />
+        </template>
     </AppLayout>
 </template>
