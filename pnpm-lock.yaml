@@ -212,19 +212,19 @@ importers:
     dependencies:
       '@aerogel/core':
         specifier: next
-        version: 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
+        version: 0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
       '@aerogel/plugin-i18n':
         specifier: next
-        version: 0.1.2-next.68d516d0ca526b33ea786dcaf99e68d52da4feb1(@aerogel/core@0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vue-i18n@11.4.28(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
+        version: 0.1.2-next.68d516d0ca526b33ea786dcaf99e68d52da4feb1(@aerogel/core@0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vue-i18n@11.4.28(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
       '@aerogel/plugin-local-first':
         specifier: next
-        version: 0.1.2-next.68d516d0ca526b33ea786dcaf99e68d52da4feb1(6c8807a3f849f1c1aa7d45154d8f1d83)
+        version: 0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(cf6a63b1c94d543543d8eb765359de69)
       '@aerogel/plugin-routing':
         specifier: next
-        version: 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(45edac5821ea8f9ba78edcbf53d24e94)
+        version: 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(a8fc919260697875eed3ca3ed236dc08)
       '@aerogel/plugin-solid':
         specifier: next
-        version: 0.1.2-next.9796706b4c9ba8406071b500d16d0d7bcdaec0d4(d7e1ff8873e6ec96f67149db7733a1fb)
+        version: 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(963016bb7d616b8ca4e68e78179e5dac)
       '@aerogel/reactivity':
         specifier: next
         version: 0.1.2-next.49472838c82dcbc8ee118f3435bd564616eb13bf(soukai-bis@0.0.0-next.8609e398203cbedc187c38304ddbde27c53e8144(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
@@ -273,7 +273,7 @@ importers:
         version: 0.1.2-next.a2c09bdcbf10222cb7664408a975543471c6515d(@playwright/test@1.65.2)(soukai-bis@0.0.0-next.8609e398203cbedc187c38304ddbde27c53e8144(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)
       '@aerogel/storybook':
         specifier: next
-        version: 0.1.2-next.d2b7dd55844cd5c2db8e619e6049994ef8e33a32(dfc68cb49716d62e68a1765e4353bb2d)
+        version: 0.1.2-next.d2b7dd55844cd5c2db8e619e6049994ef8e33a32(2345ee26a51bb5d26a71517338ffa755)
       '@aerogel/vite':
         specifier: next
         version: 0.1.2-next.b449c4722bfb0c2377d13f93c62ba273bce0b2eb(@babel/parser@7.29.18)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.47)(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.70.2)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.4.28(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))(workbox-window@7.4.1)
@@ -353,8 +353,8 @@ packages:
     resolution: {integrity: sha512-5oeD1kcSXqUeX4L4qZhe2m6BA3Nouiomz7L20Zd9Q4RCYVnfaOuJT+nbmzRed7frbFqtz+7/Abkp5SobxZzMVw==}
     hasBin: true
 
-  '@aerogel/core@0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e':
-    resolution: {integrity: sha512-LccB5pd8PFc5dO7ASKQWN20nfkjHBAayZ7wYip0sxM6C307ZkzGnFgw0/rpItEfBuIS0Q5E/WlBUA+jmlHLdcg==}
+  '@aerogel/core@0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f':
+    resolution: {integrity: sha512-xbxXfkx7WRO3P/ql0k6s/yFlefXnzhNaRZwDNZSKSAPEUwlqjy/i2WqDYQR4MTM7JwtWg0We9iTKUHk3kxD39Q==}
     peerDependencies:
       '@tailwindcss/forms': ^0.5.10
       '@tailwindcss/typography': ^0.5.16
@@ -375,8 +375,8 @@ packages:
       '@aerogel/core': '*'
       vue-i18n: ^11.1.2
 
-  '@aerogel/plugin-local-first@0.1.2-next.68d516d0ca526b33ea786dcaf99e68d52da4feb1':
-    resolution: {integrity: sha512-pryJl7jaOAO8vEam/MHstpROQHnsd1+PKb3V3YHfJEjhdM5+/a/35ZdDaWkGzipfPYZbZqmBwrxl7kq3cAeSBw==}
+  '@aerogel/plugin-local-first@0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f':
+    resolution: {integrity: sha512-g9YmWPDJ0qYZozJ6Cm2HVz/Dyf4q5FyJBRI0pYXeXDzFDBzVP1Qb/LZf7CUwdtvyTaUDbKsp+z/9W6gNC7WOXg==}
     peerDependencies:
       '@aerogel/core': '*'
       '@aerogel/plugin-solid': '*'
@@ -395,14 +395,14 @@ packages:
       vue: ^3.5.0
       vue-router: ^4.5.0
 
-  '@aerogel/plugin-solid@0.1.2-next.9796706b4c9ba8406071b500d16d0d7bcdaec0d4':
-    resolution: {integrity: sha512-pOf0liotGAXU2vhjKWk51WS/LV8nVoY4jLE0FXWr2jqOHzDjc+2qQVkjGvZbf/cIcIJGip2Zu32gleVQTSNVng==}
+  '@aerogel/plugin-solid@0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e':
+    resolution: {integrity: sha512-AkNur10WtL/SceUJgYtk4zR2s+KZd6D1xwMnZdN+mPg8ar54+eYfte1dS3EsdU7arzqG3BB6Ab+2AvsljfVx3g==}
     peerDependencies:
       '@aerogel/core': '*'
       '@aerogel/reactivity': '*'
       '@aerogel/vite': '*'
       soukai-bis: '*'
-      vite-plus: 1.7.0
+      vite-plus: 1.10.0
       vue: ^3.5.0
       zod: ^4.3.4
 
@@ -5411,8 +5411,8 @@ packages:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  node-releases@2.0.68:
-    resolution: {integrity: sha512-lZJDB8ekFEoJtlzAyNZnUXcMYT+bXeLvC4IwVJf4J1rCUfDlMPphEVPzj9b7ysEJqIglwP5qS92CXFqDCg5VxA==}
+  node-releases@2.0.69:
+    resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
 
   node-rsa@0.4.2:
@@ -6919,7 +6919,7 @@ snapshots:
       - supports-color
       - vue
 
-  '@aerogel/core@0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)':
+  '@aerogel/core@0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)':
     dependencies:
       '@noeldemartin/testing': 0.0.0-next.3f895143d775b6f219b2cdba62464fe073b2776a(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.218932f27954960aed9a7f15526771ce9406c194(vue@3.5.47(typescript@6.0.3))
@@ -6960,18 +6960,18 @@ snapshots:
       - vue
       - web-streams-polyfill
 
-  '@aerogel/plugin-i18n@0.1.2-next.68d516d0ca526b33ea786dcaf99e68d52da4feb1(@aerogel/core@0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vue-i18n@11.4.28(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
+  '@aerogel/plugin-i18n@0.1.2-next.68d516d0ca526b33ea786dcaf99e68d52da4feb1(@aerogel/core@0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vue-i18n@11.4.28(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@aerogel/core': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
+      '@aerogel/core': 0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
       '@noeldemartin/utils': 0.8.0-next.218932f27954960aed9a7f15526771ce9406c194(vue@3.5.47(typescript@6.0.3))
       vue-i18n: 11.4.28(vue@3.5.47(typescript@6.0.3))
     transitivePeerDependencies:
       - vue
 
-  '@aerogel/plugin-local-first@0.1.2-next.68d516d0ca526b33ea786dcaf99e68d52da4feb1(6c8807a3f849f1c1aa7d45154d8f1d83)':
+  '@aerogel/plugin-local-first@0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(cf6a63b1c94d543543d8eb765359de69)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.9796706b4c9ba8406071b500d16d0d7bcdaec0d4(d7e1ff8873e6ec96f67149db7733a1fb)
+      '@aerogel/core': 0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(963016bb7d616b8ca4e68e78179e5dac)
       '@aerogel/reactivity': 0.1.2-next.49472838c82dcbc8ee118f3435bd564616eb13bf(soukai-bis@0.0.0-next.8609e398203cbedc187c38304ddbde27c53e8144(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       '@noeldemartin/solid-utils': 0.6.1-next.5b6407cd75ed5b93afdce56865161b2d96ca7abc(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)
       '@noeldemartin/utils': 0.8.0-next.218932f27954960aed9a7f15526771ce9406c194(vue@3.5.47(typescript@6.0.3))
@@ -6982,10 +6982,10 @@ snapshots:
       - vitest
       - web-streams-polyfill
 
-  '@aerogel/plugin-routing@0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(45edac5821ea8f9ba78edcbf53d24e94)':
+  '@aerogel/plugin-routing@0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(a8fc919260697875eed3ca3ed236dc08)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.9796706b4c9ba8406071b500d16d0d7bcdaec0d4(d7e1ff8873e6ec96f67149db7733a1fb)
+      '@aerogel/core': 0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(963016bb7d616b8ca4e68e78179e5dac)
       '@aerogel/reactivity': 0.1.2-next.49472838c82dcbc8ee118f3435bd564616eb13bf(soukai-bis@0.0.0-next.8609e398203cbedc187c38304ddbde27c53e8144(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       '@aerogel/vite': 0.1.2-next.b449c4722bfb0c2377d13f93c62ba273bce0b2eb(@babel/parser@7.29.18)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.47)(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.70.2)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.4.28(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))(workbox-window@7.4.1)
       '@noeldemartin/utils': 0.8.0-next.218932f27954960aed9a7f15526771ce9406c194(vue@3.5.47(typescript@6.0.3))
@@ -6993,9 +6993,9 @@ snapshots:
       vue: 3.5.47(typescript@6.0.3)
       vue-router: 4.6.5(vue@3.5.47(typescript@6.0.3))
 
-  '@aerogel/plugin-solid@0.1.2-next.9796706b4c9ba8406071b500d16d0d7bcdaec0d4(d7e1ff8873e6ec96f67149db7733a1fb)':
+  '@aerogel/plugin-solid@0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(963016bb7d616b8ca4e68e78179e5dac)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
+      '@aerogel/core': 0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
       '@aerogel/reactivity': 0.1.2-next.49472838c82dcbc8ee118f3435bd564616eb13bf(soukai-bis@0.0.0-next.8609e398203cbedc187c38304ddbde27c53e8144(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       '@aerogel/vite': 0.1.2-next.b449c4722bfb0c2377d13f93c62ba273bce0b2eb(@babel/parser@7.29.18)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.47)(eslint@10.16.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.70.2)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.4.28(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))(workbox-window@7.4.1)
       '@inrupt/solid-client-authn-browser': 3.1.1
@@ -7021,10 +7021,10 @@ snapshots:
     optionalDependencies:
       vite-plus: 1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1)
 
-  '@aerogel/storybook@0.1.2-next.d2b7dd55844cd5c2db8e619e6049994ef8e33a32(dfc68cb49716d62e68a1765e4353bb2d)':
+  '@aerogel/storybook@0.1.2-next.d2b7dd55844cd5c2db8e619e6049994ef8e33a32(2345ee26a51bb5d26a71517338ffa755)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.9796706b4c9ba8406071b500d16d0d7bcdaec0d4(d7e1ff8873e6ec96f67149db7733a1fb)
+      '@aerogel/core': 0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(963016bb7d616b8ca4e68e78179e5dac)
       '@aerogel/reactivity': 0.1.2-next.49472838c82dcbc8ee118f3435bd564616eb13bf(soukai-bis@0.0.0-next.8609e398203cbedc187c38304ddbde27c53e8144(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       '@noeldemartin/solid-utils': 0.6.1-next.5b6407cd75ed5b93afdce56865161b2d96ca7abc(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)
       '@noeldemartin/utils': 0.8.0-next.218932f27954960aed9a7f15526771ce9406c194(vue@3.5.47(typescript@6.0.3))
@@ -11591,7 +11591,7 @@ snapshots:
       baseline-browser-mapping: 2.11.43
       caniuse-lite: 1.0.30001832
       electron-to-chromium: 1.5.505
-      node-releases: 2.0.68
+      node-releases: 2.0.69
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
   buffer-from@1.1.2: {}
@@ -13205,7 +13205,7 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
-  node-releases@2.0.68: {}
+  node-releases@2.0.69: {}
 
   node-rsa@0.4.2:
     dependencies:

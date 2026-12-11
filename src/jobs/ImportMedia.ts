@@ -1,4 +1,4 @@
-import { translate } from '@aerogel/core';
+import { Browser, translate } from '@aerogel/core';
 import { isNullable, stringToSlug } from '@noeldemartin/utils';
 import { ComputedAttribute } from 'soukai-bis';
 
@@ -56,6 +56,10 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
     }
 
     public async run(): Promise<ImportMediaJobResult> {
+        return Browser.withScreenLock(() => this.importItems());
+    }
+
+    private async importItems(): Promise<ImportMediaJobResult> {
         const result: ImportMediaJobResult = {
             added: [],
             episodesWatched: [],
