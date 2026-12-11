@@ -1,5 +1,9 @@
 <template>
-    <Modal :title="$t('import.custom.title')" :wrapper-class="detailsOpen ? 'sm:max-w-4xl' : 'sm:max-w-2xl'">
+    <Modal
+        :title="$t('import.custom.title')"
+        :wrapper-class="detailsOpen ? 'sm:max-w-4xl' : 'sm:max-w-2xl'"
+        fullscreen-on-mobile
+    >
         <Markdown :text="$t('import.custom.description')" />
         <Details :label="$t('import.custom.formatDetails')" content-class="p-0" class="mt-2" @toggle="onDetailsToggle">
             <Markdown :text="$t('import.custom.csv.intro')" class="mt-3 text-sm text-slate-600 dark:text-gray-400" />
@@ -34,16 +38,16 @@
                     <thead class="bg-slate-50 dark:bg-white/5">
                         <tr>
                             <th
-                                class="border-r border-slate-200 px-4 py-2.5 text-left font-semibold whitespace-nowrap text-slate-700 dark:border-white/10 dark:text-gray-300"
+                                class="border-r border-slate-200 px-3 py-2.5 text-left font-semibold text-slate-700 sm:px-4 sm:whitespace-nowrap dark:border-white/10 dark:text-gray-300"
                             >
                                 {{ $t('import.custom.csv.column') }}
                             </th>
                             <th
-                                class="border-r border-slate-200 px-4 py-2.5 text-left font-semibold text-slate-700 sm:w-56 dark:border-white/10 dark:text-gray-300"
+                                class="border-r border-slate-200 px-3 py-2.5 text-left font-semibold text-slate-700 sm:w-56 sm:px-4 dark:border-white/10 dark:text-gray-300"
                             >
                                 {{ $t('import.custom.csv.format') }}
                             </th>
-                            <th class="px-4 py-2.5 text-left font-semibold text-slate-700 dark:text-gray-300">
+                            <th class="px-3 py-2.5 text-left font-semibold text-slate-700 sm:px-4 dark:text-gray-300">
                                 {{ $t('import.custom.csv.description') }}
                             </th>
                         </tr>
@@ -51,16 +55,16 @@
                     <tbody class="divide-y divide-slate-100 dark:divide-white/10">
                         <tr v-for="column in columnsByType[activeTab]" :key="column">
                             <td
-                                class="border-r border-slate-200 px-4 py-2.5 font-medium whitespace-nowrap text-slate-700 dark:border-white/10 dark:text-gray-300"
+                                class="border-r border-slate-200 px-3 py-2.5 font-medium text-slate-700 sm:px-4 sm:whitespace-nowrap dark:border-white/10 dark:text-gray-300"
                             >
                                 {{ $t(`import.custom.csv.columns.${column}`) }}
                             </td>
                             <td
-                                class="border-r border-slate-200 px-4 py-2.5 font-medium text-slate-700 dark:border-white/10 dark:text-gray-300"
+                                class="border-r border-slate-200 px-3 py-2.5 font-medium text-slate-700 sm:px-4 dark:border-white/10 dark:text-gray-300"
                             >
                                 {{ $t(`import.custom.csv.${activeTab}.${column}Format`) }}
                             </td>
-                            <td class="px-4 py-2.5 text-slate-600 dark:text-gray-400">
+                            <td class="px-3 py-2.5 text-slate-600 sm:px-4 dark:text-gray-400">
                                 <Markdown :text="$t(`import.custom.csv.${activeTab}.${column}Description`)" inline />
                             </td>
                         </tr>
@@ -73,14 +77,16 @@
             <i-ph-copy-bold class="size-4" />
             <span>{{ $t('import.custom.aiInstructionsCopy') }}</span>
         </Button>
-        <div class="mt-6 flex justify-end gap-2 border-t border-slate-200 pt-4 dark:border-white/15">
-            <Button variant="secondary" @click="close()">
-                {{ $t('ui.cancel') }}
-            </Button>
-            <FileUploadButton @upload="close({ file: $event })">
-                {{ $t('import.custom.upload') }}
-            </FileUploadButton>
-        </div>
+        <template #footer>
+            <div class="flex justify-end gap-2 border-t border-slate-200 pt-4 dark:border-white/15">
+                <Button variant="secondary" @click="close()">
+                    {{ $t('ui.cancel') }}
+                </Button>
+                <FileUploadButton @upload="close({ file: $event })">
+                    {{ $t('import.custom.upload') }}
+                </FileUploadButton>
+            </div>
+        </template>
     </Modal>
 </template>
 

@@ -43,7 +43,7 @@ export const MultipleCharacters: Story = {
 
 export const Grid: Story = {
     render: () => (
-        <ul class="grid max-w-3xl grid-cols-6 gap-4">
+        <ul class="grid max-w-3xl grid-cols-3 gap-4 md:grid-cols-6">
             {cast.map((person) => (
                 <li key={person.id}>
                     <PersonCard

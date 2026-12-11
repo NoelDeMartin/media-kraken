@@ -4,12 +4,12 @@
             :url="model.posterUrl"
             class="mx-auto mt-4 aspect-2/3 w-40 shrink-0 rounded-[calc(var(--radius-lg)-(--spacing(1)))] sm:m-1 sm:w-56"
         />
-        <div class="flex flex-1 flex-col gap-3 p-4">
+        <div class="flex min-h-0 flex-1 flex-col gap-3 p-4">
             <HeadlessModalTitle class="text-primary-text pr-8 text-xl font-semibold">
                 {{ model.title }}
                 <span v-if="model.releaseYear" class="text-base font-medium"> ({{ model.releaseYear }}) </span>
             </HeadlessModalTitle>
-            <div v-if="model.description" class="relative flex-1">
+            <div v-if="model.description" class="relative min-h-0 flex-1 overflow-auto">
                 <p
                     class="overflow-auto text-sm leading-relaxed text-gray-700 sm:absolute sm:inset-0 dark:text-gray-300"
                 >

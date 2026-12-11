@@ -1,5 +1,6 @@
 import { ModalStory, modalStoryParameters } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { screen, userEvent } from 'storybook/test';
 
 import MediaImportFromCustomModal from './MediaImportFromCustomModal.vue';
 
@@ -14,5 +15,11 @@ const meta: Meta = {
 };
 
 export const Default: Story = {};
+
+export const WithFormat: Story = {
+    play: async () => {
+        await userEvent.click(await screen.findByText('CSV format'));
+    },
+};
 
 export default meta;

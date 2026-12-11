@@ -83,11 +83,13 @@
                 </button>
             </li>
         </ul>
-        <div class="mt-6 flex justify-end">
-            <Button @click="close()">
-                {{ $t('ui.ok') }}
-            </Button>
-        </div>
+        <template #footer>
+            <div class="mt-2 flex justify-end">
+                <Button @click="close()">
+                    {{ $t('ui.ok') }}
+                </Button>
+            </div>
+        </template>
     </Modal>
 </template>
 

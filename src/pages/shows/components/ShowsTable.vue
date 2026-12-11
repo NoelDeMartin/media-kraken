@@ -26,9 +26,9 @@
                 <span v-else>-</span>
             </template>
         </TableColumn>
-        <TableColumn :header="$t('shows.table.genres')" field="genres" sortable />
-        <TableColumn :header="$t('shows.table.countries')" field="countries" sortable />
-        <TableColumn :header="$t('shows.table.languages')" field="languages" sortable />
+        <TableColumn :header="$t('shows.table.genres')" field="genres" class="min-w-48" sortable />
+        <TableColumn :header="$t('shows.table.countries')" field="countries" class="min-w-48" sortable />
+        <TableColumn :header="$t('shows.table.languages')" field="languages" class="min-w-48" sortable />
         <TableColumn :header="$t('shows.table.status')" field="status" sortable>
             <template #default="{ item: show }">
                 <ShowWatchingStatus :value="show.watchingStatus" />

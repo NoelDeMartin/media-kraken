@@ -1,26 +1,28 @@
 <template>
-    <Modal :title="$t('discover.manageFollows.title')" wrapper-class="sm:max-w-lg">
-        <Form :form class="flex items-end gap-2" @submit="follow()">
-            <Input
-                name="webId"
-                :label="$t('discover.manageFollows.webId')"
-                label-class="sr-only"
-                :placeholder="$t('discover.manageFollows.webIdPlaceholder')"
-                class="min-w-0 flex-1"
-                :disabled="adding"
-                @update:model-value="error = null"
-            />
-            <Button
-                submit
-                :disabled="!form.webId.trim() || adding"
-                :loading="adding && addingWebId === form.webId.trim()"
-            >
-                {{ $t('discover.manageFollows.add') }}
-            </Button>
-        </Form>
-        <p v-if="error" class="mt-2 text-sm text-red-600 dark:text-red-400">
-            {{ error }}
-        </p>
+    <Modal :title="$t('discover.manageFollows.title')" wrapper-class="sm:max-w-lg" fullscreen-on-mobile>
+        <div class="bg-surface sticky top-0 z-10 -mx-4 px-4 pt-1 pb-2">
+            <Form :form class="flex items-end gap-2" @submit="follow()">
+                <Input
+                    name="webId"
+                    :label="$t('discover.manageFollows.webId')"
+                    label-class="sr-only"
+                    :placeholder="$t('discover.manageFollows.webIdPlaceholder')"
+                    class="min-w-0 flex-1"
+                    :disabled="adding"
+                    @update:model-value="error = null"
+                />
+                <Button
+                    submit
+                    :disabled="!form.webId.trim() || adding"
+                    :loading="adding && addingWebId === form.webId.trim()"
+                >
+                    {{ $t('discover.manageFollows.add') }}
+                </Button>
+            </Form>
+            <p v-if="error" class="mt-2 text-sm text-red-600 dark:text-red-400">
+                {{ error }}
+            </p>
+        </div>
 
         <div
             v-if="loadingFollowees || loadingProfiles || (loadingFriends && items.length === 0)"
@@ -50,7 +52,7 @@
             </template>
         </EmptyState>
         <template v-else>
-            <ul class="mt-4 max-h-80 divide-y divide-gray-200 overflow-y-auto dark:divide-white/10">
+            <ul class="mt-2 divide-y divide-gray-200 dark:divide-white/10">
                 <li v-for="item of items" :key="item.webId" class="flex items-center gap-3 py-2.5">
                     <SolidAvatar v-if="item.profile" :user="item.profile" class="size-9 shrink-0" />
                     <div

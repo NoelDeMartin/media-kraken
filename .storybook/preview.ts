@@ -7,6 +7,7 @@ import { sb } from 'storybook/test';
 
 import { registerFakes } from '@/lib/stubs/fakes';
 import app from '@/main';
+import MediaKraken from '@/services/MediaKraken';
 
 import './main.css';
 
@@ -22,6 +23,7 @@ export default definePreview({
     addons: [docs()],
     tags: ['autodocs'],
     beforeEach: () => {
+        MediaKraken.setState({ acknowledgedBeta: true });
         SolidFake.setState({ loginOngoing: false, session: null, previousSession: null, profiles: {} });
         CloudFake.setState({
             status: 'disconnected',

@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 type StoryArgs = {
     state: 'default' | 'loading' | 'empty';
-    friends: boolean;
+    friends: number;
 };
 
 const meta: Meta<StoryArgs> = {
@@ -24,7 +24,7 @@ const meta: Meta<StoryArgs> = {
     parameters: modalStoryParameters,
     args: {
         state: 'default',
-        friends: true,
+        friends: 2,
     },
     argTypes: {
         state: {
@@ -40,8 +40,21 @@ const meta: Meta<StoryArgs> = {
             SolidFake.fakeProfile('Nina Simone'),
         ];
         const diana = SolidFake.fakeProfile('Diana Ross');
-        const friends = args.friends ? [diana, SolidFake.fakeProfile('Ella Fitzgerald')] : [];
-        const allProfiles = [...initialFollowees, ...friends, diana];
+        const friendNames = [
+            'Ella Fitzgerald',
+            'Miles Davis',
+            'Billie Holiday',
+            'John Coltrane',
+            'Etta James',
+            'Chet Baker',
+            'Sarah Vaughan',
+            'Louis Armstrong',
+            'Aretha Franklin',
+            'Ray Charles',
+            'Dizzy Gillespie',
+        ];
+        const friends = [diana, ...friendNames.map((name) => SolidFake.fakeProfile(name))].slice(0, args.friends);
+        const allProfiles = [...initialFollowees, ...new Set([...friends, diana])];
         const followees = ref<string[]>(args.state === 'empty' ? [] : initialFollowees.map((person) => person.webId));
 
         SolidFake.setState({
@@ -93,11 +106,15 @@ export const Loading: Story = {
 };
 
 export const Empty: Story = {
-    args: { state: 'empty', friends: false },
+    args: { state: 'empty', friends: 0 },
 };
 
 export const EmptyWithFriends: Story = {
     args: { state: 'empty' },
+};
+
+export const ManySuggestions: Story = {
+    args: { friends: 12 },
 };
 
 export default meta;

@@ -20,10 +20,10 @@
                 <span v-else>-</span>
             </template>
         </TableColumn>
-        <TableColumn :header="$t('movies.table.genres')" field="genres" sortable />
-        <TableColumn :header="$t('movies.table.countries')" field="countries" sortable />
-        <TableColumn :header="$t('movies.table.languages')" field="languages" sortable />
-        <TableColumn :header="$t('movies.table.watched')" field="watchedAt" sortable>
+        <TableColumn :header="$t('movies.table.genres')" field="genres" class="min-w-48" sortable />
+        <TableColumn :header="$t('movies.table.countries')" field="countries" class="min-w-48" sortable />
+        <TableColumn :header="$t('movies.table.languages')" field="languages" class="min-w-48" sortable />
+        <TableColumn :header="$t('movies.table.watched')" field="watchedAt" class="whitespace-nowrap" sortable>
             <template #default="{ item: movie }">
                 <span v-if="movie.watchDates.length > 0" class="flex flex-col">
                     <span v-for="(date, index) in movie.watchDates" :key="index">

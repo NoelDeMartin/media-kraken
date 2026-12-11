@@ -1,9 +1,9 @@
 <template>
-    <Modal :title="$t('shows.advancedFilters.title')">
+    <Modal :title="$t('shows.advancedFilters.title')" fullscreen-on-mobile>
         <div v-if="!creditsReady" class="py-12">
             <i-svg-spinners-3-dots-scale-middle class="text-primary h-8 w-full" />
         </div>
-        <Form v-else :form @submit="submit">
+        <Form v-else ref="form" :form @submit="submit">
             <div class="space-y-4">
                 <Select
                     name="watchingStatus"
@@ -67,9 +67,10 @@
                 />
                 <Checkbox name="withNotes" :label="$t('shows.advancedFilters.withNotes')" />
             </div>
-
+        </Form>
+        <template v-if="creditsReady" #footer>
             <div
-                class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-4 dark:border-white/10"
+                class="flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-4 dark:border-white/10"
             >
                 <Button type="button" variant="ghost" class="text-gray-600 dark:text-gray-400" @click="form.reset()">
                     {{ $t('shows.advancedFilters.clear') }}
@@ -78,19 +79,19 @@
                     <Button type="button" variant="secondary" @click="close()">
                         {{ $t('ui.cancel') }}
                     </Button>
-                    <Button submit>
+                    <Button submit :form="$form?.id">
                         {{ $t('shows.advancedFilters.apply') }}
                     </Button>
                 </div>
             </div>
-        </Form>
+        </template>
     </Modal>
 </template>
 
 <script setup lang="ts">
 import { numberRange, translate, useForm, useModal } from '@aerogel/core';
 import { isTruthy, type Nullable } from '@noeldemartin/utils';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, useTemplateRef } from 'vue';
 import { z } from 'zod';
 
 import { formatCountry, formatGenre, formatLanguage } from '@/lib/formatting';
@@ -112,6 +113,7 @@ const { filters, shows } = defineProps<{
 defineEmits<{ close: [Result] }>();
 
 const { close } = useModal<Result>();
+const $form = useTemplateRef('form');
 const initialShowsWithoutCredits = shows.filter((show) => !show.credits.value);
 const creditsReady = ref(initialShowsWithoutCredits.length === 0);
 const statusOptions = ['all', 'watching', 'completed', 'dropped', 'pending'] as const satisfies (
