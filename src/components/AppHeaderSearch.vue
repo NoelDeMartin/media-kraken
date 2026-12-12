@@ -14,7 +14,7 @@
         <AppHeaderSearchOverlay
             v-if="searching"
             autofocus
-            class="bg-background right-edge absolute top-8 bottom-0 left-16 z-10 pl-2"
+            class="bg-background right-edge absolute top-8 bottom-0 left-[calc(var(--spacing-edge)+(--spacing(12)))] z-10 pl-2"
             @close="closeSearch($event)"
             @blur="closeSearch({ refocusButton: false })"
         />
