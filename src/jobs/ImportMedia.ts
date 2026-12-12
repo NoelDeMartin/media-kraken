@@ -101,8 +101,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
         } finally {
             await Promise.all(
                 Array.from(this.showsToRefresh).map(async (show) => {
-                    await show.pendingEpisodes.updateValue({ refresh: true, loadRelations: true });
-                    await show.watchedEpisodes.updateValue({ refresh: true, loadRelations: true });
+                    await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
                 }),
             );
         }

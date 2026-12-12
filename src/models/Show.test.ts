@@ -1,9 +1,12 @@
+import { DAY_MILLISECONDS } from '@noeldemartin/utils';
 import { requireEngine } from 'soukai-bis';
 import { describe, expect, it, vi } from 'vite-plus/test';
 
 import PerformanceRole from '@/models/PerformanceRole';
 import Person from '@/models/Person';
 
+import Episode from './Episode';
+import EpisodeWatched from './EpisodeWatched';
 import Season from './Season';
 import Show from './Show';
 
@@ -150,5 +153,97 @@ describe('Show model', () => {
         expect(updateDocumentSpy.mock.calls[2]?.[0]).toEqual(show.requireDocumentUrl());
         expect(documentsTypes.map((types) => types.length)).toEqual([1, 1, 2]);
         expect(new Set(documentsTypes.flat())).toEqual(new Set(['https://vocab.noeldemartin.com/crdt/Tombstone']));
+    });
+
+    it('Computes watchProgress from seasons and episodes', async () => {
+        const instance = new Show({ url: 'local://shows/test-show/index#it', name: 'Test Show' });
+        const season1 = instance.relatedSeasons.attach(new Season({ number: 1 }));
+        const season2 = instance.relatedSeasons.attach(new Season({ number: 2 }));
+        const publishedAt = new Date('2024-01-01T00:00:00Z');
+        const s1e1 = season1.relatedEpisodes.attach(
+            new Episode({ url: 'local://shows/test-show/season-1/episode-1#it', name: 'S1E1', number: 1, publishedAt }),
+        );
+        const s1e2 = season1.relatedEpisodes.attach(
+            new Episode({ url: 'local://shows/test-show/season-1/episode-2#it', name: 'S1E2', number: 2, publishedAt }),
+        );
+        const s2e1 = season2.relatedEpisodes.attach(
+            new Episode({ url: 'local://shows/test-show/season-2/episode-1#it', name: 'S2E1', number: 1, publishedAt }),
+        );
+
+        const futurePublishedAt = new Date(Date.now() + 3 * DAY_MILLISECONDS);
+        const s2e2 = season2.relatedEpisodes.attach(
+            new Episode({
+                url: 'local://shows/test-show/season-2/episode-2#it',
+                name: 'S2E2',
+                number: 2,
+                publishedAt: futurePublishedAt,
+            }),
+        );
+
+        s1e1.relatedWatched.related = null;
+        s1e2.relatedWatched.related = null;
+        s2e1.relatedWatched.related = null;
+        s2e2.relatedWatched.related = null;
+
+        expect(await instance.watchProgress.updateValue({ useCache: false, loadRelations: false })).toEqual({
+            releasedPendingCount: 3,
+            nextReleasedEpisode: {
+                url: 'local://shows/test-show/season-1/episode-1#it',
+                seasonNumber: 1,
+                episodeNumber: 1,
+                name: 'S1E1',
+                publishedAt,
+            },
+            unreleasedEpisodes: [
+                {
+                    url: 'local://shows/test-show/season-2/episode-2#it',
+                    seasonNumber: 2,
+                    episodeNumber: 2,
+                    name: 'S2E2',
+                    publishedAt: futurePublishedAt,
+                },
+            ],
+            watchedEpisodes: 0,
+            watchedSeasons: 0,
+            lastWatchedAt: null,
+        });
+
+        s1e1.relatedWatched.attach(new EpisodeWatched({ episodeUrl: 'local://shows/test-show/season-1/episode-1#it' }));
+        expect(await instance.watchProgress.updateValue({ useCache: false, loadRelations: false })).toEqual(
+            expect.objectContaining({
+                releasedPendingCount: 2,
+                nextReleasedEpisode: expect.objectContaining({ name: 'S1E2' }),
+                watchedEpisodes: 1,
+                watchedSeasons: 0,
+                lastWatchedAt: null,
+            }),
+        );
+
+        const earlier = new Date('2025-01-01T12:00:00Z');
+        const latest = new Date('2025-02-15T20:00:00Z');
+
+        s1e2.relatedWatched.attach(
+            new EpisodeWatched({ episodeUrl: 'local://shows/test-show/season-1/episode-2#it', date: earlier }),
+        );
+        s2e1.relatedWatched.attach(
+            new EpisodeWatched({ episodeUrl: 'local://shows/test-show/season-2/episode-1#it', date: latest }),
+        );
+
+        expect(await instance.watchProgress.updateValue({ useCache: false, loadRelations: false })).toEqual({
+            releasedPendingCount: 0,
+            nextReleasedEpisode: null,
+            unreleasedEpisodes: [
+                {
+                    url: 'local://shows/test-show/season-2/episode-2#it',
+                    seasonNumber: 2,
+                    episodeNumber: 2,
+                    name: 'S2E2',
+                    publishedAt: futurePublishedAt,
+                },
+            ],
+            watchedEpisodes: 3,
+            watchedSeasons: 1,
+            lastWatchedAt: latest,
+        });
     });
 });

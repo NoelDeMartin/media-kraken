@@ -859,7 +859,14 @@ describe('Discover Recommendations', () => {
             creators: (options.creators ?? []).map((person) => ({ tmdbId: person.id, name: person.name })),
             cast: (options.cast ?? []).map((person) => ({ tmdbId: person.id, name: person.name })),
         });
-        show.getComputedAttribute('watchedEpisodes').setValue({ episodes: 0, seasons: 0 });
+        show.getComputedAttribute('watchProgress').setValue({
+            releasedPendingCount: 0,
+            nextReleasedEpisode: null,
+            unreleasedEpisodes: [],
+            watchedEpisodes: 0,
+            watchedSeasons: 0,
+            lastWatchedAt: null,
+        });
 
         return show;
     }

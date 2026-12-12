@@ -38,6 +38,18 @@ test('Change watching status from details page', async ({ page }) => {
     await see(page, 'Completed');
 });
 
+test('Mark episodes as watched from home', async ({ page }) => {
+    await seedShow(page);
+
+    await page.goto('/');
+    await see(page, '1x1 Pilot');
+    await press(page, 'Mark episode as watched');
+    await see(page, "1x2 Cat's in the Bag...");
+
+    await page.goto('/shows/breaking-bad-2008');
+    await see(page, '1/7 episodes watched');
+});
+
 test('View show metadata', async ({ page }) => {
     await seedShow(page);
 

@@ -35,6 +35,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch, type StyleValue } from 'vue';
 
 import { useGridAnimations } from '@/lib/composables/useGridAnimations';
+import { useGridColumns } from '@/lib/composables/useGridColumns';
 import { fadeInGridItem, fadeOutGridItem, MEDIA_GRID_CLASSES, mediaGridStyle } from '@/lib/media-grid';
 
 const RENDERED_VIEWPORTS_BEYOND_EDGES = 1;
@@ -52,14 +53,16 @@ const {
 
 const rulerRef = useTemplateRef('ruler');
 const gridRef = useTemplateRef<{ $el: HTMLElement }>('grid');
-const columns = ref<null | number>(null);
-const columnWidth = ref(0);
-const columnGap = ref(0);
-const rowGap = ref(0);
 const rowHeight = ref<null | number>(null);
 const viewportTop = ref(0);
 const viewportHeight = ref(0);
 const { animationsEnabled, pauseAnimations } = useGridAnimations(() => animate);
+const { columns, columnWidth, columnGap, rowGap } = useGridColumns(() => rulerRef.value, {
+    onChange() {
+        pauseAnimations();
+        updateViewport();
+    },
+});
 const getItemKey = computed(() => (typeof by === 'function' ? by : (item: T) => String(item[by])));
 const rowStride = computed(() => (rowHeight.value === null ? null : rowHeight.value + rowGap.value));
 const totalRows = computed(() => (columns.value ? Math.ceil(items.length / columns.value) : 0));
@@ -106,12 +109,7 @@ const gridStyle = computed<StyleValue>(() => {
 let animatesItemsChange = false;
 let viewportUpdateFrame: number | null = null;
 let measuredItem: Element | null = null;
-const rulerObserver = new ResizeObserver(() => measureColumns());
 const itemObserver = new ResizeObserver(([entry]) => entry && measureRowHeight(entry));
-
-function getGridTracks(gridTemplate: string): string[] {
-    return gridTemplate.trim().split(/\s+/).filter(Boolean);
-}
 
 function getItemStyle(index: number): StyleValue {
     const columnsCount = columns.value ?? 1;
@@ -124,33 +122,6 @@ function getItemStyle(index: number): StyleValue {
         width: `${columnWidth.value}px`,
         transform: `translate(${x}px, ${y}px)`,
     };
-}
-
-function measureColumns() {
-    if (!rulerRef.value) {
-        return;
-    }
-
-    const computedStyle = window.getComputedStyle(rulerRef.value);
-    const columnTracks = getGridTracks(computedStyle.gridTemplateColumns);
-    const firstColumnWidth = parseFloat(columnTracks[0] ?? '');
-
-    if (columnTracks.length === 0 || isNaN(firstColumnWidth)) {
-        return;
-    }
-
-    if (columnTracks.length === columns.value && firstColumnWidth === columnWidth.value) {
-        return;
-    }
-
-    pauseAnimations();
-
-    columns.value = columnTracks.length;
-    columnWidth.value = firstColumnWidth;
-    columnGap.value = parseFloat(computedStyle.columnGap) || 0;
-    rowGap.value = parseFloat(computedStyle.rowGap) || 0;
-
-    updateViewport();
 }
 
 function measureRowHeight(itemEntry: ResizeObserverEntry) {
@@ -242,16 +213,11 @@ watch(
 watch(() => renderedItems.value[0]?.key, observeFirstRenderedItem, { flush: 'post' });
 
 onMounted(() => {
-    if (rulerRef.value) {
-        rulerObserver.observe(rulerRef.value);
-    }
-
     window.addEventListener('scroll', scheduleViewportUpdate, { passive: true });
     window.addEventListener('resize', scheduleViewportUpdate, { passive: true });
 });
 
 onUnmounted(() => {
-    rulerObserver.disconnect();
     itemObserver.disconnect();
 
     window.removeEventListener('scroll', scheduleViewportUpdate);

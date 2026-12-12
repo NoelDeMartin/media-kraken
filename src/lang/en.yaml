@@ -59,6 +59,7 @@ home:
     viewAll: 'View all'
     shows: 'Continue watching'
     showsAll: 'View all shows'
+    showsMore: 'Show more ({count} left)'
     movies: 'Prepare the popcorn'
     moviesAll: 'View all movies'
 

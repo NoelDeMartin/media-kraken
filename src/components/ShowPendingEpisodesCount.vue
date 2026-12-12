@@ -1,22 +1,16 @@
 <template>
     <span>
-        <slot v-if="!pendingEpisodes" name="fallback-loading" />
+        <slot v-if="releasedCount === null" name="fallback-loading" />
         <template v-else>
-            {{ langKey ? $t(langKey, { count: pendingEpisodes.length }) : pendingEpisodes.length }}
+            {{ langKey ? $t(langKey, { count: releasedCount }) : releasedCount }}
         </template>
     </span>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-
-import { useUpcomingEpisodes } from '@/lib/composables/useUpcomingEpisodes';
-import Episode from '@/models/Episode';
+import { useShowWatchProgress } from '@/lib/composables/useShowWatchProgress';
 import type Show from '@/models/Show';
 
 const { show } = defineProps<{ show: Show; langKey?: string }>();
-const upcomingEpisodes = useUpcomingEpisodes(show);
-const pendingEpisodes = computed(() =>
-    upcomingEpisodes.value?.filter((episode) => episode.publishedAt && Episode.isReleased(episode.publishedAt)),
-);
+const { releasedCount } = useShowWatchProgress(show);
 </script>

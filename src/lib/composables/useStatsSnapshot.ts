@@ -19,6 +19,6 @@ export function useStatsSnapshot(): ComputedRef<StatsSnapshot | null> {
 
             return getStatsSnapshot(movies.value, shows.value);
         },
-        { watchComputedAttributes: ['credits', 'watchedEpisodes'], cacheKey: 'stats' },
+        { watchComputedAttributes: ['credits', 'watchProgress'], cacheKey: 'stats' },
     );
 }

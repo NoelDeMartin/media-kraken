@@ -2,9 +2,11 @@ import { isTruthy, required } from '@noeldemartin/utils';
 import { belongsToMany, defineSchema, hasOne, InvalidationStrategies, loaded } from 'soukai-bis';
 import { array, date, number, string, url } from 'zod';
 
+import { isEarlierEpisode } from '@/lib/episodes';
+import { NOW } from '@/lib/time';
 import BaseMedia from '@/models/BaseMedia';
 
-import type { PendingEpisode, ShowCredits, WatchedEpisodes } from './Show';
+import type { PendingEpisode, ShowCredits, WatchProgress } from './Show';
 
 export default defineSchema(BaseMedia, {
     rdfClass: 'TVSeries',
@@ -23,42 +25,69 @@ export default defineSchema(BaseMedia, {
         watching: hasOne('ShowWatching', 'showUrl').usingSameDocument().onDelete('cascade'),
     },
     computed: {
-        pendingEpisodes: {
+        watchProgress: {
             invalidationStrategy: InvalidationStrategies.Container,
-            compute(show): PendingEpisode[] {
-                return loaded(show, 'seasons')
-                    .filter((season) => season.number !== 0)
-                    .flatMap((season) =>
-                        loaded(season, 'episodes')
-                            .filter((episode) => !loaded(episode, 'watched') && episode.url && episode.publishedAt)
-                            .map((episode) => ({
+            compute(show): WatchProgress {
+                let releasedPendingCount = 0;
+                let nextReleasedEpisode: PendingEpisode | null = null;
+                const unreleasedEpisodes: PendingEpisode[] = [];
+                let watchedEpisodes = 0;
+                let watchedSeasons = 0;
+                let lastWatchedAt: Date | null = null;
+
+                for (const season of loaded(show, 'seasons')) {
+                    const seasonEpisodes = loaded(season, 'episodes');
+                    let seasonWatchedEpisodes = 0;
+
+                    for (const episode of seasonEpisodes) {
+                        const watched = loaded(episode, 'watched');
+
+                        if (watched) {
+                            seasonWatchedEpisodes++;
+
+                            if (watched.date && (!lastWatchedAt || watched.date.getTime() > lastWatchedAt.getTime())) {
+                                lastWatchedAt = watched.date;
+                            }
+                        } else if (season.number !== 0 && episode.url && episode.publishedAt) {
+                            const pendingEpisode: PendingEpisode = {
                                 url: required(episode.url),
                                 seasonNumber: season.number,
                                 episodeNumber: episode.number,
                                 name: episode.name,
                                 publishedAt: required(episode.publishedAt),
-                            })),
-                    );
-            },
-        },
-        watchedEpisodes: {
-            invalidationStrategy: InvalidationStrategies.Container,
-            compute(show): WatchedEpisodes {
-                let episodes = 0;
-                let seasons = 0;
+                            };
 
-                for (const season of loaded(show, 'seasons')) {
-                    const seasonEpisodes = loaded(season, 'episodes');
-                    const watchedEpisodes = seasonEpisodes.filter((episode) => loaded(episode, 'watched')).length;
+                            if (pendingEpisode.publishedAt.getTime() < NOW) {
+                                releasedPendingCount++;
 
-                    episodes += watchedEpisodes;
+                                if (!nextReleasedEpisode || isEarlierEpisode(pendingEpisode, nextReleasedEpisode)) {
+                                    nextReleasedEpisode = pendingEpisode;
+                                }
+                            } else {
+                                unreleasedEpisodes.push(pendingEpisode);
+                            }
+                        }
+                    }
 
-                    if (season.number !== 0 && seasonEpisodes.length > 0 && watchedEpisodes === seasonEpisodes.length) {
-                        seasons++;
+                    watchedEpisodes += seasonWatchedEpisodes;
+
+                    if (
+                        season.number !== 0 &&
+                        seasonEpisodes.length > 0 &&
+                        seasonWatchedEpisodes === seasonEpisodes.length
+                    ) {
+                        watchedSeasons++;
                     }
                 }
 
-                return { episodes, seasons };
+                return {
+                    releasedPendingCount,
+                    nextReleasedEpisode,
+                    unreleasedEpisodes,
+                    watchedEpisodes,
+                    watchedSeasons,
+                    lastWatchedAt,
+                };
             },
         },
         credits: {

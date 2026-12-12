@@ -275,7 +275,7 @@ export class CatalogService extends Service {
             ComputedAttribute.enableLoadingRelations();
         }
 
-        await show.pendingEpisodes.updateValue({ refresh: true, loadRelations: true });
+        await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
 
         return show;
     }
@@ -418,7 +418,7 @@ export class CatalogService extends Service {
             ComputedAttribute.enableLoadingRelations();
         }
 
-        await show.pendingEpisodes.updateValue({ refresh: true, loadRelations: true });
+        await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
     }
 
     private async syncMovie(movie: Movie): Promise<void> {

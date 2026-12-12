@@ -81,7 +81,14 @@ function show(attributes: { seasonsWatched?: number } = {}): Show {
 
     instance.relatedWatching.attach(new ShowWatching({ showUrl: url, statusUrl: SHOW_WATCHING_STATUSES.watching }));
     instance.getComputedAttribute('credits').setValue({ creators: [], cast: [] });
-    instance.getComputedAttribute('watchedEpisodes').setValue({ episodes: 0, seasons: attributes.seasonsWatched ?? 0 });
+    instance.getComputedAttribute('watchProgress').setValue({
+        releasedPendingCount: 0,
+        nextReleasedEpisode: null,
+        unreleasedEpisodes: [],
+        watchedEpisodes: 0,
+        watchedSeasons: attributes.seasonsWatched ?? 0,
+        lastWatchedAt: null,
+    });
 
     return instance;
 }

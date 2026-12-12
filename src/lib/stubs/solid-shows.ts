@@ -6,8 +6,8 @@ import { defineStub } from '@/lib/stubs/helpers';
 import Episode from '@/models/Episode';
 import Show from '@/models/Show';
 
-async function refreshPendingEpisodes(show: Show) {
-    await show.getComputedAttribute('pendingEpisodes').updateValue({
+async function refreshWatchProgress(show: Show) {
+    await show.getComputedAttribute('watchProgress').updateValue({
         refresh: true,
     });
 }
@@ -25,7 +25,7 @@ for (const episode of episodes) {
                 season.relatedEpisodes.related ??= [];
                 season.relatedEpisodes.related.push(episode);
 
-                await refreshPendingEpisodes(show);
+                await refreshWatchProgress(show);
 
                 continue showsLoop;
             }
@@ -48,7 +48,7 @@ if (pluribus) {
 
     episode.relatedWatched.related = null;
 
-    await refreshPendingEpisodes(pluribus);
+    await refreshWatchProgress(pluribus);
 }
 
 export default defineStub(instances.map((show) => [show.name, show]));

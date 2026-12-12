@@ -108,7 +108,7 @@ function getMovieSnapshot(movie: Movie): MovieSnapshot {
 }
 
 function getShowSnapshot(show: Show): ShowSnapshot {
-    const watchedEpisodes = show.watchedEpisodes.value;
+    const watchProgress = show.watchProgress.value;
 
     return {
         name: show.name,
@@ -119,8 +119,8 @@ function getShowSnapshot(show: Show): ShowSnapshot {
         makers: show.credits.value?.creators ?? [],
         cast: show.credits.value?.cast ?? [],
         watchingStatus: show.watchingStatus,
-        episodesWatched: watchedEpisodes?.episodes ?? 0,
-        seasonsWatched: watchedEpisodes?.seasons ?? 0,
+        episodesWatched: watchProgress?.watchedEpisodes ?? 0,
+        seasonsWatched: watchProgress?.watchedSeasons ?? 0,
     };
 }
 

@@ -85,7 +85,7 @@ describe('ImportMedia job', () => {
         const show = result.added[0] as Show;
         expect(show).toBeInstanceOf(Show);
         expect(show.watchingStatus).toBe('watching');
-        expect(show.watchedEpisodes.value).toEqual({ episodes: 1, seasons: 0 });
+        expect(show.watchProgress.value).toEqual(expect.objectContaining({ watchedEpisodes: 1, watchedSeasons: 0 }));
     });
 
     it('fails when an imported episode is missing from TMDB or its show is not in the collection', async () => {
@@ -316,7 +316,9 @@ describe('ImportMedia job', () => {
         expect(result.episodesWatched).toHaveLength(1);
         expect((result.added[0] as Movie).title).toBe('Jaws');
         expect((result.added[1] as Show).name).toBe('Breaking Bad');
-        expect((result.added[1] as Show).watchedEpisodes.value).toEqual({ episodes: 1, seasons: 0 });
+        expect((result.added[1] as Show).watchProgress.value).toEqual(
+            expect.objectContaining({ watchedEpisodes: 1, watchedSeasons: 0 }),
+        );
     });
 
     it('imports shows and episodes using Wikidata IDs', async () => {

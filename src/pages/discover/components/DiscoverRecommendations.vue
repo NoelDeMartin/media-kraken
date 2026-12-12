@@ -59,11 +59,9 @@
                     <DiscoverRecommendationCard :recommendation />
                 </template>
             </VirtualMediaGrid>
-            <div v-if="hasMoreRecommendations" class="mt-6 flex justify-center">
-                <Button variant="secondary" @click="visibleRows++">
-                    {{ $t('discover.recommendations.showMore') }}
-                </Button>
-            </div>
+            <ShowMoreButton v-if="hasMoreRecommendations" class="mt-6" @click="visibleRows++">
+                {{ $t('discover.recommendations.showMore') }}
+            </ShowMoreButton>
         </div>
     </section>
 </template>

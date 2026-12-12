@@ -137,7 +137,7 @@ async function seedShow(name: string, sample: SampleShow): Promise<ModelWithUrl<
         await episodes.at(-1)?.update({ publishedAt: new Date(Date.now() + 3 * DAY_MILLISECONDS) });
     }
 
-    await show.pendingEpisodes.updateValue({ refresh: true, loadRelations: true });
+    await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
 
     return show;
 }
@@ -183,7 +183,7 @@ export function sampleList(collection: SampleCollection, name: string): ModelWit
 export async function sampleStatsSnapshot(collection: SampleCollection): Promise<StatsSnapshot> {
     await Promise.all([
         ...collection.movies.map((movie) => movie.credits.updateValue()),
-        ...collection.shows.flatMap((show) => [show.credits.updateValue(), show.watchedEpisodes.updateValue()]),
+        ...collection.shows.flatMap((show) => [show.credits.updateValue(), show.watchProgress.updateValue()]),
     ]);
 
     return getStatsSnapshot(collection.movies, collection.shows);

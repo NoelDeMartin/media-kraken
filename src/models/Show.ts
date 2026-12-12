@@ -23,9 +23,13 @@ export type PendingEpisode = {
     publishedAt: Date;
 };
 
-export type WatchedEpisodes = {
-    episodes: number;
-    seasons: number;
+export type WatchProgress = {
+    releasedPendingCount: number;
+    nextReleasedEpisode: PendingEpisode | null;
+    unreleasedEpisodes: PendingEpisode[];
+    watchedEpisodes: number;
+    watchedSeasons: number;
+    lastWatchedAt: Date | null;
 };
 
 export type ShowCredits = {

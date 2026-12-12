@@ -1,5 +1,6 @@
 <template>
     <TransitionGroup
+        ref="grid"
         tag="div"
         :move-class="animationsEnabled ? 'transition-transform duration-300 ease-out' : undefined"
         :css="false"
@@ -16,9 +17,10 @@
 <script setup lang="ts">
 import { classes } from '@aerogel/core';
 import { isInstanceOf } from '@noeldemartin/utils';
-import { computed, type HTMLAttributes } from 'vue';
+import { computed, useTemplateRef, type HTMLAttributes } from 'vue';
 
 import { useGridAnimations } from '@/lib/composables/useGridAnimations';
+import { useGridColumns } from '@/lib/composables/useGridColumns';
 import { fadeInGridItem, fadeOutGridItem, flyOutGridItem, MEDIA_GRID_CLASSES, mediaGridStyle } from '@/lib/media-grid';
 
 const {
@@ -33,8 +35,10 @@ const {
     animate?: boolean;
 }>();
 
+const $grid = useTemplateRef<{ $el: HTMLElement }>('grid');
 const renderedClasses = computed(() => classes('relative', MEDIA_GRID_CLASSES, rootClass));
 const { animationsEnabled } = useGridAnimations(() => animate);
+const { columns } = useGridColumns(() => $grid.value?.$el);
 
 function takeOutOfGridFlow(element: Element) {
     if (!isInstanceOf(element, HTMLElement)) {
@@ -60,4 +64,6 @@ function flyOut(element: Element, done: () => void) {
 
     fadeOutGridItem(element, done);
 }
+
+defineExpose({ columns });
 </script>
