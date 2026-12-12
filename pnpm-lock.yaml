@@ -218,7 +218,7 @@ importers:
         version: 0.1.2-next.68d516d0ca526b33ea786dcaf99e68d52da4feb1(@aerogel/core@0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7))(vue-i18n@11.4.29(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
       '@aerogel/plugin-local-first':
         specifier: next
-        version: 0.1.2-next.b35e3ff5c64dea2a99ab464655676f8bba4d8a63(825b549a9ecc3584d815d592307427ac)
+        version: 0.1.2-next.6ef44b8219f00ef912d3367a296e618183bbe131(825b549a9ecc3584d815d592307427ac)
       '@aerogel/plugin-routing':
         specifier: next
         version: 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(a7045439b27694f367d4b2862643b68f)
@@ -375,8 +375,8 @@ packages:
       '@aerogel/core': '*'
       vue-i18n: ^11.1.2
 
-  '@aerogel/plugin-local-first@0.1.2-next.b35e3ff5c64dea2a99ab464655676f8bba4d8a63':
-    resolution: {integrity: sha512-3p6kgNCCSca5Sh8LvxERAkkTaQKsdJVJiPxAUDunlrUqgchmTttwQVzKZGPfQUuFuTScoZq5ow4n3EqwEb3qqw==}
+  '@aerogel/plugin-local-first@0.1.2-next.6ef44b8219f00ef912d3367a296e618183bbe131':
+    resolution: {integrity: sha512-RDaOjvU5gzIIdhypzyZlU+OznkfWD5gPscmH0Wz/KlvX6keYJNdKxMttTR00GUgw0wTGy/xrUjRvSbVXXS1LwQ==}
     peerDependencies:
       '@aerogel/core': '*'
       '@aerogel/plugin-solid': '*'
@@ -4467,8 +4467,8 @@ packages:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
 
-  exsolve@1.2.0:
-    resolution: {integrity: sha512-h1pQPR9XoeSMdntRNCjyTznaume4UpfXrULBnlkZ2CUM/G5eSa+pBByGldO5uR8dxbPC+OuJXsPPNf+JZ81ADg==}
+  exsolve@1.3.1:
+    resolution: {integrity: sha512-txD0+e6e5uj8ZIKtTgH4wl1ZuNgENMTx/LYtdUDZHUj0juUDGBJHG4NGL3hwoNNj362VGP6gI5KjkVniSqkm5g==}
 
   fake-indexeddb@6.2.9:
     resolution: {integrity: sha512-riYRHgdGy2MzV5yqahreP5RmPUFNSQqQvJo1NfJri+p3OjBE9x1wF4xx1Ibvr47AZEjHOsBUVSLl5ihaGkmEWg==}
@@ -6968,7 +6968,7 @@ snapshots:
     transitivePeerDependencies:
       - vue
 
-  '@aerogel/plugin-local-first@0.1.2-next.b35e3ff5c64dea2a99ab464655676f8bba4d8a63(825b549a9ecc3584d815d592307427ac)':
+  '@aerogel/plugin-local-first@0.1.2-next.6ef44b8219f00ef912d3367a296e618183bbe131(825b549a9ecc3584d815d592307427ac)':
     dependencies:
       '@aerogel/core': 0.1.2-next.67abc12caf15934957893d5fad07481d23262b7f(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.47(typescript@6.0.3))(web-streams-polyfill@3.3.3)(zod@4.6.7)
       '@aerogel/plugin-solid': 0.1.2-next.27ffdcd9033e0f4dc2a96230b03fca04c04f409e(8eed5ffd5f7121857af086ff247101ea)
@@ -12246,7 +12246,7 @@ snapshots:
 
   expect-type@1.4.0: {}
 
-  exsolve@1.2.0: {}
+  exsolve@1.3.1: {}
 
   fake-indexeddb@6.2.9: {}
 
@@ -13462,7 +13462,7 @@ snapshots:
   pkg-types@2.4.0:
     dependencies:
       confbox: 0.3.2
-      exsolve: 1.2.0
+      exsolve: 1.3.1
       pathe: 2.0.3
 
   playwright-core@1.66.0: {}

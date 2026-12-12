@@ -57,7 +57,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
     }
 
     public async run(): Promise<ImportMediaJobResult> {
-        return Browser.withScreenLock(() => Cloud.withDeferredAutoPush(() => this.importItems()));
+        return Browser.withScreenLock(() => Cloud.withDeferredSync(() => this.importItems()));
     }
 
     private async importItems(): Promise<ImportMediaJobResult> {

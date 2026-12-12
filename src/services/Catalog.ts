@@ -113,7 +113,7 @@ export class CatalogService extends Service {
     }
 
     public async syncIfNeeded(media: Media | Media[]): Promise<void> {
-        await Cloud.withDeferredAutoPush(async () => {
+        await Cloud.withDeferredSync(async () => {
             const items = arrayFrom(media);
             const chunks = arrayChunk(items, 10);
 
@@ -134,7 +134,7 @@ export class CatalogService extends Service {
     }
 
     public async sync(media: Media | Media[]): Promise<void> {
-        await Cloud.withDeferredAutoPush(async () => {
+        await Cloud.withDeferredSync(async () => {
             const items = arrayFrom(media);
             const chunks = arrayChunk(items, 10);
 
@@ -239,7 +239,7 @@ export class CatalogService extends Service {
             includeKeywords: true,
         });
 
-        return Cloud.withDeferredAutoPush(async () => {
+        return Cloud.withDeferredSync(async () => {
             const showAttributes = this.getShowAttributes(details, externalIds);
             const newShow = new Show(showAttributes);
 

@@ -25,7 +25,7 @@ export default class SynchronizeMedia extends ProcessingJob<Media, void> {
 
     protected override async run(): Promise<void> {
         await Browser.withScreenLock(() =>
-            Promise.all([Cloud.withDeferredAutoPush(() => this.synchronizeMedia()), after({ seconds: 3 })]),
+            Promise.all([Cloud.withDeferredSync(() => this.synchronizeMedia()), after({ seconds: 3 })]),
         );
 
         UI.toast(translate('media.synchronized'));

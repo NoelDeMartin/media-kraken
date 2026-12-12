@@ -20,7 +20,7 @@ export default class SeedCollection extends ProcessingJob<SeedCollectionItem, vo
 
     protected override async run(): Promise<void> {
         await Browser.withScreenLock(() =>
-            Cloud.withDeferredAutoPush(async () => {
+            Cloud.withDeferredSync(async () => {
                 for (const [index, item] of this.items.entries()) {
                     this.assertNotCancelled();
 
