@@ -22,7 +22,7 @@
             </div>
             <ul :aria-label="$t('movies.externalSites')" class="ml-auto flex items-center gap-2">
                 <li v-for="url of externalUrls" :key="url">
-                    <ExternalSiteLink :url />
+                    <ExternalSiteLink :url size="sm" />
                 </li>
             </ul>
             <div class="mt-auto flex justify-end gap-2">

@@ -23,11 +23,21 @@ const SITE_ICONS: Record<ExternalSite, Component> = {
     wikidata: IconWikidata,
 };
 
-const { url } = defineProps<{ url: string }>();
+const { url, size = 'md' } = defineProps<{ url: string; size?: 'sm' | 'md' }>();
 const domain = computed(() => urlParse(url)?.domain?.replace(/^www\./, ''));
 const icon = computed(() => {
     const site = externalSite(url);
 
-    return site ? { component: SITE_ICONS[site], class: 'w-10 h-6' } : { component: IconExternalLink, class: 'size-6' };
+    if (site) {
+        return {
+            component: SITE_ICONS[site],
+            class: size === 'sm' ? 'w-8 h-5' : 'w-10 h-6',
+        };
+    }
+
+    return {
+        component: IconExternalLink,
+        class: size === 'sm' ? 'size-5' : 'size-6',
+    };
 });
 </script>

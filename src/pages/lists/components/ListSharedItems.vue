@@ -20,7 +20,7 @@
                     class="mt-1 flex items-center gap-2 sm:hidden"
                 >
                     <li v-for="url of item.externalUrls" :key="url">
-                        <ExternalSiteLink :url />
+                        <ExternalSiteLink :url size="sm" />
                     </li>
                 </ul>
             </div>
@@ -31,7 +31,7 @@
                 class="hidden shrink-0 items-center gap-2 sm:flex"
             >
                 <li v-for="url of item.externalUrls" :key="url">
-                    <ExternalSiteLink :url />
+                    <ExternalSiteLink :url size="sm" />
                 </li>
             </ul>
         </li>
