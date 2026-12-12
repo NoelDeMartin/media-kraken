@@ -1,4 +1,5 @@
 import { Browser } from '@aerogel/core';
+import { Cloud } from '@aerogel/plugin-local-first';
 import { isDevelopment } from '@noeldemartin/utils';
 import type { GetModelInput } from 'soukai-bis';
 
@@ -18,19 +19,21 @@ export default class SeedCollection extends ProcessingJob<SeedCollectionItem, vo
     }
 
     protected override async run(): Promise<void> {
-        await Browser.withScreenLock(async () => {
-            for (const [index, item] of this.items.entries()) {
-                this.assertNotCancelled();
+        await Browser.withScreenLock(() =>
+            Cloud.withDeferredAutoPush(async () => {
+                for (const [index, item] of this.items.entries()) {
+                    this.assertNotCancelled();
 
-                if (item.type === 'movie') {
-                    await this.seedMovie(item.attributes);
-                } else {
-                    await this.seedShow(item.attributes);
+                    if (item.type === 'movie') {
+                        await this.seedMovie(item.attributes);
+                    } else {
+                        await this.seedShow(item.attributes);
+                    }
+
+                    await this.markItemCompleted(index);
                 }
-
-                await this.markItemCompleted(index);
-            }
-        });
+            }),
+        );
     }
 
     private async seedMovie(attributes: GetModelInput<typeof Movie>): Promise<void> {

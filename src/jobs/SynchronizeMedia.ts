@@ -1,4 +1,5 @@
 import { Browser, Errors, translate, UI } from '@aerogel/core';
+import { Cloud } from '@aerogel/plugin-local-first';
 import { routeUrl } from '@aerogel/plugin-routing';
 import { after, arrayChunk } from '@noeldemartin/utils';
 
@@ -23,7 +24,9 @@ export default class SynchronizeMedia extends ProcessingJob<Media, void> {
     }
 
     protected override async run(): Promise<void> {
-        await Browser.withScreenLock(() => Promise.all([this.synchronizeMedia(), after({ seconds: 3 })]));
+        await Browser.withScreenLock(() =>
+            Promise.all([Cloud.withDeferredAutoPush(() => this.synchronizeMedia()), after({ seconds: 3 })]),
+        );
 
         UI.toast(translate('media.synchronized'));
     }

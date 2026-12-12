@@ -1,4 +1,5 @@
 import { Service } from '@aerogel/core';
+import { Cloud } from '@aerogel/plugin-local-first';
 import {
     arrayChunk,
     arrayFrom,
@@ -112,43 +113,47 @@ export class CatalogService extends Service {
     }
 
     public async syncIfNeeded(media: Media | Media[]): Promise<void> {
-        const items = arrayFrom(media);
-        const chunks = arrayChunk(items, 10);
+        await Cloud.withDeferredAutoPush(async () => {
+            const items = arrayFrom(media);
+            const chunks = arrayChunk(items, 10);
 
-        for (const chunk of chunks) {
-            await Promise.all(
-                chunk.map(async (item) => {
-                    const needsSync = await this.needsSync(item);
+            for (const chunk of chunks) {
+                await Promise.all(
+                    chunk.map(async (item) => {
+                        const needsSync = await this.needsSync(item);
 
-                    if (!needsSync) {
-                        return;
-                    }
+                        if (!needsSync) {
+                            return;
+                        }
 
-                    await this.sync(item);
-                }),
-            );
-        }
+                        await this.sync(item);
+                    }),
+                );
+            }
+        });
     }
 
     public async sync(media: Media | Media[]): Promise<void> {
-        const items = arrayFrom(media);
-        const chunks = arrayChunk(items, 10);
+        await Cloud.withDeferredAutoPush(async () => {
+            const items = arrayFrom(media);
+            const chunks = arrayChunk(items, 10);
 
-        for (const chunk of chunks) {
-            await Promise.all(
-                chunk.map(async (item) => {
-                    if (item instanceof Show) {
-                        await this.syncShow(item);
+            for (const chunk of chunks) {
+                await Promise.all(
+                    chunk.map(async (item) => {
+                        if (item instanceof Show) {
+                            await this.syncShow(item);
 
-                        return;
-                    }
+                            return;
+                        }
 
-                    if (item instanceof Movie) {
-                        await this.syncMovie(item);
-                    }
-                }),
-            );
-        }
+                        if (item instanceof Movie) {
+                            await this.syncMovie(item);
+                        }
+                    }),
+                );
+            }
+        });
     }
 
     public identify(model: Movie, tmdb: TMDBMovie): Promise<void>;
@@ -234,50 +239,52 @@ export class CatalogService extends Service {
             includeKeywords: true,
         });
 
-        const showAttributes = this.getShowAttributes(details, externalIds);
-        const newShow = new Show(showAttributes);
+        return Cloud.withDeferredAutoPush(async () => {
+            const showAttributes = this.getShowAttributes(details, externalIds);
+            const newShow = new Show(showAttributes);
 
-        newShow.mintUrl();
+            newShow.mintUrl();
 
-        this.attachStaff(newShow, details);
+            this.attachStaff(newShow, details);
 
-        if (options.watchingStatus) {
-            newShow.setWatchingStatus(options.watchingStatus);
-        }
-
-        if (!isNullable(options.rating)) {
-            newShow.setRating(options.rating);
-        }
-
-        if (options.notes) {
-            newShow.setNotes(options.notes);
-        }
-
-        const show = await newShow.save();
-
-        ComputedAttribute.disableRefreshes();
-        ComputedAttribute.disableLoadingRelations();
-
-        try {
-            for (const tmdbSeason of seasons) {
-                const season = await show.relatedSeasons.create(this.getSeasonAttributes(tmdbSeason.season));
-
-                for (const tmdbEpisode of tmdbSeason.details.episodes) {
-                    season.relatedEpisodes.attach(this.getEpisodeAttributes(tmdbEpisode));
-                }
-
-                await Promise.all(season.relatedEpisodes.getLoadedModels().map((episode) => episode.save()));
+            if (options.watchingStatus) {
+                newShow.setWatchingStatus(options.watchingStatus);
             }
 
-            await show.save();
-        } finally {
-            ComputedAttribute.enableRefreshes();
-            ComputedAttribute.enableLoadingRelations();
-        }
+            if (!isNullable(options.rating)) {
+                newShow.setRating(options.rating);
+            }
 
-        await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
+            if (options.notes) {
+                newShow.setNotes(options.notes);
+            }
 
-        return show;
+            const show = await newShow.save();
+
+            ComputedAttribute.disableRefreshes();
+            ComputedAttribute.disableLoadingRelations();
+
+            try {
+                for (const tmdbSeason of seasons) {
+                    const season = await show.relatedSeasons.create(this.getSeasonAttributes(tmdbSeason.season));
+
+                    for (const tmdbEpisode of tmdbSeason.details.episodes) {
+                        season.relatedEpisodes.attach(this.getEpisodeAttributes(tmdbEpisode));
+                    }
+
+                    await Promise.all(season.relatedEpisodes.getLoadedModels().map((episode) => episode.save()));
+                }
+
+                await show.save();
+            } finally {
+                ComputedAttribute.enableRefreshes();
+                ComputedAttribute.enableLoadingRelations();
+            }
+
+            await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
+
+            return show;
+        });
     }
 
     private getMovieAttributes(details: TMDBMovieWithStaff): GetModelInput<typeof Movie> {
