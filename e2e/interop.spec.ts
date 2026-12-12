@@ -46,6 +46,9 @@ test('Update movies with legacy data', async ({ page }) => {
         }),
     );
 
+    await see(page, 'Top Cast');
+    await see(page, 'Keanu Reeves');
+
     // Watch movie
     await press(page, 'Open actions menu');
     await press(page, 'Mark as watched');

@@ -116,7 +116,7 @@ import { translate, UI, useLoading } from '@aerogel/core';
 import { Router } from '@aerogel/plugin-routing';
 import { arrayFilter } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
-import { computed, onMounted } from 'vue';
+import { computed, watch } from 'vue';
 import IconCheck from '~icons/material-symbols/check';
 import IconClock from '~icons/mdi/clock-outline';
 import IconRewatch from '~icons/mdi/repeat';
@@ -350,5 +350,9 @@ async function identifyAsShow(tmdbShow: TMDBShow) {
     });
 }
 
-onMounted(() => movie.loadAllRelationsIfUnloaded());
+watch(
+    () => movie,
+    (model) => model.loadAllRelationsIfUnloaded(),
+    { immediate: true },
+);
 </script>
