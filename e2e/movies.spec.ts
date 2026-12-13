@@ -137,3 +137,44 @@ test('Delete movies', async ({ page }) => {
     await see(page, 'Inception has been deleted.');
     await see(page, 'Movies (0)');
 });
+
+test('Bulk change movie status', async ({ page }) => {
+    await createModel(page, 'Movie', { title: 'The Matrix' });
+    await createModel(page, 'Movie', { title: 'Inception' });
+    await press(page, 'Mark The Matrix as watched');
+    await see(page, 'The Matrix (Watched)');
+
+    await press(page, 'Open actions menu');
+    await press(page, 'Bulk edit');
+    await page.getByRole('checkbox', { name: 'Select all in this page' }).check();
+    await see(page, '2 selected');
+
+    await press(page, 'Change status');
+    await see(page, '1 of 2 selected movies will change its status.');
+    await comboboxSelect(page, 'New status', 'Pending');
+    await see(page, 'This will reset the watch history of 1 movie.');
+    await page.getByRole('dialog').getByRole('button', { name: 'Change status' }).click();
+
+    await see(page, '1 movie has been updated.');
+    await see(page, '0 selected');
+    await press(page, 'View as grid');
+    await see(page, 'The Matrix (Pending)');
+    await see(page, 'Inception (Pending)');
+});
+
+test('Bulk delete movies', async ({ page }) => {
+    await createModel(page, 'Movie', { title: 'The Matrix' });
+    await createModel(page, 'Movie', { title: 'Inception' });
+
+    await press(page, 'Open actions menu');
+    await press(page, 'Bulk edit');
+    await page.getByRole('checkbox', { name: 'Select all in this page' }).check();
+    await see(page, '2 selected');
+
+    await press(page, 'Delete');
+    await see(page, 'Are you sure that you want to delete 2 movies? This action cannot be undone.');
+    await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
+
+    await see(page, '2 movies have been deleted.');
+    await see(page, 'Movies (0)');
+});

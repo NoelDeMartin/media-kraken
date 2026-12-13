@@ -112,3 +112,28 @@ test('Delete shows', async ({ page }) => {
     await see(page, 'The Wire has been deleted.');
     await see(page, 'Shows (0)');
 });
+
+test('Batch mark episodes as watched', async ({ page }) => {
+    await seedShow(page);
+
+    await page.goto('/shows/breaking-bad-2008');
+    await page.locator('[aria-labelledby="seasons"]').getByRole('button', { name: 'Open actions menu' }).click();
+    await press(page, 'Batch edit episodes');
+
+    await page.getByRole('checkbox', { name: 'Select Pilot' }).click();
+    await page.getByRole('checkbox', { name: "Select ...And the Bag's in the River" }).click({ modifiers: ['Shift'] });
+    await see(page, '3 selected');
+
+    await press(page, 'Mark as watched');
+    await see(page, '3 episodes have been marked as watched.');
+    await see(page, '3/7 episodes watched');
+
+    await page.getByRole('checkbox', { name: 'Select all unwatched episodes in Season 1' }).click();
+    await see(page, '4 selected');
+    await see(page, 'Gray Matter');
+
+    await press(page, 'Mark as watched');
+    await see(page, '4 episodes have been marked as watched.');
+    await see(page, '7/7 episodes watched');
+    await dontSee(page, 'Mark as watched');
+});

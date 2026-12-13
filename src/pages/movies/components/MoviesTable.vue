@@ -1,5 +1,13 @@
 <template>
-    <Table v-model:page="page" v-model:sort-by="sortBy" item-key="url" :loading :items-label="$t('movies.itemsName')">
+    <Table
+        v-model:page="page"
+        v-model:sort-by="sortBy"
+        v-model:selected="selected"
+        item-key="url"
+        :loading
+        :selectable
+        :items-label="$t('movies.itemsName')"
+    >
         <TableColumn :header="$t('movies.table.title')" field="title" sortable>
             <template #default="{ item: movie }">
                 <span class="inline-flex min-w-40 items-center gap-1.5">
@@ -55,7 +63,8 @@ import { formatDate, formatDuration } from '@/lib/formatting';
 import { renderMovieTableItem, type MovieTableItem } from '@/lib/movies';
 import Movie from '@/models/Movie';
 
-const { movies, loading } = defineProps<{ movies: Movie[]; loading?: boolean }>();
+const { movies, loading, selectable } = defineProps<{ movies: Movie[]; loading?: boolean; selectable?: boolean }>();
+const selected = defineModel<string[]>('selected', { default: () => [] });
 const page = defineModel<number>('page', { default: 1 });
 const sortBy = defineModel<SortedColumn<MovieTableItem>[]>('sortBy', { default: () => [] });
 const renderedMovies = computed(() => movies.map(renderMovieTableItem));

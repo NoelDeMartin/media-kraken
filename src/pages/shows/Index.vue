@@ -16,6 +16,11 @@
                     label: $t('media.synchronizeAll'),
                     click: () => $ui.modal(MediaSynchronizeModal, { media: allShows, type: 'shows' }),
                 },
+                !hasEmptyCollection && {
+                    icon: IconBulkEdit,
+                    label: bulkEditing ? $t('media.bulkEdit.exit') : $t('media.bulkEdit.action'),
+                    click: toggleBulkEdit,
+                },
             ]"
         >
             {{ $t('shows.title') }} ({{ sortedShows.length }})
@@ -82,25 +87,56 @@
                 <ShowsEmptyState :empty-collection="hasEmptyCollection" @clear-filters="clearAllFilters()" />
             </template>
         </VirtualMediaGrid>
-        <ShowsTable v-else v-model:page="page" v-model:sort-by="sort" :loading :shows="sortedShows" class="mt-2">
+        <ShowsTable
+            v-else
+            v-model:page="page"
+            v-model:sort-by="sort"
+            v-model:selected="selectedUrls"
+            :selectable="bulkEditing"
+            :loading
+            :shows="sortedShows"
+            class="mt-2"
+        >
             <template #empty>
                 <ShowsEmptyState :empty-collection="hasEmptyCollection" @clear-filters="clearAllFilters()" />
             </template>
         </ShowsTable>
+        <PageDock v-if="bulkEditing">
+            <MediaBulkEditBar
+                v-slot="{ disabled }"
+                :selected-count="selectedShows.length"
+                :total-count="sortedShows.length"
+                @select-all="selectAll()"
+                @clear-selection="clearSelection()"
+                @close="bulkEditing = false"
+            >
+                <Button size="small" variant="outline" class="px-2.5 py-1.5" :disabled @click="bulkChangeStatus()">
+                    <i-ph-swap class="size-4" />
+                    {{ $t('media.bulkEdit.changeStatus.action') }}
+                </Button>
+                <Button size="small" variant="outline" class="px-2.5 py-1.5" :disabled @click="bulkDelete()">
+                    <i-ph-trash class="size-4" />
+                    {{ $t('media.bulkEdit.delete') }}
+                </Button>
+            </MediaBulkEditBar>
+        </PageDock>
     </Page>
 </template>
 
 <script setup lang="ts">
 import { UI, useKeyboardShortcut } from '@aerogel/core';
+import { PageDock } from '@aerogel/plugin-routing';
 import { useModels } from '@aerogel/reactivity';
 import { arraySorted } from '@noeldemartin/utils';
 import { computed, useTemplateRef } from 'vue';
 import IconSync from '~icons/mdi/sync';
 import IconUpload from '~icons/mdi/upload';
+import IconBulkEdit from '~icons/ph/check-square';
 
 import MediaImportModal from '@/components/modals/MediaImportModal.vue';
 import MediaSynchronizeModal from '@/components/modals/MediaSynchronizeModal.vue';
 import ShowsFilterModal from '@/components/modals/ShowsFilterModal.vue';
+import { useBulkMediaEdit } from '@/lib/composables/useBulkMediaEdit';
 import { useMediaFilters } from '@/lib/composables/useMediaFilters';
 import { toSearchText } from '@/lib/media';
 import {
@@ -146,6 +182,16 @@ const filteredShows = computed(() => {
         .map((entry) => entry.show);
 });
 const sortedShows = computed(() => arraySorted(filteredShows.value, 'createdAt', 'desc'));
+const {
+    enabled: bulkEditing,
+    selectedUrls,
+    selectedItems: selectedShows,
+    toggle: toggleBulkEdit,
+    selectAll,
+    clearSelection,
+    changeStatus: bulkChangeStatus,
+    deleteSelected: bulkDelete,
+} = useBulkMediaEdit('shows', sortedShows, display);
 
 async function updateAdvancedFilters() {
     const { filters } = await UI.modal(ShowsFilterModal, {

@@ -1,5 +1,13 @@
 <template>
-    <Table v-model:page="page" v-model:sort-by="sortBy" item-key="url" :loading :items-label="$t('shows.itemsName')">
+    <Table
+        v-model:page="page"
+        v-model:sort-by="sortBy"
+        v-model:selected="selected"
+        item-key="url"
+        :loading
+        :selectable
+        :items-label="$t('shows.itemsName')"
+    >
         <TableColumn :header="$t('shows.table.name')" field="name" sortable>
             <template #default="{ item: show }">
                 <span class="inline-flex min-w-40 items-center gap-1.5">
@@ -55,7 +63,8 @@ import { computed } from 'vue';
 import { renderShowTableItem, type ShowTableItem } from '@/lib/shows';
 import Show from '@/models/Show';
 
-const { shows, loading } = defineProps<{ shows: Show[]; loading?: boolean }>();
+const { shows, loading, selectable } = defineProps<{ shows: Show[]; loading?: boolean; selectable?: boolean }>();
+const selected = defineModel<string[]>('selected', { default: () => [] });
 const page = defineModel<number>('page', { default: 1 });
 const sortBy = defineModel<SortedColumn<ShowTableItem>[]>('sortBy', { default: () => [] });
 const renderedShows = computed(() => shows.map(renderShowTableItem));

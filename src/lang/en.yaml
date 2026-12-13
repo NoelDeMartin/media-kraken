@@ -131,6 +131,13 @@ movies:
         message: 'Are you sure that you want to delete this movie? This action cannot be undone.'
         accept: 'Delete'
         success: '**{movie}** has been deleted.'
+    bulkEdit:
+        updated: '1 movie has been updated.|{count} movies have been updated.'
+        deleted: '1 movie has been deleted.|{count} movies have been deleted.'
+        deleteTitle: 'Delete movies'
+        deleteMessage: 'Are you sure that you want to delete 1 movie? This action cannot be undone.|Are you sure that you want to delete {count} movies? This action cannot be undone.'
+        statusChanges: 'None of the selected movies will change their status.|1 of {total} selected movies will change its status.|{count} of {total} selected movies will change their status.'
+        resetWatchHistory: 'This will reset the watch history of 1 movie.|This will reset the watch history of {count} movies.'
     details:
         title: 'Movie details'
         directedBy: 'Directed by'
@@ -222,6 +229,18 @@ shows:
         message: 'Are you sure that you want to delete this show? This action cannot be undone.'
         accept: 'Delete'
         success: '**{show}** has been deleted.'
+    bulkEdit:
+        action: 'Batch edit episodes'
+        exit: 'Exit batch edit'
+        markWatched: 'Mark as watched'
+        watched: '1 episode has been marked as watched.|{count} episodes have been marked as watched.'
+        selectSeason: 'Select all unwatched episodes in {season}'
+        selectEpisode: 'Select {episode}'
+        updated: '1 show has been updated.|{count} shows have been updated.'
+        deleted: '1 show has been deleted.|{count} shows have been deleted.'
+        deleteTitle: 'Delete shows'
+        deleteMessage: 'Are you sure that you want to delete 1 show? This action cannot be undone.|Are you sure that you want to delete {count} shows? This action cannot be undone.'
+        statusChanges: 'None of the selected shows will change their status.|1 of {total} selected shows will change its status.|{count} of {total} selected shows will change their status.'
     details:
         title: 'Show details'
         createdBy: 'Created by'
@@ -285,6 +304,20 @@ media:
         hasNotes: 'Has notes'
         save: 'Save'
         placeholder: 'Write some personal notes for this.'
+    bulkEdit:
+        action: 'Bulk edit'
+        exit: 'Exit bulk edit'
+        selected: '{count} selected'
+        selectAll: 'Select all {count}'
+        clearSelection: 'Clear selection'
+        done: 'Done'
+        delete: 'Delete'
+        changeStatus:
+            action: 'Change status'
+            title: 'Change status'
+            label: 'New status'
+            accept: 'Change status'
+        updating: 'Updating...'
 
 genres:
     anime: 'Anime'
@@ -868,3 +901,5 @@ pagination:
     previous: 'Previous'
     next: 'Next'
     summary: 'Showing {start} to {end} of {total} {items}'
+    selectPage: 'Select all in this page'
+    selectRow: 'Select row'

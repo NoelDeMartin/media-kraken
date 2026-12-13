@@ -104,7 +104,7 @@
             class="mt-10"
             aria-labelledby="seasons"
         >
-            <SectionTitle id="seasons">{{ $t('shows.seasons') }}</SectionTitle>
+            <SectionTitle id="seasons" :menu="seasonsMenuOptions">{{ $t('shows.seasons') }}</SectionTitle>
             <p v-if="seasons.length === 0" class="mt-4 text-sm text-gray-500 dark:text-gray-400">
                 {{ $t('shows.noSeasons') }}
             </p>
@@ -114,23 +114,42 @@
                     :key="season.url"
                     :season
                     :open="defaultSeason?.url === season.url"
+                    :selectable="bulkEditing"
+                    :selected="episodesSelection.keys.value"
+                    @select-episode="(episode, value, range) => episodesSelection.toggle(episode, value, { range })"
+                    @select-season="(episodes, value) => episodesSelection.toggleMany(episodes, value)"
                 />
             </div>
         </section>
+        <PageDock v-if="bulkEditing">
+            <MediaBulkEditBar
+                v-slot="{ disabled }"
+                :selected-count="episodesSelection.items.value.length"
+                @clear-selection="episodesSelection.clear()"
+                @close="bulkEditing = false"
+            >
+                <Button size="small" variant="outline" class="px-2.5 py-1.5" :disabled @click="watchSelectedEpisodes()">
+                    <i-material-symbols-check class="size-4" />
+                    {{ $t('shows.bulkEdit.markWatched') }}
+                </Button>
+            </MediaBulkEditBar>
+        </PageDock>
     </Page>
 </template>
 
 <script setup lang="ts">
-import { translate, UI, useLoading } from '@aerogel/core';
-import { Router } from '@aerogel/plugin-routing';
+import { translate, UI, useLoading, useSelection } from '@aerogel/core';
+import { PageDock, Router } from '@aerogel/plugin-routing';
+import { computedModels } from '@aerogel/reactivity';
 import { arrayFilter, arraySorted } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
-import { computed, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import IconCheck from '~icons/material-symbols/check';
 import IconClock from '~icons/mdi/clock-outline';
 import IconPlay from '~icons/mdi/play-circle-outline';
 import IconSync from '~icons/mdi/sync';
 import IconArchive from '~icons/ph/archive-fill';
+import IconBulkEdit from '~icons/ph/check-square';
 import IconDetach from '~icons/ph/link-break-bold';
 import IconIdentify from '~icons/ph/list-magnifying-glass';
 import IconManageLists from '~icons/ph/list-plus';
@@ -140,8 +159,10 @@ import IconDelete from '~icons/ph/trash';
 import ListManageModal from '@/components/modals/ListManageModal.vue';
 import MediaIdentifyModal from '@/components/modals/MediaIdentifyModal.vue';
 import MediaNotesModal from '@/components/modals/MediaNotesModal.vue';
+import { runBulkOperation } from '@/lib/bulkEdit';
 import { sortExternalUrls } from '@/lib/domains';
 import { formatCountries, formatGenres, formatLanguages } from '@/lib/formatting';
+import Episode from '@/models/Episode';
 import type PerformanceRole from '@/models/PerformanceRole';
 import type Person from '@/models/Person';
 import Show from '@/models/Show';
@@ -199,6 +220,23 @@ const watchingStatusOptions = computed(() => {
             },
         }));
 });
+const bulkEditing = ref(false);
+const allEpisodes = computedModels(Episode, () =>
+    (seasons.value ?? []).flatMap((season) => arraySorted(season.episodes ?? [], 'number')),
+);
+const unwatchedEpisodes = computed(() => allEpisodes.value.filter((episode) => !episode.watched));
+const episodesSelection = useSelection(unwatchedEpisodes, { key: 'url' });
+const seasonsMenuOptions = computed(() =>
+    unwatchedEpisodes.value.length > 0
+        ? [
+              {
+                  label: bulkEditing.value ? translate('shows.bulkEdit.exit') : translate('shows.bulkEdit.action'),
+                  icon: IconBulkEdit,
+                  click: () => (bulkEditing.value = !bulkEditing.value),
+              },
+          ]
+        : undefined,
+);
 const menuOptions = computed(() =>
     arrayFilter([
         ...watchingStatusOptions.value,
@@ -263,6 +301,30 @@ const details = computed(() => {
         },
     ].filter((detail) => detail.value);
 });
+
+async function watchSelectedEpisodes(): Promise<void> {
+    await runBulkOperation({
+        items: episodesSelection.items.value,
+        operation: (episode) => episode.watch(),
+        successMessage: (count) => translate('shows.bulkEdit.watched', count),
+        onComplete: () => episodesSelection.clear(),
+    });
+}
+
+watch(bulkEditing, (value) => {
+    if (!value) {
+        episodesSelection.clear();
+    }
+});
+
+watch(
+    () => !unwatchedEpisodes.value.length || Catalog.ignoresSeasons(show.watchingStatus),
+    (hidden) => {
+        if (hidden) {
+            bulkEditing.value = false;
+        }
+    },
+);
 
 async function sync() {
     await runSync(Catalog.sync(show));
