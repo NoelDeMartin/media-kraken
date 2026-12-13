@@ -9,7 +9,7 @@ import Show from '@/models/Show';
 
 import Catalog from './Catalog';
 import TMDB from './TMDB';
-import type { TMDBMovieWithStaff, TMDBPerson, TMDBShowWithStaff } from './TMDB';
+import type { TMDBMovieWithStaff, TMDBPerson, TMDBSeasonDetails, TMDBShowWithStaff } from './TMDB';
 
 describe('Catalog service', () => {
     const ripley: TMDBPerson = { id: 10205, name: 'Sigourney Weaver' };
@@ -51,11 +51,14 @@ describe('Catalog service', () => {
         } as unknown as TMDBShowWithStaff;
     }
 
-    function mockTMDBShow(details: TMDBShowWithStaff): void {
+    function mockTMDBShow(
+        details: TMDBShowWithStaff,
+        seasons: { season: TMDBShowWithStaff['seasons'][number]; details: TMDBSeasonDetails }[] = [],
+    ): void {
         vi.spyOn(TMDB.requireInstance(), 'getShow').mockResolvedValue({
             details,
             externalIds: { imdb_id: null },
-            seasons: [],
+            seasons,
         });
     }
 
@@ -225,5 +228,71 @@ describe('Catalog service', () => {
             'http://www.wikidata.org/entity/Q1079',
         ]);
         expect(freshShow.wikidataId).toBe('Q1079');
+    });
+
+    it('Marks all episodes as watched when importing a completed show', async () => {
+        const season1 = {
+            id: 1,
+            season_number: 1,
+            name: 'Season 1',
+            episode_count: 2,
+        } as unknown as TMDBShowWithStaff['seasons'][number];
+
+        mockTMDBShow(tmdbShow({}), [
+            {
+                season: season1,
+                details: {
+                    ...season1,
+                    episodes: [
+                        { id: 101, episode_number: 1, name: 'Pilot', air_date: '2008-01-20' },
+                        { id: 102, episode_number: 2, name: "Cat's in the Bag...", air_date: '2008-01-27' },
+                    ],
+                } as unknown as TMDBSeasonDetails,
+            },
+        ]);
+
+        const show = await Catalog.importShowFromTMDB(1396, { watchingStatus: 'completed' });
+        const freshShow = await Show.findOrFail(show.url);
+
+        await freshShow.loadAllRelationsIfUnloaded();
+
+        const episodes = freshShow.seasons?.flatMap((season) => season.episodes ?? []) ?? [];
+
+        expect(episodes).toHaveLength(2);
+        expect(episodes.every((episode) => !!episode.watched)).toBe(true);
+        expect(freshShow.watchProgress.value?.watchedEpisodes).toBe(2);
+    });
+
+    it('Does not mark episodes as watched when importing a watching show', async () => {
+        const season1 = {
+            id: 1,
+            season_number: 1,
+            name: 'Season 1',
+            episode_count: 2,
+        } as unknown as TMDBShowWithStaff['seasons'][number];
+
+        mockTMDBShow(tmdbShow({}), [
+            {
+                season: season1,
+                details: {
+                    ...season1,
+                    episodes: [
+                        { id: 101, episode_number: 1, name: 'Pilot', air_date: '2008-01-20' },
+                        { id: 102, episode_number: 2, name: "Cat's in the Bag...", air_date: '2008-01-27' },
+                    ],
+                } as unknown as TMDBSeasonDetails,
+            },
+        ]);
+
+        const show = await Catalog.importShowFromTMDB(1396, { watchingStatus: 'watching' });
+        const freshShow = await Show.findOrFail(show.url);
+
+        await freshShow.loadAllRelationsIfUnloaded();
+
+        const episodes = freshShow.seasons?.flatMap((season) => season.episodes ?? []) ?? [];
+
+        expect(episodes).toHaveLength(2);
+        expect(episodes.every((episode) => !episode.watched)).toBe(true);
+        expect(freshShow.watchProgress.value?.watchedEpisodes).toBe(0);
     });
 });

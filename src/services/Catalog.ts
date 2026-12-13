@@ -269,7 +269,13 @@ export class CatalogService extends Service {
                     const season = await show.relatedSeasons.create(this.getSeasonAttributes(tmdbSeason.season));
 
                     for (const tmdbEpisode of tmdbSeason.details.episodes) {
-                        season.relatedEpisodes.attach(this.getEpisodeAttributes(tmdbEpisode));
+                        const episode = season.relatedEpisodes.attach(this.getEpisodeAttributes(tmdbEpisode), {
+                            mintUrl: true,
+                        });
+
+                        if (options.watchingStatus === 'completed') {
+                            episode.relatedWatched.attach({ date: new Date() });
+                        }
                     }
 
                     await Promise.all(season.relatedEpisodes.getLoadedModels().map((episode) => episode.save()));
