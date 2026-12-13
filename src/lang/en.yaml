@@ -503,6 +503,7 @@ stats:
         title: 'Achievements'
         unlocked: '{unlocked} of {total} unlocked'
         locked: 'Locked'
+        moreTitles: '1 more|{count} more'
         secret:
             title: 'Secret Achievement #{number}'
         globetrotter:
@@ -553,12 +554,12 @@ stats:
             title: 'Spooky Season'
             completedDescription: 'Watched {target} horror movies in October.'
             hint: 'We all go a little mad sometimes...'
-            details: 'You watched {titles} in October {year}!'
+            details: 'You watched {titles} in October!'
         jingleBells:
             title: 'Jingle Bells'
             completedDescription: 'Watched {target} Christmas movies in December.'
             hint: 'Is it snowing already?'
-            details: 'You watched {titles} in December {year}!'
+            details: 'You watched {titles} in December!'
 
 cloud:
     setup:

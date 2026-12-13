@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { countryUrlFromCode } from '@/lib/countries';
 import { minutesToISODuration } from '@/lib/durations';
@@ -11,6 +11,12 @@ import ShowWatching, { SHOW_WATCHING_STATUSES } from '@/models/ShowWatching';
 import WatchAction, { MOVIE_WATCHING_STATUSES } from '@/models/WatchAction';
 
 import { getAchievementsProgress } from './achievements';
+
+vi.mock('@aerogel/core', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    translate: (key: string, parameters: Record<string, unknown> = {}) =>
+        key === 'stats.achievements.moreTitles' ? `${parameters.count} more` : Object.values(parameters).join(' '),
+}));
 
 const COUNTRY_CODES = [
     'AR',
@@ -201,34 +207,63 @@ describe('achievements', () => {
         ).toBe(true);
     });
 
-    it('counts horror movies watched in the same October of a single year', () => {
-        const horror: KnownGenreName[] = ['Horror'];
-        const horrorMovies = (count: number, watchedAt: Date) =>
-            Array.from({ length: count }, () => movie({ genres: horror, watchedAt }));
+    it('counts horror movies watched in October of any year', () => {
+        const horrorMovies = (count: number, year: number, month = 9) =>
+            Array.from({ length: count }, (_, index) =>
+                movie({ genres: ['Horror'], watchedAt: new Date(year, month, index + 1) }),
+            );
 
         expect(
             getProgress('spookySeason', [
-                ...horrorMovies(9, new Date(2024, 9, 5)),
-                ...horrorMovies(1, new Date(2023, 9, 5)),
-                ...horrorMovies(1, new Date(2024, 10, 1)),
-                movie({ watchedAt: new Date(2024, 9, 10) }),
+                ...horrorMovies(16, 2024),
+                ...horrorMovies(8, 2023),
+                ...horrorMovies(1, 2024, 10),
+                movie({ watchedAt: new Date(2024, 9, 20) }),
             ]),
-        ).toMatchObject({ unlocked: false, value: 9 });
-        expect(getProgress('spookySeason', horrorMovies(10, new Date(2024, 9, 31)))?.unlocked).toBe(true);
+        ).toMatchObject({ unlocked: false, value: 24 });
+        expect(getProgress('spookySeason', [...horrorMovies(15, 2024), ...horrorMovies(10, 2023)])?.unlocked).toBe(
+            true,
+        );
+        expect(getProgress('spookySeason', horrorMovies(25, 2024))?.unlocked).toBe(true);
     });
 
-    it('counts christmas movies watched in the same December of a single year', () => {
-        const christmasMovies = (count: number, watchedAt: Date) =>
-            Array.from({ length: count }, () => movie({ genres: ['Christmas'], watchedAt }));
+    it('caps the movie titles listed in details', () => {
+        const director = { name: 'Peter Jackson', tmdbId: 108 };
+        const marathonMovies = Array.from({ length: 5 }, (_, index) =>
+            movie({
+                title: `Film ${index + 1}`,
+                makers: [director],
+                watchedAt: new Date(2024, 0, 1, 10 + index),
+            }),
+        );
+        const horrorMovies = Array.from({ length: 27 }, (_, index) =>
+            movie({ title: `Horror ${index + 1}`, genres: ['Horror'], watchedAt: new Date(2024, 9, index + 1) }),
+        );
+
+        expect(getProgress('marathon', marathonMovies)?.details).toBe('Film 1, Film 2, Film 3, Film 4, and Film 5');
+        expect(getProgress('spookySeason', horrorMovies)?.details).toBe(
+            'Horror 1, Horror 2, Horror 3, Horror 4, Horror 5, and 22 more',
+        );
+    });
+
+    it('counts christmas movies watched in December of any year', () => {
+        const christmasMovies = (count: number, year: number, month = 11) =>
+            Array.from({ length: count }, (_, index) =>
+                movie({ genres: ['Christmas'], watchedAt: new Date(year, month, index + 1) }),
+            );
 
         expect(
             getProgress('jingleBells', [
-                ...christmasMovies(9, new Date(2024, 11, 5)),
-                ...christmasMovies(1, new Date(2023, 11, 5)),
-                movie({ genres: ['Animation'], watchedAt: new Date(2024, 11, 10) }),
+                ...christmasMovies(16, 2024),
+                ...christmasMovies(8, 2023),
+                ...christmasMovies(1, 2024, 10),
+                movie({ genres: ['Animation'], watchedAt: new Date(2024, 11, 20) }),
             ]),
-        ).toMatchObject({ unlocked: false, value: 9 });
-        expect(getProgress('jingleBells', christmasMovies(10, new Date(2024, 11, 24)))?.unlocked).toBe(true);
+        ).toMatchObject({ unlocked: false, value: 24 });
+        expect(getProgress('jingleBells', [...christmasMovies(15, 2024), ...christmasMovies(10, 2023)])?.unlocked).toBe(
+            true,
+        );
+        expect(getProgress('jingleBells', christmasMovies(25, 2024))?.unlocked).toBe(true);
     });
 
     it('ignores watching dates from days with implausibly many movies', () => {
@@ -247,7 +282,7 @@ describe('achievements', () => {
 
         expect(getProgress('marathon', importedMovies)?.unlocked).toBe(true);
         expect(getProgress('premiere', importedMovies)?.unlocked).toBe(true);
-        expect(getProgress('spookySeason', importedMovies)?.unlocked).toBe(true);
+        expect(getProgress('spookySeason', importedMovies)).toMatchObject({ unlocked: false, value: 10 });
 
         importedMovies.push(movie({ watchedAt: importedAt }));
 

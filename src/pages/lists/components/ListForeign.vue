@@ -9,6 +9,7 @@
         <Markdown
             v-if="list.description"
             :text="list.description"
+            truncate
             class="mt-2 max-w-none wrap-break-word text-gray-700 dark:text-gray-300"
         />
         <ListForeignItems class="mt-4" :items :loading />

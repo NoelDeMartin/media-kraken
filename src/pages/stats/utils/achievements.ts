@@ -61,7 +61,7 @@ const ACHIEVEMENTS: Achievement[] = [
         details: (stats) =>
             stats.marathonMovieTitles.length > 0
                 ? translate('stats.achievements.marathon.details', {
-                      titles: formatList(stats.marathonMovieTitles, 'conjunction'),
+                      titles: formatTitles(stats.marathonMovieTitles),
                   })
                 : null,
     },
@@ -78,28 +78,26 @@ const ACHIEVEMENTS: Achievement[] = [
     {
         id: 'spookySeason',
         icon: IconGhost,
-        target: 10,
+        target: 25,
         secret: true,
         value: (stats) => stats.spookySeasonMovieTitles.length,
         details: (stats) =>
-            stats.spookySeasonYear
+            stats.spookySeasonMovieTitles.length > 0
                 ? translate('stats.achievements.spookySeason.details', {
-                      titles: formatList(stats.spookySeasonMovieTitles, 'conjunction'),
-                      year: stats.spookySeasonYear,
+                      titles: formatTitles(stats.spookySeasonMovieTitles),
                   })
                 : null,
     },
     {
         id: 'jingleBells',
         icon: IconTree,
-        target: 10,
+        target: 25,
         secret: true,
         value: (stats) => stats.jingleBellsMovieTitles.length,
         details: (stats) =>
-            stats.jingleBellsYear
+            stats.jingleBellsMovieTitles.length > 0
                 ? translate('stats.achievements.jingleBells.details', {
-                      titles: formatList(stats.jingleBellsMovieTitles, 'conjunction'),
-                      year: stats.jingleBellsYear,
+                      titles: formatTitles(stats.jingleBellsMovieTitles),
                   })
                 : null,
     },
@@ -107,6 +105,7 @@ const ACHIEVEMENTS: Achievement[] = [
 
 const MAX_MOVIES_WATCHED_IN_A_DAY = 10;
 const MAX_MINUTES_WATCHED_IN_A_DAY = 24 * 60;
+const MAX_DETAILS_TITLES = 5;
 
 export interface Achievement {
     id: string;
@@ -132,9 +131,7 @@ export interface AchievementsStats {
     marathonMovieTitles: string[];
     premieredMovieTitle: string | null;
     spookySeasonMovieTitles: string[];
-    spookySeasonYear: number | null;
     jingleBellsMovieTitles: string[];
-    jingleBellsYear: number | null;
 }
 
 export interface AchievementProgress {
@@ -171,8 +168,8 @@ function getAchievementsStats(snapshot: StatsSnapshot): AchievementsStats {
     const longestMovie = arrayMax(watchedMovies, (movie) => movie.runtimeMinutes);
     const mostWatchedShow = arrayMax(getAllShows(snapshot), (show) => show.seasonsWatched);
     const marathon = arraySorted(getBiggestMakerMarathon(datedMovies), 'watchedAt', 'asc');
-    const spookySeason = getMostGenreMoviesInAMonth(datedMovies, genreKey('Horror'), 9);
-    const jingleBells = getMostGenreMoviesInAMonth(datedMovies, genreKey('Christmas'), 11);
+    const spookySeason = getGenreMoviesInMonth(datedMovies, genreKey('Horror'), 9);
+    const jingleBells = getGenreMoviesInMonth(datedMovies, genreKey('Christmas'), 11);
 
     return {
         watchedMovies: watchedMovies.length,
@@ -189,9 +186,7 @@ function getAchievementsStats(snapshot: StatsSnapshot): AchievementsStats {
         marathonMovieTitles: marathon.map((movie) => movie.title),
         premieredMovieTitle: getFirstPremieredMovie(datedMovies)?.title ?? null,
         spookySeasonMovieTitles: spookySeason.map((movie) => movie.title),
-        spookySeasonYear: spookySeason[0]?.watchedAt?.getFullYear() ?? null,
         jingleBellsMovieTitles: jingleBells.map((movie) => movie.title),
-        jingleBellsYear: jingleBells[0]?.watchedAt?.getFullYear() ?? null,
     };
 }
 
@@ -243,14 +238,26 @@ function getBiggestMakerMarathon(movies: MovieSnapshot[]): MovieSnapshot[] {
     );
 }
 
-function getMostGenreMoviesInAMonth(movies: MovieSnapshot[], genre: GenreKey, month: number): MovieSnapshot[] {
-    const years = arrayGroupBy(
+function getGenreMoviesInMonth(movies: MovieSnapshot[], genre: GenreKey, month: number): MovieSnapshot[] {
+    return arraySorted(
         movies.filter((movie) => movie.watchedAt?.getMonth() === month && movie.genreKeys.includes(genre)),
-        (movie) => String(movie.watchedAt?.getFullYear()),
+        'watchedAt',
+        'asc',
     );
-    const biggestYear = arrayMax(Object.values(years).filter(isTruthy), (yearMovies) => yearMovies.length) ?? [];
+}
 
-    return arraySorted(biggestYear, 'watchedAt', 'asc');
+function formatTitles(titles: string[]): string {
+    if (titles.length <= MAX_DETAILS_TITLES) {
+        return formatList(titles, 'conjunction');
+    }
+
+    return formatList(
+        [
+            ...titles.slice(0, MAX_DETAILS_TITLES),
+            translate('stats.achievements.moreTitles', { count: titles.length - MAX_DETAILS_TITLES }),
+        ],
+        'conjunction',
+    );
 }
 
 export function getAchievementsProgress(snapshot: StatsSnapshot): AchievementProgress[] {
