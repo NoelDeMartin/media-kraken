@@ -11,7 +11,7 @@
                         {{ movie.title }}
                         <span v-if="movie.releaseYear" class="text-lg font-medium"> ({{ movie.releaseYear }}) </span>
                     </PageTitle>
-                    <MovieActionsMenu :movie align="end" @deleted="Router.push('/movies')">
+                    <MovieActionsMenu :movie align="end" @before-delete="Router.push('/movies')">
                         <Button size="icon" variant="ghost" :title="$t('movies.openActionsMenu')" class="-mr-4">
                             <i-mdi-dots-vertical class="size-5" />
                             <span class="sr-only">{{ $t('movies.openActionsMenu') }}</span>

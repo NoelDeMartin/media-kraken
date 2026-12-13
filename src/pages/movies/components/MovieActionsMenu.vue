@@ -34,7 +34,7 @@ import Lists from '@/services/Lists';
 import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
 
 const { movie } = defineProps<{ movie: Movie; align: ComponentProps<typeof DropdownMenu>['align'] }>();
-const emit = defineEmits<{ deleted: [] }>();
+const emit = defineEmits<{ beforeDelete: [] }>();
 const { loading: syncing, run: runSync } = useLoading();
 
 const watchingStatusOptions = computed(() => {
@@ -171,9 +171,9 @@ async function deleteMovie() {
         return;
     }
 
-    await runSync(movie.delete());
+    emit('beforeDelete');
 
-    emit('deleted');
+    await runSync(movie.delete());
 
     UI.toast(translate('movies.delete.success', { movie: movie.title }));
 }

@@ -11,7 +11,7 @@
                         {{ show.name }}
                         <span v-if="show.releaseYear" class="text-lg font-medium"> ({{ show.releaseYear }}) </span>
                     </PageTitle>
-                    <ShowActionsMenu :show align="end" @deleted="Router.push('/shows')">
+                    <ShowActionsMenu :show align="end" @before-delete="Router.push('/shows')">
                         <Button size="icon" variant="ghost" :title="$t('shows.openActionsMenu')" class="-mr-4">
                             <i-mdi-dots-vertical class="size-5" />
                             <span class="sr-only">{{ $t('shows.openActionsMenu') }}</span>

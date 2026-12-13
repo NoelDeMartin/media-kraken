@@ -41,7 +41,7 @@ const SHOW_TO_MOVIE_WATCHING_STATUSES: Record<Show['watchingStatus'], MovieWatch
 };
 
 const { show } = defineProps<{ show: Show; align: ComponentProps<typeof DropdownMenu>['align'] }>();
-const emit = defineEmits<{ deleted: [] }>();
+const emit = defineEmits<{ beforeDelete: [] }>();
 const { loading: syncing, run: runSync } = useLoading();
 
 const watchingStatusOptions = computed(() => {
@@ -166,9 +166,9 @@ async function deleteShow() {
         return;
     }
 
-    await runSync(show.delete());
+    emit('beforeDelete');
 
-    emit('deleted');
+    await runSync(show.delete());
 
     UI.toast(translate('shows.delete.success', { show: show.name }));
 }
