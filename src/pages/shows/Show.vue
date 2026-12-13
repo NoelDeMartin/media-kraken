@@ -11,13 +11,12 @@
                         {{ show.name }}
                         <span v-if="show.releaseYear" class="text-lg font-medium"> ({{ show.releaseYear }}) </span>
                     </PageTitle>
-                    <i-mdi-sync v-if="syncing" class="m-2.5 size-5 animate-spin" />
-                    <DropdownMenu v-else align="end" :options="menuOptions">
+                    <ShowActionsMenu :show align="end" @deleted="Router.push('/shows')">
                         <Button size="icon" variant="ghost" :title="$t('shows.openActionsMenu')" class="-mr-4">
                             <i-mdi-dots-vertical class="size-5" />
                             <span class="sr-only">{{ $t('shows.openActionsMenu') }}</span>
                         </Button>
-                    </DropdownMenu>
+                    </ShowActionsMenu>
                 </div>
                 <div class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-gray-600 dark:text-gray-400">
                     <ShowWatchingStatus :value="show.watchingStatus" class="lowercase">
@@ -138,27 +137,14 @@
 </template>
 
 <script setup lang="ts">
-import { translate, UI, useLoading, useSelection } from '@aerogel/core';
+import { translate, useSelection } from '@aerogel/core';
 import { PageDock, Router } from '@aerogel/plugin-routing';
 import { computedModels } from '@aerogel/reactivity';
-import { arrayFilter, arraySorted } from '@noeldemartin/utils';
+import { arraySorted } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 import { computed, ref, watch } from 'vue';
-import IconCheck from '~icons/material-symbols/check';
-import IconClock from '~icons/mdi/clock-outline';
-import IconPlay from '~icons/mdi/play-circle-outline';
-import IconSync from '~icons/mdi/sync';
-import IconArchive from '~icons/ph/archive-fill';
 import IconBulkEdit from '~icons/ph/check-square';
-import IconDetach from '~icons/ph/link-break-bold';
-import IconIdentify from '~icons/ph/list-magnifying-glass';
-import IconManageLists from '~icons/ph/list-plus';
-import IconNotes from '~icons/ph/note-pencil';
-import IconDelete from '~icons/ph/trash';
 
-import ListManageModal from '@/components/modals/ListManageModal.vue';
-import MediaIdentifyModal from '@/components/modals/MediaIdentifyModal.vue';
-import MediaNotesModal from '@/components/modals/MediaNotesModal.vue';
 import { runBulkOperation } from '@/lib/bulkEdit';
 import { sortExternalUrls } from '@/lib/domains';
 import { formatCountries, formatGenres, formatLanguages } from '@/lib/formatting';
@@ -166,60 +152,11 @@ import Episode from '@/models/Episode';
 import type PerformanceRole from '@/models/PerformanceRole';
 import type Person from '@/models/Person';
 import Show from '@/models/Show';
-import type { MovieWatchingStatus } from '@/models/WatchAction';
 import Catalog from '@/services/Catalog';
-import Lists from '@/services/Lists';
-import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
-
-const SHOW_TO_MOVIE_WATCHING_STATUSES: Record<Show['watchingStatus'], MovieWatchingStatus> = {
-    watching: 'pending',
-    completed: 'watched',
-    dropped: 'dropped',
-    pending: 'pending',
-};
 
 const { show } = defineProps<{ show: ModelWithUrl<Show> }>();
-const { loading: syncing, run: runSync } = useLoading();
 const externalUrls = computed(() => sortExternalUrls(show.externalUrls));
 const seasons = computed(() => show.seasons && arraySorted(show.seasons, 'number'));
-const watchingStatusOptions = computed(() => {
-    const statuses = [
-        {
-            value: 'watching' as const,
-            label: translate('shows.markAsWatching'),
-            icon: IconPlay,
-        },
-        {
-            value: 'completed' as const,
-            label: translate('shows.markAsCompleted'),
-            icon: IconCheck,
-        },
-        {
-            value: 'dropped' as const,
-            label: translate('shows.markAsDropped'),
-            icon: IconArchive,
-        },
-        {
-            value: 'pending' as const,
-            label: translate('shows.markAsPending'),
-            icon: IconClock,
-        },
-    ];
-
-    return statuses
-        .filter((status) => status.value !== show.watchingStatus)
-        .map((status) => ({
-            label: status.label,
-            icon: status.icon,
-            async click() {
-                await show.updateWatchingStatus(status.value);
-
-                if (await Catalog.needsSync(show)) {
-                    await sync();
-                }
-            },
-        }));
-});
 const bulkEditing = ref(false);
 const allEpisodes = computedModels(Episode, () =>
     (seasons.value ?? []).flatMap((season) => arraySorted(season.episodes ?? [], 'number')),
@@ -236,41 +173,6 @@ const seasonsMenuOptions = computed(() =>
               },
           ]
         : undefined,
-);
-const menuOptions = computed(() =>
-    arrayFilter([
-        ...watchingStatusOptions.value,
-        {
-            label: translate('lists.manage.action'),
-            icon: IconManageLists,
-            click: () => UI.modal(ListManageModal, { media: show }),
-        },
-        {
-            label: show.notes ? translate('media.notes.edit') : translate('media.notes.add'),
-            icon: IconNotes,
-            click: () => UI.modal(MediaNotesModal, { media: show }),
-        },
-        {
-            label: translate('media.synchronize'),
-            icon: IconSync,
-            click: sync,
-        },
-        {
-            label: translate('media.identify.title'),
-            icon: IconIdentify,
-            click: identify,
-        },
-        show.tmdbId && {
-            label: translate('media.detach.action'),
-            icon: IconDetach,
-            click: detach,
-        },
-        {
-            label: translate('shows.delete.action'),
-            icon: IconDelete,
-            click: deleteShow,
-        },
-    ]),
 );
 
 const defaultSeason = computed(() => {
@@ -325,86 +227,6 @@ watch(
         }
     },
 );
-
-async function sync() {
-    await runSync(Catalog.sync(show));
-}
-
-async function identify() {
-    const { media } = await UI.modal(MediaIdentifyModal, { initialQuery: show.name });
-
-    if (!media) {
-        return;
-    }
-
-    if ('title' in media) {
-        await identifyAsMovie(media);
-
-        return;
-    }
-
-    await identifyAsShow(media);
-}
-
-async function detach() {
-    if (
-        !(await UI.confirm(translate('media.detach.title'), translate('media.detach.message'), {
-            acceptVariant: 'danger',
-            acceptText: translate('media.detach.accept'),
-        }))
-    ) {
-        return;
-    }
-
-    await runSync(
-        show.update({
-            externalUrls: show.externalUrls.filter((url) => !url.includes('themoviedb.org')),
-        }),
-    );
-}
-
-async function deleteShow() {
-    if (
-        !(await UI.confirm(translate('shows.delete.title'), translate('shows.delete.message'), {
-            acceptVariant: 'danger',
-            acceptText: translate('shows.delete.accept'),
-        }))
-    ) {
-        return;
-    }
-
-    await runSync(show.delete());
-    await Router.push('/shows');
-
-    UI.toast(translate('shows.delete.success', { show: show.name }));
-}
-
-async function identifyAsShow(tmdbShow: TMDBShow) {
-    await runSync(Catalog.identify(show, tmdbShow));
-}
-
-async function identifyAsMovie(tmdbMovie: TMDBMovie) {
-    if (
-        !(await UI.confirm(translate('shows.identifyAsMovie.title'), translate('shows.identifyAsMovie.message'), {
-            acceptVariant: 'danger',
-            acceptText: translate('shows.identifyAsMovie.accept'),
-        }))
-    ) {
-        return;
-    }
-
-    await runSync(async () => {
-        const movie = await Catalog.importMovieFromTMDB(tmdbMovie.id, {
-            watchingStatus: SHOW_TO_MOVIE_WATCHING_STATUSES[show.watchingStatus],
-            rating: show.rating,
-            notes: show.notes,
-        });
-
-        await Lists.replaceInLists(show, movie);
-        await Router.push(movie.route);
-        await show.delete();
-    });
-}
 
 watch(
     () => show,

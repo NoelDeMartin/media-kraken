@@ -8,16 +8,28 @@
         :selectable
         :items-label="$t('movies.itemsName')"
     >
+        <TableColumn v-if="!selectable" :header="$t('movies.table.actions')" class="w-0 p-1" header-class="sr-only">
+            <template #default="{ item }">
+                <MovieActionsMenu align="start" :movie="item.movie">
+                    <Button variant="ghost" class="size-10" :title="$t('movies.openActionsMenu')">
+                        <i-mdi-dots-vertical class="size-5" />
+                        <span class="sr-only">{{ $t('movies.openActionsMenu') }}</span>
+                    </Button>
+                </MovieActionsMenu>
+            </template>
+        </TableColumn>
         <TableColumn :header="$t('movies.table.title')" field="title" sortable>
             <template #default="{ item: movie }">
-                <span class="inline-flex min-w-40 items-center gap-1.5">
-                    <Link class="text-normal text-base leading-snug" :to="movie.route">
+                <span class="flex min-w-40 items-center gap-1.5">
+                    <Link class="text-normal min-h-0 text-base leading-snug" :to="movie.route">
                         {{ movie.title }}
                     </Link>
-                    <span v-if="movie.hasNotes" :title="movie.notesPreview" class="flex">
-                        <i-material-symbols-description-rounded aria-hidden="true" class="size-4 text-gray-400" />
-                        <span class="sr-only">{{ $t('media.notes.hasNotes') }}</span>
-                    </span>
+                    <Tooltip v-if="movie.hasNotes" :text="movie.notesPreview">
+                        <button type="button" class="flex">
+                            <i-material-symbols-description-rounded aria-hidden="true" class="size-4 text-gray-400" />
+                            <span class="sr-only">{{ $t('media.notes.hasNotes') }}</span>
+                        </button>
+                    </Tooltip>
                 </span>
             </template>
         </TableColumn>

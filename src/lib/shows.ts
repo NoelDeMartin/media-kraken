@@ -42,6 +42,7 @@ export type ShowTableItem = ReturnType<typeof renderShowTableItem>;
 export function renderShowTableItem(show: Show) {
     return {
         ...show.getAttributes(),
+        show,
         route: show.route,
         genres: formatGenres(show.genreKeys),
         countries: formatCountries(show.countryCodes),

@@ -41,6 +41,7 @@ export type MovieTableItem = ReturnType<typeof renderMovieTableItem>;
 export function renderMovieTableItem(movie: Movie) {
     return {
         ...movie.getAttributes(),
+        movie,
         route: movie.route,
         genres: formatGenres(movie.genreKeys),
         countries: formatCountries(movie.countryCodes),

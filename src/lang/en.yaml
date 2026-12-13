@@ -153,6 +153,7 @@ movies:
         countries: 'Countries'
         languages: 'Languages'
         watched: 'Watched'
+        actions: 'Actions'
 
 shows:
     title: 'Shows'
@@ -257,6 +258,7 @@ shows:
         countries: 'Countries'
         languages: 'Languages'
         status: 'Status'
+        actions: 'Actions'
 
 media:
     synchronize: 'Synchronize metadata'
