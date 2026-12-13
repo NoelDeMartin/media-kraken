@@ -48,22 +48,31 @@
                     :disabled="adding"
                     class="max-w-sm"
                     @follow="follow(suggestion.webId)"
+                    @open="close()"
                 />
             </template>
         </EmptyState>
         <template v-else>
             <ul class="mt-2 divide-y divide-gray-200 dark:divide-white/10">
                 <li v-for="item of items" :key="item.webId" class="flex items-center gap-3 py-2.5">
-                    <SolidAvatar v-if="item.profile" :user="item.profile" class="size-9 shrink-0" />
-                    <div
-                        v-else
-                        class="flex size-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400 dark:bg-white/10"
+                    <RouterLink
+                        :to="item.profileRoute"
+                        tabindex="-1"
+                        aria-hidden="true"
+                        class="shrink-0"
+                        @click="close()"
                     >
-                        <i-ph-user class="size-5" />
-                    </div>
+                        <SolidAvatar v-if="item.profile" :user="item.profile" class="size-9" />
+                        <div
+                            v-else
+                            class="flex size-9 items-center justify-center rounded-full bg-gray-100 text-gray-400 dark:bg-white/10"
+                        >
+                            <i-ph-user class="size-5" />
+                        </div>
+                    </RouterLink>
                     <div class="min-w-0 flex-1">
                         <RouterLink
-                            :to="{ name: 'profile', query: { webId: item.webId } }"
+                            :to="item.profileRoute"
                             class="text-primary-text block truncate text-sm font-medium hover:underline"
                             @click="close()"
                         >
@@ -98,6 +107,7 @@
                         :loading="addingWebId === suggestion.webId"
                         :disabled="adding"
                         @follow="follow(suggestion.webId)"
+                        @open="close()"
                     />
                 </div>
             </section>
@@ -154,6 +164,7 @@ const items = computed(() =>
                 webId,
                 profile,
                 name: profile ? userDisplayName(profile) : webId,
+                profileRoute: { name: 'profile', query: { webId } },
             };
         }),
         (item) => item.name,
