@@ -1,21 +1,31 @@
 <template>
     <details class="group" :open>
         <summary
-            class="grid cursor-pointer list-none grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-2 py-1 [&::-webkit-details-marker]:hidden"
+            class="grid cursor-pointer list-none items-center gap-x-2 py-1 [&::-webkit-details-marker]:hidden"
+            :class="gridColumns"
         >
+            <Checkbox
+                v-if="selectable"
+                class="justify-self-center"
+                :model-value="seasonSelection === 'all'"
+                :indeterminate="seasonSelection === 'some'"
+                :disabled="unwatchedEpisodes.length === 0"
+                :label="$t('shows.bulkEdit.selectSeason', { season: seasonName })"
+                label-class="sr-only"
+                @update:model-value="$emit('select', unwatchedEpisodes, !!$event, false)"
+            />
             <i-mdi-chevron-right
                 class="size-5 justify-self-center text-gray-400 transition-transform group-open:rotate-90"
                 aria-hidden="true"
             />
             <SectionTitle :level="3">
-                {{ season.number === 0 ? $t('shows.specials') : $t('shows.seasonNumber', { number: season.number }) }}
+                {{ seasonName }}
             </SectionTitle>
             <span class="text-sm text-gray-500 dark:text-gray-400">
                 {{
-                    $t('shows.episodesWatched', {
-                        watched: watchedCount,
-                        total: episodes.length,
-                    })
+                    selectable && selectedCount > 0
+                        ? $t('media.bulkEdit.selected', { count: selectedCount })
+                        : $t('shows.episodesWatched', { watched: watchedCount, total: episodes.length })
                 }}
             </span>
         </summary>
@@ -23,8 +33,21 @@
             <li
                 v-for="episode of episodes"
                 :key="episode.url"
-                class="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-2 py-2"
+                class="grid items-center gap-x-2 rounded py-2"
+                :class="[gridColumns, { 'bg-primary-50 dark:bg-primary-950/40': isSelected(episode) }]"
             >
+                <template v-if="selectable">
+                    <Checkbox
+                        v-if="!episode.watched"
+                        class="justify-self-center"
+                        :model-value="isSelected(episode)"
+                        :label="$t('shows.bulkEdit.selectEpisode', { episode: episode.name })"
+                        label-class="sr-only"
+                        @click.capture="shiftKey = $event.shiftKey"
+                        @update:model-value="$emit('select', [episode], !!$event, shiftKey)"
+                    />
+                    <span v-else />
+                </template>
                 <span class="justify-self-center text-sm font-medium text-gray-500 tabular-nums dark:text-gray-400">
                     {{ String(episode.number).padStart(2, '0') }}
                 </span>
@@ -50,7 +73,7 @@
                         <span class="sr-only">{{ $t('shows.episodeWatched') }}</span>
                     </span>
                     <Button
-                        v-else
+                        v-else-if="!selectable"
                         variant="ghost"
                         :disabled="loadingEpisode === episode.url"
                         :title="$t('shows.watchEpisode')"
@@ -66,6 +89,7 @@
 </template>
 
 <script setup lang="ts">
+import { translate } from '@aerogel/core';
 import { computedModel, computedModels } from '@aerogel/reactivity';
 import { computed, ref } from 'vue';
 
@@ -73,11 +97,40 @@ import { formatDate } from '@/lib/formatting';
 import Episode from '@/models/Episode';
 import Season from '@/models/Season';
 
-const { season: seasonProp } = defineProps<{ season: Season; open?: boolean }>();
+const {
+    season: seasonProp,
+    selectable,
+    selected = [],
+} = defineProps<{ season: Season; open?: boolean; selectable?: boolean; selected?: string[] }>();
+
+defineEmits<{ select: [episodes: Episode[], value: boolean, range: boolean] }>();
+
 const season = computedModel(() => seasonProp);
 const episodes = computedModels(Episode, () => season.value.episodes ?? []);
+const seasonName = computed(() =>
+    season.value.number === 0
+        ? translate('shows.specials')
+        : translate('shows.seasonNumber', { number: season.value.number }),
+);
 const watchedCount = computed(() => episodes.value.filter((episode) => episode.watched).length);
+const unwatchedEpisodes = computed(() => episodes.value.filter((episode) => !episode.watched));
+const selectedCount = computed(() => unwatchedEpisodes.value.filter((episode) => isSelected(episode)).length);
+const seasonSelection = computed(() => {
+    if (selectedCount.value === 0) {
+        return 'none';
+    }
+
+    return selectedCount.value === unwatchedEpisodes.value.length ? 'all' : 'some';
+});
+const gridColumns = computed(() =>
+    selectable ? 'grid-cols-[1.5rem_1.5rem_minmax(0,1fr)_auto]' : 'grid-cols-[1.5rem_minmax(0,1fr)_auto]',
+);
 const loadingEpisode = ref<string | null>(null);
+const shiftKey = ref(false);
+
+function isSelected(episode: Episode): boolean {
+    return selectable && !!episode.url && selected.includes(episode.url);
+}
 
 async function watchEpisode(episode: Episode) {
     loadingEpisode.value = episode.url ?? null;

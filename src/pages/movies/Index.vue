@@ -16,6 +16,11 @@
                     label: $t('media.synchronizeAll'),
                     click: () => $ui.modal(MediaSynchronizeModal, { media: allMovies, type: 'movies' }),
                 },
+                !hasEmptyCollection && {
+                    icon: IconBulkEdit,
+                    label: bulkEditing ? $t('media.bulkEdit.exit') : $t('media.bulkEdit.action'),
+                    click: toggleBulkEdit,
+                },
             ]"
         >
             {{ $t('movies.title') }} ({{ sortedMovies.length }})
@@ -82,25 +87,58 @@
                 <MoviesEmptyState :empty-collection="hasEmptyCollection" @clear-filters="clearAllFilters()" />
             </template>
         </VirtualMediaGrid>
-        <MoviesTable v-else v-model:page="page" v-model:sort-by="sort" :loading :movies="sortedMovies" class="mt-2">
+        <MoviesTable
+            v-else
+            v-model:page="page"
+            v-model:sort-by="sort"
+            v-model:selected="selectedUrls"
+            :selectable="bulkEditing"
+            :loading
+            :movies="sortedMovies"
+            class="mt-2"
+        >
             <template #empty>
                 <MoviesEmptyState :empty-collection="hasEmptyCollection" @clear-filters="clearAllFilters()" />
             </template>
         </MoviesTable>
+        <PageDock v-if="bulkEditing">
+            <MediaBulkEditBar
+                v-slot="{ disabled }"
+                :class="headerWidthClass"
+                :selected-count="selectedMovies.length"
+                :total-count="sortedMovies.length"
+                @select-all="selectAll()"
+                @clear-selection="clearSelection()"
+                @close="bulkEditing = false"
+            >
+                <Button size="small" variant="outline" :disabled @click="bulkChangeStatus()">
+                    <i-ph-swap class="size-4" />
+                    {{ $t('media.bulkEdit.changeStatus.action') }}
+                </Button>
+                <Button size="small" variant="danger" :disabled @click="bulkDelete()">
+                    <i-ph-trash class="size-4" />
+                    {{ $t('media.bulkEdit.delete') }}
+                </Button>
+            </MediaBulkEditBar>
+        </PageDock>
     </Page>
 </template>
 
 <script setup lang="ts">
-import { UI, useKeyboardShortcut } from '@aerogel/core';
+import { translate, UI, useKeyboardShortcut } from '@aerogel/core';
+import { PageDock } from '@aerogel/plugin-routing';
 import { useModels } from '@aerogel/reactivity';
 import { arraySorted } from '@noeldemartin/utils';
 import { computed, useTemplateRef } from 'vue';
 import IconSync from '~icons/mdi/sync';
 import IconUpload from '~icons/mdi/upload';
+import IconBulkEdit from '~icons/ph/check-square';
 
+import MediaBulkEditModal from '@/components/modals/MediaBulkEditModal.vue';
 import MediaImportModal from '@/components/modals/MediaImportModal.vue';
 import MediaSynchronizeModal from '@/components/modals/MediaSynchronizeModal.vue';
 import MoviesFilterModal from '@/components/modals/MoviesFilterModal.vue';
+import { useBulkEdit } from '@/lib/composables/useBulkEdit';
 import { useMediaFilters } from '@/lib/composables/useMediaFilters';
 import { toSearchText } from '@/lib/media';
 import {
@@ -113,6 +151,7 @@ import {
     type MovieTableItem,
 } from '@/lib/movies';
 import Movie from '@/models/Movie';
+import type { MovieWatchingStatus } from '@/models/WatchAction';
 
 const $quickFilter = useTemplateRef('quickFilter');
 const $quickFilterRow = useTemplateRef('quickFilterRow');
@@ -146,6 +185,50 @@ const filteredMovies = computed(() => {
         .map((entry) => entry.movie);
 });
 const sortedMovies = computed(() => arraySorted(filteredMovies.value, 'createdAt', 'desc'));
+const {
+    enabled: bulkEditing,
+    selectedUrls,
+    selectedItems: selectedMovies,
+    selectAll,
+    clearSelection,
+    run: runBulkEdit,
+} = useBulkEdit(sortedMovies, display);
+
+function toggleBulkEdit() {
+    display.value = 'table';
+    bulkEditing.value = !bulkEditing.value;
+}
+
+async function bulkChangeStatus() {
+    const { status } = await UI.modal(MediaBulkEditModal, { type: 'movies', media: selectedMovies });
+
+    if (!status) {
+        return;
+    }
+
+    await runBulkEdit(
+        (movie) => movie.updateWatchingStatus(status as MovieWatchingStatus),
+        (count) => translate('movies.bulkEdit.updated', count),
+        selectedMovies.value.filter((movie) => movie.watchingStatus !== status),
+    );
+}
+
+async function bulkDelete() {
+    const message = computed(() => translate('movies.bulkEdit.deleteMessage', selectedMovies.value.length));
+    const confirmed = await UI.confirm(translate('movies.bulkEdit.deleteTitle'), message, {
+        acceptVariant: 'danger',
+        acceptText: translate('movies.delete.accept'),
+    });
+
+    if (!confirmed) {
+        return;
+    }
+
+    await runBulkEdit(
+        (movie) => movie.delete(),
+        (deleted) => translate('movies.bulkEdit.deleted', deleted),
+    );
+}
 
 async function updateAdvancedFilters() {
     const { filters } = await UI.modal(MoviesFilterModal, {
