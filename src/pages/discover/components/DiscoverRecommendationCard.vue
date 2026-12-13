@@ -56,28 +56,30 @@
                 <div
                     class="pointer-events-auto inline-flex items-center gap-0.5 rounded-full bg-black/65 p-0.5 shadow-sm backdrop-blur-md"
                 >
-                    <TooltipRoot v-for="badge in recommendation.badges" :key="badge.source.name">
-                        <TooltipTrigger as-child>
-                            <span
-                                tabindex="0"
+                    <component :is="badgeDetails.Root" v-for="badge in recommendation.badges" :key="badge.source.name">
+                        <component :is="badgeDetails.Trigger" as-child>
+                            <button
+                                type="button"
                                 class="focus-visible:ring-focus flex size-6 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:outline-none"
-                                :class="badge.source.badgeClass"
+                                :class="[badge.source.badgeClass, { 'cursor-pointer': !Browser.supportsHover }]"
                             >
                                 <component :is="badge.source.icon" class="size-3.5" aria-hidden="true" />
                                 <span class="sr-only">{{ badge.reason }}</span>
-                            </span>
-                        </TooltipTrigger>
-                        <TooltipPortal>
-                            <TooltipContent
+                            </button>
+                        </component>
+                        <component :is="badgeDetails.Portal">
+                            <component
+                                :is="badgeDetails.Content"
                                 side="top"
                                 :side-offset="8"
-                                class="z-50 max-w-56 rounded-md bg-gray-900 px-2.5 py-1.5 text-xs leading-snug text-white shadow-md dark:bg-gray-800"
+                                :collision-padding="8"
+                                class="z-50 max-w-56 rounded-md bg-gray-900 px-2.5 py-1.5 text-xs leading-snug text-white shadow-md focus:outline-none dark:bg-gray-800"
                             >
                                 {{ badge.reason }}
-                                <TooltipArrow class="fill-gray-900 dark:fill-gray-800" />
-                            </TooltipContent>
-                        </TooltipPortal>
-                    </TooltipRoot>
+                                <component :is="badgeDetails.Arrow" class="fill-gray-900 dark:fill-gray-800" />
+                            </component>
+                        </component>
+                    </component>
                 </div>
             </div>
         </TooltipProvider>
@@ -85,8 +87,20 @@
 </template>
 
 <script setup lang="ts">
-import { UI } from '@aerogel/core';
-import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui';
+import { Browser, UI } from '@aerogel/core';
+import {
+    PopoverArrow,
+    PopoverContent,
+    PopoverPortal,
+    PopoverRoot,
+    PopoverTrigger,
+    TooltipArrow,
+    TooltipContent,
+    TooltipPortal,
+    TooltipProvider,
+    TooltipRoot,
+    TooltipTrigger,
+} from 'reka-ui';
 import { computed } from 'vue';
 
 import MoviePreviewModal from '@/components/modals/MoviePreviewModal.vue';
@@ -98,6 +112,24 @@ import Discovery from '@/services/Discovery';
 import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
 
 const { recommendation } = defineProps<{ recommendation: Recommendation }>();
+
+const badgeDetails = computed(() =>
+    Browser.supportsHover
+        ? {
+              Root: TooltipRoot,
+              Trigger: TooltipTrigger,
+              Portal: TooltipPortal,
+              Content: TooltipContent,
+              Arrow: TooltipArrow,
+          }
+        : {
+              Root: PopoverRoot,
+              Trigger: PopoverTrigger,
+              Portal: PopoverPortal,
+              Content: PopoverContent,
+              Arrow: PopoverArrow,
+          },
+);
 
 const canOpenPreview = computed(
     () =>
