@@ -19,26 +19,31 @@
                     </MovieActionsMenu>
                 </div>
                 <div class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-gray-600 dark:text-gray-400">
-                    <span
-                        class="flex items-center gap-1 lowercase"
-                        :class="{
-                            'text-green-700 dark:text-green-400': movie.watchingStatus === 'watched',
-                            'text-blue-700 dark:text-blue-400': movie.watchingStatus === 'pending',
-                            'text-gray-700 dark:text-gray-300': movie.watchingStatus === 'dropped',
-                        }"
-                        :title="watchingStatusTitle"
-                    >
-                        <i-material-symbols-check v-if="movie.watchingStatus === 'watched'" class="size-4" />
-                        <i-ph-archive-fill v-else-if="movie.watchingStatus === 'dropped'" class="size-4" />
-                        <i-mdi-clock-outline v-else class="size-4" />
-                        {{
-                            movie.watchingStatus === 'pending'
-                                ? $t('movies.watchLater')
-                                : movie.watchCount > 1
-                                  ? $t('movies.watchedTimes', { count: movie.watchCount })
-                                  : $t(`movies.${movie.watchingStatus}`)
-                        }}
-                    </span>
+                    <Tooltip :text="watchingStatusTitle" content-class="whitespace-pre-line">
+                        <span
+                            class="flex items-center gap-1 lowercase"
+                            :tabindex="watchingStatusTitle ? 0 : undefined"
+                            :class="{
+                                'text-green-700 dark:text-green-400': movie.watchingStatus === 'watched',
+                                'text-blue-700 dark:text-blue-400': movie.watchingStatus === 'pending',
+                                'text-gray-700 dark:text-gray-300': movie.watchingStatus === 'dropped',
+                                'focus-visible:ring-focus rounded focus-visible:ring-2 focus-visible:outline-none':
+                                    watchingStatusTitle,
+                                'cursor-pointer': watchingStatusTitle && !Browser.supportsHover,
+                            }"
+                        >
+                            <i-material-symbols-check v-if="movie.watchingStatus === 'watched'" class="size-4" />
+                            <i-ph-archive-fill v-else-if="movie.watchingStatus === 'dropped'" class="size-4" />
+                            <i-mdi-clock-outline v-else class="size-4" />
+                            {{
+                                movie.watchingStatus === 'pending'
+                                    ? $t('movies.watchLater')
+                                    : movie.watchCount > 1
+                                      ? $t('movies.watchedTimes', { count: movie.watchCount })
+                                      : $t(`movies.${movie.watchingStatus}`)
+                            }}
+                        </span>
+                    </Tooltip>
                     <template v-if="movie.runtimeMinutes">
                         <span aria-hidden="true">·</span>
                         <span>{{ formatDuration({ minutes: movie.runtimeMinutes }) }}</span>
@@ -111,7 +116,7 @@
 </template>
 
 <script setup lang="ts">
-import { translate } from '@aerogel/core';
+import { Browser, translate } from '@aerogel/core';
 import { Router } from '@aerogel/plugin-routing';
 import type { ModelWithUrl } from 'soukai-bis';
 import { computed, watch } from 'vue';

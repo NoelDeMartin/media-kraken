@@ -9,20 +9,21 @@
             />
         </div>
         <ul v-if="traits" class="flex flex-wrap gap-2 self-start sm:w-64" :aria-label="$t('stats.traits.title')">
-            <li
-                v-for="trait in traits"
-                :key="trait.name"
-                class="bg-primary-100 text-primary-800 dark:bg-primary-500/15 dark:text-primary-200 rounded-full px-3 py-1 text-sm font-medium"
-                :title="trait.title"
-            >
-                {{ $t(`stats.traits.${trait.name}`) }}
-            </li>
+            <Tooltip v-for="trait in traits" :key="trait.name" :text="trait.title">
+                <li
+                    tabindex="0"
+                    class="bg-primary-100 text-primary-800 dark:bg-primary-500/15 dark:text-primary-200 focus-visible:ring-focus rounded-full px-3 py-1 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
+                    :class="{ 'cursor-pointer': !Browser.supportsHover }"
+                >
+                    {{ $t(`stats.traits.${trait.name}`) }}
+                </li>
+            </Tooltip>
         </ul>
     </StatsCard>
 </template>
 
 <script setup lang="ts">
-import { translate } from '@aerogel/core';
+import { Browser, translate } from '@aerogel/core';
 import { arraySorted, isTruthy, objectEntries, required } from '@noeldemartin/utils';
 import { computed } from 'vue';
 

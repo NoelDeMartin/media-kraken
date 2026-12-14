@@ -61,18 +61,27 @@
                     </span>
                 </div>
                 <div class="flex shrink-0 items-center">
-                    <span
+                    <Tooltip
                         v-if="episode.watched"
-                        class="flex items-center gap-1 px-2.5 text-sm text-green-700 dark:text-green-400"
-                        :title="
+                        :text="
                             episode.watched.date
                                 ? $t('shows.episodeWatchedAt', { date: formatDate(episode.watched.date) })
-                                : $t('shows.episodeWatched')
+                                : undefined
                         "
                     >
-                        <i-material-symbols-check class="size-5" />
-                        <span class="sr-only">{{ $t('shows.episodeWatched') }}</span>
-                    </span>
+                        <span
+                            :tabindex="episode.watched.date ? 0 : undefined"
+                            class="flex items-center gap-1 px-2.5 text-sm text-green-700 dark:text-green-400"
+                            :class="{
+                                'focus-visible:ring-focus rounded focus-visible:ring-2 focus-visible:outline-none':
+                                    episode.watched.date,
+                                'cursor-pointer': episode.watched.date && !Browser.supportsHover,
+                            }"
+                        >
+                            <i-material-symbols-check class="size-5" />
+                            <span class="sr-only">{{ $t('shows.episodeWatched') }}</span>
+                        </span>
+                    </Tooltip>
                     <Button
                         v-else-if="!selectable"
                         variant="ghost"
@@ -90,7 +99,7 @@
 </template>
 
 <script setup lang="ts">
-import { translate } from '@aerogel/core';
+import { Browser, translate } from '@aerogel/core';
 import { computedModel, computedModels } from '@aerogel/reactivity';
 import { computed, ref } from 'vue';
 
