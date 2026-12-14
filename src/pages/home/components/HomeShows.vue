@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { computedModels, useModels } from '@aerogel/reactivity';
+import { computedDebounce, computedModels, useModels } from '@aerogel/reactivity';
 import { arraySorted } from '@noeldemartin/utils';
 import { computed, ref, useTemplateRef } from 'vue';
 
@@ -63,10 +63,44 @@ const upcomingShows = computedModels(
     },
     { watchComputedAttributes: ['watchProgress'], cacheKey: 'upcomingShows' },
 );
+const debouncedOrder = computedDebounce(
+    {
+        delay: 3000,
+        shouldDebounce: (next, prev) => Boolean(next && prev),
+    },
+    () => upcomingShows.value?.map((show) => show.url) ?? null,
+);
+const orderedUpcomingShows = computed(() => {
+    if (!upcomingShows.value) {
+        return null;
+    }
+
+    if (!debouncedOrder.value) {
+        return upcomingShows.value;
+    }
+
+    const showsByUrl = new Map(upcomingShows.value.map((show) => [show.url, show]));
+    const ordered: Show[] = [];
+
+    for (const url of debouncedOrder.value) {
+        const show = showsByUrl.get(url);
+
+        if (show) {
+            ordered.push(show);
+            showsByUrl.delete(url);
+        }
+    }
+
+    for (const show of showsByUrl.values()) {
+        ordered.push(show);
+    }
+
+    return ordered;
+});
 const rowSize = computed(() => Math.max(MIN_ROW_SIZE, $grid.value?.columns ?? DEFAULT_COLUMNS));
 const visibleLimit = computed(() => rows.value * rowSize.value);
-const visibleShows = computed(() => upcomingShows.value?.slice(0, visibleLimit.value) ?? null);
-const remainingShowsCount = computed(() => Math.max(0, (upcomingShows.value?.length ?? 0) - visibleLimit.value));
+const visibleShows = computed(() => orderedUpcomingShows.value?.slice(0, visibleLimit.value) ?? null);
+const remainingShowsCount = computed(() => Math.max(0, (orderedUpcomingShows.value?.length ?? 0) - visibleLimit.value));
 
 defineExpose({
     loading: computed(() => !upcomingShows.value),
