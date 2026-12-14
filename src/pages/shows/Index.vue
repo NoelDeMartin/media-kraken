@@ -110,13 +110,13 @@
                 @clear-selection="clearSelection()"
                 @close="bulkEditing = false"
             >
-                <Button size="small" variant="outline" class="px-2.5 py-1.5" :disabled @click="bulkChangeStatus()">
-                    <i-ph-swap class="size-4" />
-                    {{ $t('media.bulkEdit.changeStatus.action') }}
-                </Button>
                 <Button size="small" variant="outline" class="px-2.5 py-1.5" :disabled @click="bulkDelete()">
                     <i-ph-trash class="size-4" />
                     {{ $t('media.bulkEdit.delete') }}
+                </Button>
+                <Button size="small" variant="outline" class="px-2.5 py-1.5" :disabled @click="bulkChangeStatus()">
+                    <i-ph-swap class="size-4" />
+                    {{ $t('media.bulkEdit.changeStatus.action') }}
                 </Button>
             </MediaBulkEditBar>
         </PageDock>

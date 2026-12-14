@@ -73,12 +73,12 @@ movies:
     watchedTimes: 'Watched once|Watched {count} times'
     watchedOnDates: 'Watched on:'
     unknownWatchDate: 'Unknown date'
-    rewatch: 'Mark as rewatched'
+    rewatch: 'Watch again'
     rewatched: '**{movie}** has been marked as rewatched!'
     droppedAt: 'Dropped on {date}'
     pending: 'Pending'
     dropped: 'Dropped'
-    markAsDropped: 'Mark as dropped'
+    markAsDropped: 'Drop'
     watchLater: 'Watch later'
     externalSites: 'External sites'
     openActionsMenu: 'Open actions menu'
@@ -122,8 +122,8 @@ movies:
         clear: 'Clear filters'
     resetWatchHistory:
         title: 'Reset watch history'
-        dropped: "You've watched this movie {count} times. Marking it as dropped will reset its watch history."
-        pending: "You've watched this movie {count} times. Marking it to watch later will reset its watch history."
+        dropped: "Dropping this movie will reset its watch history. Are you sure?|You've watched this movie {count} times. Dropping it will reset its watch history."
+        pending: "Moving this movie to watch later will reset its watch history. Are you sure?|You've watched this movie {count} times. Moving it to watch later will reset its watch history."
         accept: 'Reset watch history'
     delete:
         action: 'Delete'
@@ -160,6 +160,7 @@ shows:
     import: 'Import shows'
     watch: 'Watch'
     watchEpisode: 'Mark episode as watched'
+    watchSeason: 'Mark season as watched'
     status: 'Status'
     add: 'Add to collection'
     added: '**{show}** has been added to your collection!'
@@ -176,10 +177,10 @@ shows:
     noUpcomingEpisodes: 'No new episodes'
     externalSites: 'External sites'
     openActionsMenu: 'Open actions menu'
-    markAsWatching: 'Mark as watching'
-    markAsCompleted: 'Mark as completed'
-    markAsDropped: 'Mark as dropped'
-    markAsPending: 'Mark as pending'
+    markAsWatching: 'Start watching'
+    markAsCompleted: 'Complete'
+    markAsDropped: 'Drop'
+    markAsPending: 'Watch later'
     statuses:
         watching: 'Watching'
         completed: 'Completed'
@@ -234,8 +235,13 @@ shows:
         action: 'Batch edit episodes'
         exit: 'Exit batch edit'
         markWatched: 'Mark as watched'
+        clearWatched: 'Clear watched'
+        clearWatchedTitle: 'Clear watched episodes'
+        clearWatchedMessage: 'Are you sure you want to clear the watch history of 1 episode? This action cannot be undone.|Are you sure you want to clear the watch history of {count} episodes? This action cannot be undone.'
+        clearWatchedAccept: 'Clear'
         watched: '1 episode has been marked as watched.|{count} episodes have been marked as watched.'
-        selectSeason: 'Select all unwatched episodes in {season}'
+        cleared: 'Watch history cleared for 1 episode.|Watch history cleared for {count} episodes.'
+        selectSeason: 'Select all episodes in {season}'
         selectEpisode: 'Select {episode}'
         updated: '1 show has been updated.|{count} shows have been updated.'
         deleted: '1 show has been deleted.|{count} shows have been deleted.'

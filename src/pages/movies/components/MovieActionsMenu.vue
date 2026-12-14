@@ -109,10 +109,11 @@ const menuOptions = computed(() =>
 
 async function updateWatchingStatus(status: MovieWatchingStatus) {
     if (
-        movie.watchCount > 1 &&
+        movie.watchCount > 0 &&
+        status !== 'watched' &&
         !(await UI.confirm(
             translate('movies.resetWatchHistory.title'),
-            translate(`movies.resetWatchHistory.${status}`, { count: movie.watchCount }),
+            translate(`movies.resetWatchHistory.${status}`, movie.watchCount),
             { acceptVariant: 'danger', acceptText: translate('movies.resetWatchHistory.accept') },
         ))
     ) {

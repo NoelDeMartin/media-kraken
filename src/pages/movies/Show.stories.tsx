@@ -41,7 +41,7 @@ export const ResetWatchHistoryConfirmation: Story = {
     ...Rewatched,
     async play() {
         await openActionsMenu();
-        await userEvent.click(await screen.findByRole('menuitem', { name: 'Mark as dropped' }));
+        await userEvent.click(await screen.findByRole('menuitem', { name: 'Drop' }));
     },
 };
 

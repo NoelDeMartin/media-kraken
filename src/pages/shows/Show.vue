@@ -122,12 +122,29 @@
         </section>
         <PageDock v-if="bulkEditing">
             <MediaBulkEditBar
-                v-slot="{ disabled }"
                 :selected-count="episodesSelection.items.value.length"
+                :total-count="allEpisodes.length"
+                @select-all="episodesSelection.toggleMany(allEpisodes, true)"
                 @clear-selection="episodesSelection.clear()"
                 @close="bulkEditing = false"
             >
-                <Button size="small" variant="outline" class="px-2.5 py-1.5" :disabled @click="watchSelectedEpisodes()">
+                <Button
+                    size="small"
+                    variant="outline"
+                    class="px-2.5 py-1.5"
+                    :disabled="selectedWatchedEpisodes.length === 0"
+                    @click="unwatchSelectedEpisodes()"
+                >
+                    <i-ph-eye-slash class="size-4" />
+                    {{ $t('shows.bulkEdit.clearWatched') }}
+                </Button>
+                <Button
+                    size="small"
+                    variant="outline"
+                    class="px-2.5 py-1.5"
+                    :disabled="selectedUnwatchedEpisodes.length === 0"
+                    @click="watchSelectedEpisodes()"
+                >
                     <i-material-symbols-check class="size-4" />
                     {{ $t('shows.bulkEdit.markWatched') }}
                 </Button>
@@ -137,7 +154,7 @@
 </template>
 
 <script setup lang="ts">
-import { translate, useSelection } from '@aerogel/core';
+import { translate, UI, useSelection } from '@aerogel/core';
 import { PageDock, Router } from '@aerogel/plugin-routing';
 import { computedModels } from '@aerogel/reactivity';
 import { arraySorted } from '@noeldemartin/utils';
@@ -161,10 +178,13 @@ const bulkEditing = ref(false);
 const allEpisodes = computedModels(Episode, () =>
     (seasons.value ?? []).flatMap((season) => arraySorted(season.episodes ?? [], 'number')),
 );
-const unwatchedEpisodes = computed(() => allEpisodes.value.filter((episode) => !episode.watched));
-const episodesSelection = useSelection(unwatchedEpisodes, { key: 'url' });
+const episodesSelection = useSelection(allEpisodes, { key: 'url' });
+const selectedWatchedEpisodes = computed(() =>
+    episodesSelection.items.value.filter((episode) => Boolean(episode.watched)),
+);
+const selectedUnwatchedEpisodes = computed(() => episodesSelection.items.value.filter((episode) => !episode.watched));
 const seasonsMenuOptions = computed(() =>
-    unwatchedEpisodes.value.length > 0
+    allEpisodes.value.length > 0
         ? [
               {
                   label: bulkEditing.value ? translate('shows.bulkEdit.exit') : translate('shows.bulkEdit.action'),
@@ -206,9 +226,31 @@ const details = computed(() => {
 
 async function watchSelectedEpisodes(): Promise<void> {
     await runBulkOperation({
-        items: episodesSelection.items.value,
+        items: selectedUnwatchedEpisodes.value,
         operation: (episode) => episode.watch(),
         successMessage: (count) => translate('shows.bulkEdit.watched', count),
+        onComplete: () => episodesSelection.clear(),
+    });
+}
+
+async function unwatchSelectedEpisodes(): Promise<void> {
+    const confirmed = await UI.confirm(
+        translate('shows.bulkEdit.clearWatchedTitle'),
+        translate('shows.bulkEdit.clearWatchedMessage', selectedWatchedEpisodes.value.length),
+        {
+            acceptVariant: 'danger',
+            acceptText: translate('shows.bulkEdit.clearWatchedAccept'),
+        },
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    await runBulkOperation({
+        items: selectedWatchedEpisodes.value,
+        operation: (episode) => episode.unwatch(),
+        successMessage: (count) => translate('shows.bulkEdit.cleared', count),
         onComplete: () => episodesSelection.clear(),
     });
 }
@@ -220,7 +262,7 @@ watch(bulkEditing, (value) => {
 });
 
 watch(
-    () => !unwatchedEpisodes.value.length || Catalog.ignoresSeasons(show.watchingStatus),
+    () => !allEpisodes.value.length || Catalog.ignoresSeasons(show.watchingStatus),
     (hidden) => {
         if (hidden) {
             bulkEditing.value = false;

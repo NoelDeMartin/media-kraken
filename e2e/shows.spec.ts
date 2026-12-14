@@ -32,7 +32,7 @@ test('Change watching status from details page', async ({ page }) => {
 
     await page.goto('/shows/breaking-bad-2008');
     await press(page, 'Open actions menu');
-    await press(page, 'Mark as completed');
+    await press(page, 'Complete');
     await see(page, 'completed');
     await dontSee(page, 'Watching');
     await see(page, 'Completed');
@@ -113,7 +113,7 @@ test('Delete shows', async ({ page }) => {
     await see(page, 'Shows (0)');
 });
 
-test('Batch mark episodes as watched', async ({ page }) => {
+test('Batch edit episodes status', async ({ page }) => {
     await seedShow(page);
 
     await page.goto('/shows/breaking-bad-2008');
@@ -123,17 +123,20 @@ test('Batch mark episodes as watched', async ({ page }) => {
     await page.getByRole('checkbox', { name: 'Select Pilot' }).click();
     await page.getByRole('checkbox', { name: "Select ...And the Bag's in the River" }).click({ modifiers: ['Shift'] });
     await see(page, '3 selected');
+    await expect(page.getByRole('button', { name: 'Clear watched' })).toBeDisabled();
 
     await press(page, 'Mark as watched');
     await see(page, '3 episodes have been marked as watched.');
     await see(page, '3/7 episodes watched');
 
-    await page.getByRole('checkbox', { name: 'Select all unwatched episodes in Season 1' }).click();
-    await see(page, '4 selected');
+    await page.getByRole('checkbox', { name: 'Select all episodes in Season 1' }).click();
+    await see(page, '7 selected');
     await see(page, 'Gray Matter');
 
-    await press(page, 'Mark as watched');
-    await see(page, '4 episodes have been marked as watched.');
-    await see(page, '7/7 episodes watched');
-    await dontSee(page, 'Mark as watched');
+    await press(page, 'Clear watched');
+    await see(page, 'Are you sure you want to clear the watch history of 3 episodes? This action cannot be undone.');
+    await page.getByRole('dialog').getByRole('button', { name: 'Clear' }).click();
+
+    await see(page, 'Watch history cleared for 3 episodes.');
+    await see(page, '0/7 episodes watched');
 });

@@ -26,12 +26,12 @@ const meta: Meta<StoryArgs> = {
                     default: ({ disabled }: { disabled: boolean }) => (
                         <>
                             <Button size="small" variant="outline" class="px-2.5 py-1.5" disabled={disabled}>
-                                <IconSwap class="size-4" />
-                                Change status
-                            </Button>
-                            <Button size="small" variant="outline" class="px-2.5 py-1.5" disabled={disabled}>
                                 <IconTrash class="size-4" />
                                 Delete
+                            </Button>
+                            <Button size="small" variant="outline" class="px-2.5 py-1.5" disabled={disabled}>
+                                <IconSwap class="size-4" />
+                                Change status
                             </Button>
                         </>
                     ),

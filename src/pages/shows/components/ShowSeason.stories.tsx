@@ -29,16 +29,14 @@ const meta: Meta<StoryArgs> = {
                     collection.value &&
                     sampleShow(collection.value, args.show).seasons?.find(({ number }) => number === args.season),
             );
-            const unwatchedEpisodes = computed(() =>
-                (season.value?.episodes ?? []).filter((episode) => !episode.watched),
-            );
-            const selection = useSelection(unwatchedEpisodes, { key: 'url' });
+            const episodes = computed(() => season.value?.episodes ?? []);
+            const selection = useSelection(episodes, { key: 'url' });
 
             watch(
-                unwatchedEpisodes,
-                (episodes) => {
-                    if (args.selectable && episodes[0]) {
-                        selection.toggle(episodes[0], true);
+                episodes,
+                (items) => {
+                    if (args.selectable && items[0]) {
+                        selection.toggle(items[0], true);
                     }
                 },
                 { immediate: true },
