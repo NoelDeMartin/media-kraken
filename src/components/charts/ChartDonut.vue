@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-wrap items-center gap-6">
+    <div class="flex flex-wrap items-center justify-center gap-6">
         <div class="relative size-40 shrink-0">
             <svg viewBox="0 0 42 42" class="size-full -rotate-90" aria-hidden="true">
                 <circle
