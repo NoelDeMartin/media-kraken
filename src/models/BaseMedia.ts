@@ -1,5 +1,5 @@
 import { arrayFilter, isTruthy } from '@noeldemartin/utils';
-import { RelationNotLoaded } from 'soukai-bis';
+import { RelationNotLoadedError } from 'soukai-bis';
 
 import { countryCodeFromUrl } from '@/lib/countries';
 import { findExternalId } from '@/lib/domains';
@@ -105,7 +105,7 @@ export default class BaseMedia extends Model {
             return;
         }
 
-        throw new RelationNotLoaded(this, relation);
+        throw new RelationNotLoadedError(this, relation);
     }
 
     protected async loadAllRelationsIfUnloaded(): Promise<void> {

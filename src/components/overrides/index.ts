@@ -1,9 +1,9 @@
 import type { UIComponents } from '@aerogel/core';
 
-import AppCloudSetup from './AppCloudSetup.vue';
 import AppStartupCrash from './AppStartupCrash.vue';
+import AppSyncSetup from './AppSyncSetup.vue';
 
 export default {
-    'cloud-setup': AppCloudSetup,
     'startup-crash': AppStartupCrash,
+    'sync-setup': AppSyncSetup,
 } satisfies Partial<UIComponents>;

@@ -1,8 +1,9 @@
-import { CloudFake } from '@aerogel/plugin-local-first';
+import { LocalFirstFake } from '@aerogel/plugin-local-first';
 import { SolidFake } from '@aerogel/plugin-solid';
 import { preview, setup } from '@aerogel/storybook';
 import docs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/vue3-vite';
+import { SyncSetupStatuses, SyncStatuses } from 'soukai-bis';
 import { sb } from 'storybook/test';
 
 import { registerFakes } from '@/lib/stubs/fakes';
@@ -25,11 +26,11 @@ export default definePreview({
     beforeEach: () => {
         MediaKraken.setState({ acknowledgedBeta: true });
         SolidFake.setState({ loginOngoing: false, session: null, previousSession: null, profiles: {} });
-        CloudFake.setState({
-            status: 'disconnected',
-            setupState: null,
-            setupOngoing: false,
-            setupStopped: false,
+        LocalFirstFake.setState({
+            status: SyncStatuses.Disconnected,
+            setupPhase: null,
+            syncSetupStatus: SyncSetupStatuses.Pending,
+            setupPaused: false,
             setupDismissed: false,
             setupRunning: false,
             setupError: null,

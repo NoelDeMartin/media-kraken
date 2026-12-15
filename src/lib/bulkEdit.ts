@@ -1,5 +1,5 @@
 import { translate, UI } from '@aerogel/core';
-import { Cloud } from '@aerogel/plugin-local-first';
+import { LocalFirst } from '@aerogel/plugin-local-first';
 
 export interface BulkOperationOptions<T> {
     items: T[];
@@ -19,7 +19,7 @@ export async function runBulkOperation<T>({
     }
 
     await UI.loading(translate('media.bulkEdit.updating'), () =>
-        Cloud.withDeferredSync(async () => {
+        LocalFirst.withDeferredSync(async () => {
             for (const item of items) {
                 await operation(item);
             }

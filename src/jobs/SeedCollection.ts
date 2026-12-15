@@ -1,5 +1,5 @@
 import { Browser } from '@aerogel/core';
-import { Cloud } from '@aerogel/plugin-local-first';
+import { LocalFirst } from '@aerogel/plugin-local-first';
 import { isDevelopment } from '@noeldemartin/utils';
 import type { GetModelInput } from 'soukai-bis';
 
@@ -20,7 +20,7 @@ export default class SeedCollection extends ProcessingJob<SeedCollectionItem, vo
 
     protected override async run(): Promise<void> {
         await Browser.withScreenLock(() =>
-            Cloud.withDeferredSync(async () => {
+            LocalFirst.withDeferredSync(async () => {
                 for (const [index, item] of this.items.entries()) {
                     this.assertNotCancelled();
 

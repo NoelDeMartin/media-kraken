@@ -16,7 +16,7 @@ describe('Lists service', () => {
     beforeEach(async () => {
         await Lists.launch();
 
-        trackModels(Show, { depth: Show.cloud.depth });
+        trackModels(Show);
     });
 
     it('Updates media details in lists', async () => {

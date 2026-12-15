@@ -569,7 +569,7 @@ stats:
             hint: 'Is it snowing already?'
             details: 'You watched {titles} in December!'
 
-cloud:
+localFirst:
     setup:
         ongoing:
             title: 'Syncing your collection'

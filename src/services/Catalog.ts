@@ -1,5 +1,5 @@
 import { Service } from '@aerogel/core';
-import { Cloud } from '@aerogel/plugin-local-first';
+import { LocalFirst } from '@aerogel/plugin-local-first';
 import {
     arrayChunk,
     arrayFrom,
@@ -113,7 +113,7 @@ export class CatalogService extends Service {
     }
 
     public async syncIfNeeded(media: Media | Media[]): Promise<void> {
-        await Cloud.withDeferredSync(async () => {
+        await LocalFirst.withDeferredSync(async () => {
             const items = arrayFrom(media);
             const chunks = arrayChunk(items, 10);
 
@@ -134,7 +134,7 @@ export class CatalogService extends Service {
     }
 
     public async sync(media: Media | Media[]): Promise<void> {
-        await Cloud.withDeferredSync(async () => {
+        await LocalFirst.withDeferredSync(async () => {
             const items = arrayFrom(media);
             const chunks = arrayChunk(items, 10);
 
@@ -239,7 +239,7 @@ export class CatalogService extends Service {
             includeKeywords: true,
         });
 
-        return Cloud.withDeferredSync(async () => {
+        return LocalFirst.withDeferredSync(async () => {
             const showAttributes = this.getShowAttributes(details, externalIds);
             const newShow = new Show(showAttributes);
 

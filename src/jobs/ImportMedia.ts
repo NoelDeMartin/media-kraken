@@ -1,5 +1,5 @@
 import { Browser, translate } from '@aerogel/core';
-import { Cloud } from '@aerogel/plugin-local-first';
+import { LocalFirst } from '@aerogel/plugin-local-first';
 import { isNullable, stringToSlug } from '@noeldemartin/utils';
 import { ComputedAttribute } from 'soukai-bis';
 
@@ -57,7 +57,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
     }
 
     public async run(): Promise<ImportMediaJobResult> {
-        return Browser.withScreenLock(() => Cloud.withDeferredSync(() => this.importItems()));
+        return Browser.withScreenLock(() => LocalFirst.withDeferredSync(() => this.importItems()));
     }
 
     private async importItems(): Promise<ImportMediaJobResult> {
@@ -70,7 +70,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
             unprocessed: [],
         };
 
-        const [existingMovies, existingShows] = await Promise.all([Movie.all(), Show.all({ depth: Show.cloud.depth })]);
+        const [existingMovies, existingShows] = await Promise.all([Movie.all(), Show.all({ depth: Show.sync.depth })]);
 
         this.failedShows.clear();
         this.showsToRefresh.clear();

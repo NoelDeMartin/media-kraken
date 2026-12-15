@@ -38,7 +38,7 @@ export type ShowCredits = {
 };
 
 export default class Show extends Model {
-    public static cloud = { depth: 1 };
+    public static sync = { depth: 1 };
 
     declare public readonly relatedCreators: BelongsToManyRelation<this, Person, typeof Person>;
 

@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import { translate, UI, useLoading } from '@aerogel/core';
-import { Cloud } from '@aerogel/plugin-local-first';
+import { LocalFirst } from '@aerogel/plugin-local-first';
 import { Router } from '@aerogel/plugin-routing';
 import { computed } from 'vue';
 import IconEdit from '~icons/mdi/pencil';
@@ -89,7 +89,7 @@ async function deleteList() {
     }
 
     await runUpdate(async () => {
-        if (canShareList(list) && Cloud.online) {
+        if (canShareList(list) && LocalFirst.online) {
             await unpublishList(list);
         }
 

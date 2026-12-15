@@ -41,12 +41,12 @@ async function getListItemPrompt(
     }
 
     return {
-        message: translate(`cloud.conflicts.listItem.${getConflictTranslationKey(conflict)}`, {
+        message: translate(`localFirst.conflicts.listItem.${getConflictTranslationKey(conflict)}`, {
             name: mediaDisplayName(media),
             list: list.name,
         }),
-        deleteText: translate('cloud.conflicts.listItem.remove'),
-        restoreText: translate('cloud.conflicts.listItem.keep'),
+        deleteText: translate('localFirst.conflicts.listItem.remove'),
+        restoreText: translate('localFirst.conflicts.listItem.keep'),
     };
 }
 
@@ -59,14 +59,14 @@ async function handleConflict(conflict: SyncConflict): Promise<ConflictHandlerRe
 
     if (conflict.model instanceof Movie || conflict.model instanceof Show) {
         return {
-            message: translate(`cloud.conflicts.${getMediaType(conflict.model)}.${conflictType}`, {
+            message: translate(`localFirst.conflicts.${getMediaType(conflict.model)}.${conflictType}`, {
                 name: mediaDisplayName(conflict.model),
             }),
         };
     }
 
     if (conflict.model instanceof List) {
-        return { message: translate(`cloud.conflicts.list.${conflictType}`, { name: conflict.model.name }) };
+        return { message: translate(`localFirst.conflicts.list.${conflictType}`, { name: conflict.model.name }) };
     }
 
     if (conflict.model instanceof ListItem) {
@@ -80,7 +80,7 @@ async function handleConflict(conflict: SyncConflict): Promise<ConflictHandlerRe
     }
 
     return {
-        message: translate(`cloud.conflicts.${getMediaType(media)}.details.${conflictType}`, {
+        message: translate(`localFirst.conflicts.${getMediaType(media)}.details.${conflictType}`, {
             name: mediaDisplayName(media),
         }),
     };

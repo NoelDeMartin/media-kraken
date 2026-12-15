@@ -1,5 +1,5 @@
 import { UI } from '@aerogel/core';
-import { Cloud } from '@aerogel/plugin-local-first';
+import { LocalFirst } from '@aerogel/plugin-local-first';
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import { nextTick, ref, shallowRef } from 'vue';
 
@@ -18,7 +18,7 @@ describe('useBulkMediaEdit', () => {
             return operation;
         });
         vi.spyOn(UI.requireInstance(), 'toast').mockImplementation(() => {});
-        vi.spyOn(Cloud.requireInstance(), 'withDeferredSync').mockImplementation(async (operation) => operation());
+        vi.spyOn(LocalFirst.requireInstance(), 'withDeferredSync').mockImplementation(async (operation) => operation());
     });
 
     it('forces table display when toggled on', () => {
@@ -95,7 +95,7 @@ describe('useBulkMediaEdit', () => {
         await bulkEdit.changeStatus();
 
         // Assert
-        expect(Cloud.requireInstance().withDeferredSync).toHaveBeenCalledTimes(1);
+        expect(LocalFirst.requireInstance().withDeferredSync).toHaveBeenCalledTimes(1);
         expect(pending.updateWatchingStatus).toHaveBeenCalledWith('watched');
         expect(watched.updateWatchingStatus).not.toHaveBeenCalled();
         expect(bulkEdit.selectedUrls.value).toEqual([]);
@@ -136,7 +136,7 @@ describe('useBulkMediaEdit', () => {
         await bulkEdit.deleteSelected();
 
         // Assert
-        expect(Cloud.requireInstance().withDeferredSync).toHaveBeenCalledTimes(1);
+        expect(LocalFirst.requireInstance().withDeferredSync).toHaveBeenCalledTimes(1);
         expect(first.delete).toHaveBeenCalledTimes(1);
         expect(second.delete).toHaveBeenCalledTimes(1);
         expect(bulkEdit.selectedUrls.value).toEqual([]);

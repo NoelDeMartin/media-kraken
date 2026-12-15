@@ -22,7 +22,7 @@ export type MovieCredits = {
 };
 
 export default class Movie extends Model {
-    public static cloud = true;
+    public static sync = true;
 
     declare public readonly relatedDirectors: BelongsToManyRelation<this, Person, typeof Person>;
 

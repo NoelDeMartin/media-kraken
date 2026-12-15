@@ -14,7 +14,7 @@ import ListMovie from './ListMovie';
 import ListShow from './ListShow';
 
 export default class List extends Model {
-    public static cloud = true;
+    public static sync = true;
 
     public get slug(): string {
         return this.requireSlug();
