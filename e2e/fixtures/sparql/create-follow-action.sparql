@@ -1,8 +1,12 @@
 INSERT DATA {
     @prefix schema: <https://schema.org/> .
+    @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+    <> foaf:primaryTopic <#it> .
 
     <#it>
         a schema:FollowAction ;
+        schema:mainEntityOfPage <> ;
         schema:followee <{{ followee }}> ;
         schema:about schema:Movie, schema:TVSeries .
 }

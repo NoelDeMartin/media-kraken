@@ -1,10 +1,14 @@
 INSERT DATA {
     @prefix schema: <https://schema.org/> .
+    @prefix foaf: <http://xmlns.com/foaf/0.1/> .
     @prefix crdt: <https://vocab.noeldemartin.com/crdt/> .
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+    <> foaf:primaryTopic <#it> .
+
     <#it>
         a schema:ItemList ;
+        schema:mainEntityOfPage <> ;
         schema:name "{{ name }}" ;
         schema:owner <{{ owner }}> .
 
