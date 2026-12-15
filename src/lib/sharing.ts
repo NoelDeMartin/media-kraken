@@ -14,8 +14,6 @@ import { isLocalUrl } from 'soukai-bis';
 import type { ModelWithUrl, TypeIndex, TypeRegistration } from 'soukai-bis';
 
 import List from '@/models/List';
-import Movie from '@/models/Movie';
-import Show from '@/models/Show';
 
 const ABOUT_PREDICATE = new RDFNamedNode(expandIRI('schema:about'));
 
@@ -51,9 +49,7 @@ async function publishList(list: ModelWithUrl<List>): Promise<void> {
 function listAboutQuads(list: ModelWithUrl<List>): RDFQuad[] {
     const listNode = new RDFNamedNode(list.url);
 
-    return [...Movie.getRDFClasses(), ...Show.getRDFClasses()].map(
-        (rdfClass) => new RDFQuad(listNode, ABOUT_PREDICATE, new RDFNamedNode(rdfClass)),
-    );
+    return list.about.map((rdfClass) => new RDFQuad(listNode, ABOUT_PREDICATE, new RDFNamedNode(rdfClass)));
 }
 
 async function removeListAbout(typeIndex: TypeIndex, list: ModelWithUrl<List>): Promise<void> {

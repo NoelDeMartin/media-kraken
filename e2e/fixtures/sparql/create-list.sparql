@@ -10,6 +10,7 @@ INSERT DATA {
         a schema:ItemList ;
         schema:mainEntityOfPage <> ;
         schema:name "{{ name }}" ;
+        schema:about schema:Movie, schema:TVSeries ;
         schema:owner <{{ owner }}> .
 
     <#it-metadata>

@@ -28,6 +28,13 @@ INSERT DATA {
         crdt:property schema:owner ;
         crdt:value <{{ owner }}> .
 
+    <#it-operation-[[operation-4][.*]]>
+        a crdt:SetPropertyOperation ;
+        crdt:resource <#it> ;
+        crdt:date "[[createdAt][.*]]"^^xsd:dateTime ;
+        crdt:property schema:about ;
+        crdt:value schema:Movie, schema:TVSeries .
+
     <#it-operation-[[operation-2][.*]]>
         a crdt:AddPropertyOperation ;
         crdt:resource <#it> ;

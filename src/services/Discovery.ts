@@ -7,6 +7,7 @@ import type { Nullable, Override } from '@noeldemartin/utils';
 import { TypeIndex, remote } from 'soukai-bis';
 import type { ModelWithUrl } from 'soukai-bis';
 
+import { getMediaRDFClasses } from '@/lib/media';
 import {
     hydrateRecommendations,
     serializeRecommendation,
@@ -36,8 +37,8 @@ import type {
 import type { StatsSnapshot } from '@/lib/snapshot';
 import FollowAction from '@/models/FollowAction';
 import List from '@/models/List';
-import Movie from '@/models/Movie';
-import Show from '@/models/Show';
+import type Movie from '@/models/Movie';
+import type Show from '@/models/Show';
 
 import Service from './Discovery.state';
 
@@ -52,7 +53,7 @@ export class DiscoveryService extends Service {
     ];
 
     public isMediaFollow(action: FollowAction): boolean {
-        const mediaClasses = this.getMediaClasses();
+        const mediaClasses = getMediaRDFClasses();
 
         return action.about.some((aboutUrl) => mediaClasses.includes(aboutUrl));
     }
@@ -68,7 +69,7 @@ export class DiscoveryService extends Service {
             return existing;
         }
 
-        const action = await FollowAction.create({ followee: webId, about: this.getMediaClasses() });
+        const action = await FollowAction.create({ followee: webId, about: getMediaRDFClasses() });
 
         await this.clearRecommendationsCache();
 
@@ -276,12 +277,8 @@ export class DiscoveryService extends Service {
         return shuffle(this.mergeRecommendations(sourceResults), context.random);
     }
 
-    private getMediaClasses(): string[] {
-        return arrayUnique([...Movie.getRDFClasses(), ...Show.getRDFClasses()]);
-    }
-
     private isMediaList(document: SolidDocument, listUrl: string): boolean {
-        const mediaClasses = this.getMediaClasses();
+        const mediaClasses = getMediaRDFClasses();
 
         return document
             .statements(listUrl, 'schema:about')

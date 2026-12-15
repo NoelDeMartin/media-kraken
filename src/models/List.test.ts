@@ -232,4 +232,28 @@ describe('List model', () => {
 
         expect(list.slug).toEqual('favorites');
     });
+
+    it('Includes schema:about when creating lists', async () => {
+        const list = await List.create({ name: 'Favorites' });
+        const document = await requireEngine().readDocument(list.requireDocumentUrl());
+
+        expect(list.about).toEqual(['https://schema.org/Movie', 'https://schema.org/TVSeries']);
+        expect(document.statements(list.url, 'schema:about').map((statement) => statement.object.value)).toEqual([
+            'https://schema.org/Movie',
+            'https://schema.org/TVSeries',
+        ]);
+    });
+
+    it('Defaults schema:about when reading lists without it', async () => {
+        const list = await List.fromTurtle(
+            `
+                @prefix schema: <https://schema.org/> .
+
+                <#it> a schema:ItemList ; schema:name "Favorites" .
+            `,
+            { baseIRI: 'https://alice.example/lists/favorites' },
+        ).find('https://alice.example/lists/favorites#it');
+
+        expect(list?.about).toEqual(['https://schema.org/Movie', 'https://schema.org/TVSeries']);
+    });
 });

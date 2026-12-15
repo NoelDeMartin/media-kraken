@@ -1,5 +1,5 @@
 import type { RangeSliderValue } from '@aerogel/core';
-import { isInstanceOf, isNullable, isTruthy, stringToSlug } from '@noeldemartin/utils';
+import { arrayUnique, isInstanceOf, isNullable, isTruthy, stringToSlug } from '@noeldemartin/utils';
 
 import Movie from '@/models/Movie';
 import type { PersonCredit } from '@/models/Person';
@@ -7,6 +7,10 @@ import Show from '@/models/Show';
 
 export type Media = Movie | Show;
 export type MediaType = 'movie' | 'show';
+
+export function getMediaRDFClasses(): string[] {
+    return arrayUnique([...Movie.getRDFClasses(), ...Show.getRDFClasses()]);
+}
 
 export function getMediaType(media: Media): MediaType {
     if (isInstanceOf(media, Movie)) {
