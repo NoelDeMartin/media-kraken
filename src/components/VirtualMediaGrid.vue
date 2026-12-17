@@ -1,14 +1,14 @@
 <template>
     <div class="relative">
         <div
-            ref="ruler"
+            ref="$rulerRef"
             aria-hidden="true"
             class="invisible absolute inset-x-0 top-0"
             :class="MEDIA_GRID_CLASSES"
             :style="mediaGridStyle(itemWidth)"
         />
         <TransitionGroup
-            ref="grid"
+            ref="$gridRef"
             tag="div"
             class="relative"
             :css="false"
@@ -51,13 +51,13 @@ const {
     animate?: boolean;
 }>();
 
-const rulerRef = useTemplateRef('ruler');
-const gridRef = useTemplateRef<{ $el: HTMLElement }>('grid');
+const $ruler = useTemplateRef('$rulerRef');
+const $grid = useTemplateRef<{ $el: HTMLElement }>('$gridRef');
 const rowHeight = ref<null | number>(null);
 const viewportTop = ref(0);
 const viewportHeight = ref(0);
 const { animationsEnabled, pauseAnimations } = useGridAnimations(() => animate);
-const { columns, columnWidth, columnGap, rowGap } = useGridColumns(() => rulerRef.value, {
+const { columns, columnWidth, columnGap, rowGap } = useGridColumns(() => $ruler.value, {
     onChange() {
         pauseAnimations();
         updateViewport();
@@ -137,7 +137,7 @@ function measureRowHeight(itemEntry: ResizeObserverEntry) {
 }
 
 function observeFirstRenderedItem() {
-    const firstItem = gridRef.value?.$el.querySelector(':not([inert]) > [data-virtual-grid-item]') ?? null;
+    const firstItem = $grid.value?.$el.querySelector(':not([inert]) > [data-virtual-grid-item]') ?? null;
 
     if (firstItem === measuredItem) {
         return;
@@ -155,7 +155,7 @@ function observeFirstRenderedItem() {
 }
 
 function updateViewport() {
-    const gridElement = gridRef.value?.$el;
+    const gridElement = $grid.value?.$el;
 
     if (!gridElement) {
         return;

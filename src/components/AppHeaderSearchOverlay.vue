@@ -1,7 +1,7 @@
 <template>
     <div class="flex items-center">
         <MediaSearch
-            ref="mediaSearch"
+            ref="$mediaSearchRef"
             :loading
             :results
             v-model:open="open"
@@ -59,7 +59,7 @@ const emit = defineEmits<{
 }>();
 const { autofocus } = defineProps<{ autofocus?: boolean }>();
 
-const $mediaSearch = useTemplateRef('mediaSearch');
+const $mediaSearch = useTemplateRef('$mediaSearchRef');
 const open = ref(false);
 const { query, trimmedQuery, loading, results: searchResults, getTMDBResult } = useMediaSearch();
 const { value: cachedIndex } = useCache<CollectionSearchIndex>(COLLECTION_INDEX_CACHE_KEY, {

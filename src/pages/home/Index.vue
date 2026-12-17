@@ -7,8 +7,8 @@
         <HomeCaughtUp v-else-if="isCaughtUp" />
         <PageTitle v-else class="sr-only">{{ $t('home.title') }}</PageTitle>
         <div v-show="!loading && !isEmpty && !isCaughtUp" class="flex flex-col gap-8">
-            <HomeShows ref="shows" />
-            <HomeMovies ref="movies" />
+            <HomeShows ref="$showsRef" />
+            <HomeMovies ref="$moviesRef" />
         </div>
     </Page>
 </template>
@@ -16,8 +16,8 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue';
 
-const $shows = useTemplateRef('shows');
-const $movies = useTemplateRef('movies');
+const $shows = useTemplateRef('$showsRef');
+const $movies = useTemplateRef('$moviesRef');
 const loading = computed(() => ($shows.value?.loading ?? true) || ($movies.value?.loading ?? true));
 const isEmpty = computed(() => Boolean($shows.value?.empty && $movies.value?.empty));
 const isCaughtUp = computed(() => Boolean($shows.value?.caughtUp && $movies.value?.caughtUp));

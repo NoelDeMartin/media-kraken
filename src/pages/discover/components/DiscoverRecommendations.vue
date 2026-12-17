@@ -47,14 +47,14 @@
                 />
             </div>
         </div>
-        <div ref="contentRef" class="mt-4" :style="minHeight ? { minHeight: `${minHeight}px` } : undefined">
+        <div ref="$contentRef" class="mt-4" :style="minHeight ? { minHeight: `${minHeight}px` } : undefined">
             <div v-if="loading && filteredRecommendations.length === 0" class="flex items-center justify-center py-16">
                 <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
             </div>
             <EmptyState v-else-if="filteredRecommendations.length === 0" :title="$t('discover.recommendations.empty')">
                 {{ $t('discover.recommendations.emptyDescription') }}
             </EmptyState>
-            <VirtualMediaGrid v-else ref="gridRef" by="id" :items="visibleRecommendations">
+            <VirtualMediaGrid v-else ref="$gridRef" by="id" :items="visibleRecommendations">
                 <template #default="{ item: recommendation }">
                     <DiscoverRecommendationCard :recommendation />
                 </template>
@@ -91,10 +91,10 @@ let requestId = 0;
 const mediaType = ref<RecommendationMediaType>('movie');
 const selectedSources = shallowRef<RecommendationSource[]>([]);
 const loading = ref(true);
-const contentRef = ref<HTMLElement | null>(null);
-const gridRef = useTemplateRef<{ columns: number | null }>('gridRef');
+const $content = useTemplateRef('$contentRef');
+const $grid = useTemplateRef<{ columns: number | null }>('$gridRef');
 const minHeight = ref<number>();
-const columns = computed(() => gridRef.value?.columns ?? DEFAULT_GRID_COLUMNS);
+const columns = computed(() => $grid.value?.columns ?? DEFAULT_GRID_COLUMNS);
 const visibleRows = ref(INITIAL_VISIBLE_ROWS);
 const rawRecommendations = shallowRef<Recommendation[]>([]);
 const { models: movies, loading: loadingMovies } = useModels(Movie);
@@ -154,11 +154,11 @@ const hasMoreRecommendations = computed(
 );
 
 function preserveContentHeight(): void {
-    if (!contentRef.value || filteredRecommendations.value.length === 0) {
+    if (!$content.value || filteredRecommendations.value.length === 0) {
         return;
     }
 
-    minHeight.value = contentRef.value.offsetHeight;
+    minHeight.value = $content.value.offsetHeight;
 }
 
 function shuffleRecommendations(): void {

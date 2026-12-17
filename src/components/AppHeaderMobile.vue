@@ -3,7 +3,7 @@
         <div class="flex h-14 w-full shrink-0 items-center gap-2" @keydown.escape="close()">
             <div class="flex" :class="{ 'flex-1': !open }">
                 <Button
-                    ref="menuButton"
+                    ref="$menuButtonRef"
                     size="icon"
                     variant="ghost"
                     class="relative -ml-2.5"
@@ -92,7 +92,7 @@ const menuItemClass = 'text-primary-text hover:bg-hover flex h-11 items-center g
 
 const route = useRoute();
 const collectionLabelId = useId();
-const $menuButton = useTemplateRef('menuButton');
+const $menuButton = useTemplateRef('$menuButtonRef');
 const open = ref(false);
 const autofocusSearch = ref(false);
 const homeLinkClass = computed(() => classes(menuItemClass, route.name === 'home' && 'font-bold'));

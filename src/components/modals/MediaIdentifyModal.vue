@@ -65,7 +65,7 @@ import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
 const emit = defineEmits<{ close: [{ media: TMDBMovie | TMDBShow }] }>();
 const { initialQuery = '' } = defineProps<{ initialQuery: string }>();
 const { query, loading, results, getTMDBResult } = useMediaSearch({ initialQuery });
-const $inputRef = useTemplateRef('$inputRef');
+const $input = useTemplateRef('$inputRef');
 
 function selectResult(result: SearchResult) {
     emit('close', { media: getTMDBResult(result) });
@@ -74,6 +74,6 @@ function selectResult(result: SearchResult) {
 onMounted(async () => {
     await nextTick();
 
-    $inputRef.value?.focus();
+    $input.value?.focus();
 });
 </script>

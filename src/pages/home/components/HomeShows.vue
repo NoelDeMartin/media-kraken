@@ -14,7 +14,7 @@
                 <i-ph-arrow-right class="size-4" />
             </Link>
         </div>
-        <MediaGrid ref="grid" class="mt-4" item-width="14rem" :animate="!loadingShows">
+        <MediaGrid ref="$gridRef" class="mt-4" item-width="14rem" :animate="!loadingShows">
             <ShowWatchingCard v-for="show of visibleShows" :key="show.url" :show />
         </MediaGrid>
         <ShowMoreButton v-if="remainingShowsCount > 0" class="mt-4" @click="rows++">
@@ -35,7 +35,7 @@ const INITIAL_ROWS = 2;
 const DEFAULT_COLUMNS = 3;
 const MIN_ROW_SIZE = 2;
 
-const $grid = useTemplateRef('grid');
+const $grid = useTemplateRef('$gridRef');
 const rows = ref(INITIAL_ROWS);
 const { models: shows, loading: loadingShows } = useModels(Show);
 const activeShows = computedModels(Show, () => shows.value.filter((show) => show.watchingStatus === 'watching'));

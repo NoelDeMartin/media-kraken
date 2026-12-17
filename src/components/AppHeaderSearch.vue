@@ -26,7 +26,7 @@ import { useEvent, useKeyboardShortcut } from '@aerogel/core';
 import { nextTick, ref, useTemplateRef, watch } from 'vue';
 
 let refocusButton = false;
-const $triggerRef = useTemplateRef('$triggerRef');
+const $trigger = useTemplateRef('$triggerRef');
 const searching = ref(false);
 
 function closeSearch(options: { refocusButton: boolean }) {
@@ -45,7 +45,7 @@ watch(searching, async () => {
     await nextTick();
 
     if (!searching.value && refocusButton) {
-        $triggerRef.value?.focus();
+        $trigger.value?.focus();
     }
 });
 </script>

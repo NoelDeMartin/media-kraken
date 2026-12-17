@@ -1,6 +1,6 @@
 <template>
     <div
-        ref="wrapper"
+        ref="$wrapperRef"
         class="group relative isolate"
         :style="{
             '--item-height': sizes ? `${sizes.itemHeight}px` : '0px',
@@ -52,7 +52,7 @@
                         {{ label }}
                     </h2>
                     <span
-                        ref="labelMeasurement"
+                        ref="$labelMeasurementRef"
                         aria-hidden="true"
                         class="pointer-events-none absolute text-sm opacity-0"
                     >
@@ -90,8 +90,8 @@ const { sections, startOpen, selectedIndex } = defineProps<{
 const labelId = `nav-menu-label-${uuid()}`;
 const open = ref(startOpen ?? false);
 const animate = ref(false);
-const $wrapper = useTemplateRef('wrapper');
-const $labelMeasurement = useTemplateRef('labelMeasurement');
+const $wrapper = useTemplateRef('$wrapperRef');
+const $labelMeasurement = useTemplateRef('$labelMeasurementRef');
 const sizes = ref<{ itemHeight: number; wrapperWidth: number } | null>(null);
 const activeSectionIndex = computed(
     () =>

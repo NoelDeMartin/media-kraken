@@ -109,9 +109,9 @@ defineEmits<{
     blur: [];
 }>();
 
-const $comboboxRef = useTemplateRef('$comboboxRef');
+const $combobox = useTemplateRef('$comboboxRef');
 
 defineExpose({
-    focus: () => $comboboxRef.value?.focus(),
+    focus: () => $combobox.value?.focus(),
 });
 </script>

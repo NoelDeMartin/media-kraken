@@ -3,7 +3,7 @@
         <div v-if="!creditsReady" class="py-12">
             <i-svg-spinners-3-dots-scale-middle class="text-primary h-8 w-full" />
         </div>
-        <Form v-else ref="form" :form @submit="submit">
+        <Form v-else ref="$formRef" :form @submit="submit">
             <div class="space-y-4">
                 <Select
                     name="watchingStatus"
@@ -117,7 +117,7 @@ const { filters, movies } = defineProps<{
 defineEmits<{ close: [Result] }>();
 
 const { close } = useModal<Result>();
-const $form = useTemplateRef('form');
+const $form = useTemplateRef('$formRef');
 const initialMoviesWithoutCredits = movies.filter((movie) => !movie.credits.value);
 const creditsReady = ref(initialMoviesWithoutCredits.length === 0);
 const statusOptions = ['all', 'watched', 'dropped', 'pending'] as const satisfies ('all' | MovieWatchingStatus)[];

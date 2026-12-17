@@ -56,7 +56,7 @@
                         <span class="sr-only">{{ $t('shows.advancedFilters.button') }}</span>
                     </Button>
                     <FluidSearch
-                        ref="quickFilter"
+                        ref="$quickFilterRef"
                         v-model="quickFilter"
                         :placeholder="$t('shows.quickFilter')"
                         :label="$t('shows.quickFilterTitle')"
@@ -68,7 +68,7 @@
                 </div>
             </template>
         </SectionTitle>
-        <div ref="quickFilterRow" class="mx-auto mt-2 w-full empty:hidden" :class="headerWidthClass" />
+        <div ref="$quickFilterRowRef" class="mx-auto mt-2 w-full empty:hidden" :class="headerWidthClass" />
         <div v-if="loading && allShows.length === 0" class="flex items-center justify-center py-16">
             <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
         </div>
@@ -150,8 +150,8 @@ import {
 } from '@/lib/shows';
 import Show from '@/models/Show';
 
-const $quickFilter = useTemplateRef('quickFilter');
-const $quickFilterRow = useTemplateRef('quickFilterRow');
+const $quickFilter = useTemplateRef('$quickFilterRef');
+const $quickFilterRow = useTemplateRef('$quickFilterRowRef');
 const { models: allShows, loading } = useModels(Show);
 const {
     quickFilter,

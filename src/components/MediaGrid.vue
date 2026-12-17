@@ -1,6 +1,6 @@
 <template>
     <TransitionGroup
-        ref="grid"
+        ref="$gridRef"
         tag="div"
         :move-class="animationsEnabled ? 'transition-transform duration-300 ease-out' : undefined"
         :css="false"
@@ -35,7 +35,7 @@ const {
     animate?: boolean;
 }>();
 
-const $grid = useTemplateRef<{ $el: HTMLElement }>('grid');
+const $grid = useTemplateRef<{ $el: HTMLElement }>('$gridRef');
 const renderedClasses = computed(() => classes('relative', MEDIA_GRID_CLASSES, rootClass));
 const { animationsEnabled } = useGridAnimations(() => animate);
 const { columns } = useGridColumns(() => $grid.value?.$el);
