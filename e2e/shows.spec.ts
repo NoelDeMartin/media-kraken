@@ -12,7 +12,7 @@ test('Add shows from search', async ({ page }) => {
     await press(page, 'Breaking Bad');
     await comboboxSelect(page, 'Status', 'Watching');
     await press(page, 'Add to collection');
-    await see(page, 'Breaking Bad has been added to your collection!');
+    await see(page, 'Added Breaking Bad to your collection.');
     await press(page, 'Breaking Bad');
     await see(page, 'Watching (7 new episodes)');
 });
@@ -109,7 +109,7 @@ test('Delete shows', async ({ page }) => {
     await press(page, 'Open actions menu');
     await press(page, 'Delete');
     await press(page, 'Delete', { role: 'button' });
-    await see(page, 'The Wire has been deleted.');
+    await see(page, 'Deleted The Wire.');
     await see(page, 'Shows (0)');
 });
 
@@ -126,7 +126,7 @@ test('Batch edit episodes status', async ({ page }) => {
     await expect(page.getByRole('button', { name: 'Clear watched' })).toBeDisabled();
 
     await press(page, 'Mark as watched');
-    await see(page, '3 episodes have been marked as watched.');
+    await see(page, 'Marked 3 episodes as watched.');
     await see(page, '3/7 episodes watched');
 
     await page.getByRole('checkbox', { name: 'Select all episodes in Season 1' }).click();
@@ -137,6 +137,6 @@ test('Batch edit episodes status', async ({ page }) => {
     await see(page, 'Are you sure you want to clear the watch history of 3 episodes? This action cannot be undone.');
     await page.getByRole('dialog').getByRole('button', { name: 'Clear' }).click();
 
-    await see(page, 'Watch history cleared for 3 episodes.');
+    await see(page, 'Cleared watch history for 3 episodes.');
     await see(page, '0/7 episodes watched');
 });

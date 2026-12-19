@@ -23,7 +23,7 @@
         :class="renderedButtonClass"
         :disabled="loading"
         :title="$t('movies.watch')"
-        @click="run(movie.updateWatchingStatus('watched'))"
+        @click="run(markWatched)"
     >
         <i-app-bookmark class="size-12 text-blue-200 group-focus-within:text-green-200 group-hover:text-green-200" />
         <i-mdi-clock-outline
@@ -37,13 +37,13 @@
 </template>
 
 <script setup lang="ts">
-import { classes, useLoading } from '@aerogel/core';
+import { classes, translate, UI, useLoading } from '@aerogel/core';
 import { computed } from 'vue';
 import type { HTMLAttributes } from 'vue';
 
 import type Movie from '@/models/Movie';
 
-const { class: className = '' } = defineProps<{ movie: Movie; class?: HTMLAttributes['class'] }>();
+const { movie, class: className = '' } = defineProps<{ movie: Movie; class?: HTMLAttributes['class'] }>();
 const { loading, run } = useLoading({ min: 0 });
 const renderedSpanClass = computed(() => classes('relative drop-shadow-sm pointer-events-none', className));
 const renderedButtonClass = computed(() =>
@@ -52,4 +52,10 @@ const renderedButtonClass = computed(() =>
         className,
     ),
 );
+
+async function markWatched() {
+    await movie.updateWatchingStatus('watched');
+
+    UI.toast(translate('movies.markedAsWatched', { movie: movie.title }));
+}
 </script>

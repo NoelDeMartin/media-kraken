@@ -121,6 +121,10 @@ async function updateWatchingStatus(status: MovieWatchingStatus) {
     }
 
     await movie.updateWatchingStatus(status);
+
+    if (status === 'watched') {
+        UI.toast(translate('movies.markedAsWatched', { movie: movie.title }));
+    }
 }
 
 async function rewatch() {

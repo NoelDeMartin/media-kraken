@@ -7,5 +7,5 @@ export async function seedShow(page: Page): Promise<void> {
     await press(page, 'Breaking Bad');
     await comboboxSelect(page, 'Status', 'Watching');
     await press(page, 'Add to collection');
-    await see(page, 'Breaking Bad has been added to your collection!');
+    await see(page, 'Added Breaking Bad to your collection.');
 }

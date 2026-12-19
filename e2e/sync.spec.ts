@@ -87,7 +87,7 @@ test('Delete movies', async ({ page }) => {
     await press(page, 'Open actions menu');
     await press(page, 'Delete');
     await press(page, 'Delete', { role: 'button' });
-    await see(page, 'The Matrix has been deleted.');
+    await see(page, 'Deleted The Matrix.');
     await waitSync(page);
 
     expect(deleteDocument.all).toHaveLength(0);

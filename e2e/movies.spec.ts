@@ -11,7 +11,7 @@ test('Add movies from search', async ({ page }) => {
     await input(page, 'Search movies and shows').fill('matrix');
     await press(page, 'The Matrix');
     await press(page, 'Watch later');
-    await see(page, 'The Matrix has been added to your collection!');
+    await see(page, 'Added The Matrix to your collection.');
 });
 
 test('Add watched movies from search', async ({ page }) => {
@@ -19,13 +19,14 @@ test('Add watched movies from search', async ({ page }) => {
     await input(page, 'Search movies and shows').fill('matrix');
     await press(page, 'The Matrix');
     await press(page, 'Watched');
-    await see(page, 'The Matrix has been added to your collection!');
+    await see(page, 'Added The Matrix to your collection.');
     await see(page, 'The Matrix (Watched)');
 });
 
 test('Mark movies as watched from collection', async ({ page }) => {
     await createModel(page, 'Movie', { title: 'The Matrix' });
     await press(page, 'Mark The Matrix as watched');
+    await see(page, 'Marked The Matrix as watched.');
     await see(page, 'The Matrix (Watched)');
 });
 
@@ -34,6 +35,7 @@ test('Mark movies as watched from details page', async ({ page }) => {
     await press(page, 'The Matrix');
     await press(page, 'Open actions menu');
     await press(page, 'Mark as watched');
+    await see(page, 'Marked The Matrix as watched.');
     await see(page, 'Watched');
 });
 
@@ -134,7 +136,7 @@ test('Delete movies', async ({ page }) => {
     await press(page, 'Open actions menu');
     await press(page, 'Delete');
     await press(page, 'Delete', { role: 'button' });
-    await see(page, 'Inception has been deleted.');
+    await see(page, 'Deleted Inception.');
     await see(page, 'Movies (0)');
 });
 
@@ -155,7 +157,7 @@ test('Bulk change movie status', async ({ page }) => {
     await see(page, 'This will reset the watch history of 1 movie.');
     await page.getByRole('dialog').getByRole('button', { name: 'Change status' }).click();
 
-    await see(page, '1 movie has been updated.');
+    await see(page, 'Updated 1 movie.');
     await see(page, '0 selected');
     await press(page, 'View as grid');
     await see(page, 'The Matrix (Pending)');
@@ -175,6 +177,6 @@ test('Bulk delete movies', async ({ page }) => {
     await see(page, 'Are you sure that you want to delete 2 movies? This action cannot be undone.');
     await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
 
-    await see(page, '2 movies have been deleted.');
+    await see(page, 'Deleted 2 movies.');
     await see(page, 'Movies (0)');
 });

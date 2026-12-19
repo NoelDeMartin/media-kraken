@@ -253,7 +253,7 @@ test('Share lists', async ({ page }) => {
     await press(page, 'Open actions menu');
     await press(page, 'Delete');
     await press(page, 'Delete', { role: 'button' });
-    await see(page, 'Favorites has been deleted.');
+    await see(page, 'Deleted Favorites.');
 
     expect(await publicTypeIndex()).not.toContain(listUrl);
 });
