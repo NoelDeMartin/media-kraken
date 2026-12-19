@@ -576,7 +576,7 @@ localFirst:
     setup:
         ongoing:
             title: 'Syncing your collection'
-            info: "I am syncing your movies, shows and lists. You'll be able to continue once everything is in place."
+            info: "I am syncing your movies, shows, and lists. You'll be able to continue once everything is in place."
     conflicts:
         movie:
             deletedRemotely: 'The movie *{name}* was deleted on another device, but it has changes on this device that have not been synchronized yet. Do you want to delete it, or restore it with your changes?'
