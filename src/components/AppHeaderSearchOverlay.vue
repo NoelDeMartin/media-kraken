@@ -12,7 +12,10 @@
         />
         <div class="sr-only" aria-live="polite" aria-atomic="true">
             <template v-if="trimmedQuery.length > 0">
-                <span v-if="loading">
+                <span v-if="!$browser.online">
+                    {{ $t('app.search.offline') }}
+                </span>
+                <span v-else-if="loading">
                     {{ $t('app.search.loading') }}
                 </span>
                 <span v-else-if="results.length > 0">

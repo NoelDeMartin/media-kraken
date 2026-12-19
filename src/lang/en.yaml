@@ -20,6 +20,7 @@ app:
         label: 'Search movies and shows'
         placeholder: 'Search movies and shows...'
         loading: 'Searching...'
+        offline: "You're offline. Connect to the internet to search for movies and shows."
         noResults: 'No results found'
         resultsCount: '{count} results found'
         movie: 'Movie'
@@ -292,6 +293,7 @@ media:
     identify:
         title: 'Identify source'
         searchPlaceholder: 'Search movies or shows...'
+        offline: "You're offline. Connect to the internet to identify this movie or show."
         noResults: 'No movies or shows found.'
         update: 'Update'
         updateA11y: 'Identify with {name}'

@@ -1,4 +1,4 @@
-import { Errors } from '@aerogel/core';
+import { Browser, Errors } from '@aerogel/core';
 import { debounce, fail } from '@noeldemartin/utils';
 import { computed, ref, shallowRef, toRaw, watch } from 'vue';
 import type { RouteLocationRaw } from 'vue-router';
@@ -29,9 +29,13 @@ export function useMediaSearch(options: { initialQuery?: string } = {}) {
     const loading = ref(false);
     const results = shallowRef<SearchResult[]>([]);
     const tmdbResults = new WeakMap<SearchResult, TMDBSearchResult>();
-    const updateSearch = debounce(async () => {
+    const updateSearch = debounce(async (searchQuery: string, isCurrent: () => boolean) => {
         try {
-            const queriedResults = await TMDB.search(trimmedQuery.value);
+            const queriedResults = await TMDB.search(searchQuery);
+
+            if (!isCurrent()) {
+                return;
+            }
 
             results.value = queriedResults.map((tmdb) => {
                 const model =
@@ -44,11 +48,17 @@ export function useMediaSearch(options: { initialQuery?: string } = {}) {
                 return model;
             });
         } catch (error) {
+            if (!isCurrent()) {
+                return;
+            }
+
             results.value = [];
 
             void Errors.report(error);
         } finally {
-            loading.value = false;
+            if (isCurrent()) {
+                loading.value = false;
+            }
         }
     }, 350);
 
@@ -57,22 +67,23 @@ export function useMediaSearch(options: { initialQuery?: string } = {}) {
     }
 
     watch(
-        trimmedQuery,
-        (newQuery, oldQuery) => {
-            if (newQuery === oldQuery) {
-                return;
-            }
-
-            if (newQuery.length === 0) {
-                updateSearch.cancel();
+        [trimmedQuery, () => Browser.online ?? false],
+        ([newQuery, online], _, onCleanup) => {
+            if (!online || newQuery.length === 0) {
                 results.value = [];
                 loading.value = false;
 
                 return;
             }
 
+            let active = true;
+            onCleanup(() => {
+                active = false;
+                updateSearch.cancel();
+            });
+
             loading.value = true;
-            updateSearch();
+            updateSearch(newQuery, () => active && online);
         },
         { immediate: true },
     );

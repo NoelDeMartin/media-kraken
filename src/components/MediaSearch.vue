@@ -42,7 +42,7 @@
                 v-else-if="results.length === 0"
                 class="relative cursor-default px-4 py-3 text-center text-sm text-gray-500 select-none dark:text-gray-400"
             >
-                {{ $t('app.search.noResults') }}
+                {{ $t($browser.online ? 'app.search.noResults' : 'app.search.offline') }}
             </HeadlessComboboxEmpty>
             <HeadlessComboboxGroup v-else>
                 <HeadlessComboboxOption v-for="result of results" :key="result.media.url" :value="result" as-child>

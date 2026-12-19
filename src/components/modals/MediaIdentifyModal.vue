@@ -21,7 +21,7 @@
             <span class="sr-only">{{ $t('app.search.loading') }}</span>
         </div>
         <p v-else-if="results.length === 0" class="py-12 text-center text-sm text-gray-500 dark:text-gray-400">
-            {{ $t('media.identify.noResults') }}
+            {{ $t($browser.online ? 'media.identify.noResults' : 'media.identify.offline') }}
         </p>
         <ul v-else class="mt-2 divide-y divide-gray-100 dark:divide-white/10">
             <li v-for="result of results" :key="result.url" class="flex items-center gap-4 py-3">
