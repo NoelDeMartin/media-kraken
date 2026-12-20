@@ -1,4 +1,6 @@
-import { Service } from '@aerogel/core';
+import { AutoLinking, Service } from '@aerogel/core';
+import type { AutoLinkingHandler } from '@aerogel/core';
+import { Router } from '@aerogel/plugin-routing';
 import { getTrackedModels, loadTrackedModels } from '@aerogel/reactivity';
 import { facade } from '@noeldemartin/utils';
 import type { ModelConstructor } from 'soukai-bis';
@@ -18,11 +20,28 @@ export class ListsService extends Service {
     protected override async boot(): Promise<void> {
         this.watchMediaModel(Movie);
         this.watchMediaModel(Show);
+        AutoLinking.registerResolver('lists', (url) => this.captureViewerLink(url));
     }
 
     private watchMediaModel(mediaClass: ModelConstructor<Media>): void {
         mediaClass.on('updated', ({ model: media }) => this.updateInLists(media));
         mediaClass.on('deleted', ({ model: media }) => this.removeFromLists(media));
+    }
+
+    private captureViewerLink(url: string): AutoLinkingHandler | null {
+        const route = Router.resolveAppRoute(url);
+
+        if (route?.name !== 'lists.show') {
+            return null;
+        }
+
+        return async () => {
+            await Router.push({
+                path: route.path,
+                query: { ...route.query, sharing: Router.currentRoute.value?.query.sharing },
+                hash: route.hash,
+            });
+        };
     }
 
     private async updateInLists(media: Media): Promise<void> {
