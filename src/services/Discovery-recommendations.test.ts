@@ -2,7 +2,7 @@ import { Cache, Events } from '@aerogel/core';
 import { SolidFake } from '@aerogel/plugin-solid';
 import { DAY_MILLISECONDS, isInstanceOf } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
-import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import type { FollowingListEntry } from '@/lib/recommendations';
 import {
@@ -24,11 +24,6 @@ import Discovery from '@/services/Discovery';
 import TMDB, { type TMDBMovieResult, type TMDBShowResult } from '@/services/TMDB';
 
 describe('Discover Recommendations', () => {
-    beforeEach(async () => {
-        vi.restoreAllMocks();
-        await Cache.clear();
-    });
-
     it('enforces eligibility thresholds for watch-history buckets', () => {
         // Arrange - Low history
         const fewMovies = Array.from({ length: 4 }, (_, index) =>
