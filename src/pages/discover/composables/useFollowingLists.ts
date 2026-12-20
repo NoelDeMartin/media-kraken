@@ -1,4 +1,4 @@
-import { Errors } from '@aerogel/core';
+import { Errors, EventListenerPriorities, useEvent } from '@aerogel/core';
 import { Solid, userDisplayName } from '@aerogel/plugin-solid';
 import type { SolidUserProfile } from '@noeldemartin/solid-utils';
 import { isDevelopment } from '@noeldemartin/utils';
@@ -121,6 +121,10 @@ function createFollowingListsState(): FollowingListsState {
         },
         { immediate: true },
     );
+
+    useEvent('clear-cache', { priority: EventListenerPriorities.Low }, () => {
+        void syncFollowingLists(true);
+    });
 
     return {
         followingLists,
