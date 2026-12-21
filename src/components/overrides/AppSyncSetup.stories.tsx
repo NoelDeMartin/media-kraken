@@ -103,19 +103,18 @@ const meta: Meta<StoryArgs> = {
     beforeEach: ({ args }) => {
         const session = SolidFake.fakeSession(profile);
 
-        SolidFake.setState({
-            loginOngoing: args.state === 'reconnecting',
-            session: args.state === 'disconnected' ? null : session,
-            previousSession:
-                args.state === 'disconnected'
-                    ? {
-                          profile,
-                          loginUrl: profile.webId,
-                          authenticator: 'inrupt',
-                          error: null,
-                      }
-                    : null,
-        });
+        if (args.state === 'disconnected') {
+            SolidFake.fakeState({
+                status: 'disconnected',
+                reason: 'login-required',
+                user: profile,
+                error: null,
+            });
+        } else {
+            SolidFake.fakeState({ status: 'connected', user: profile, session });
+        }
+
+        SolidFake.setState({ loginOngoing: args.state === 'reconnecting' });
 
         LocalFirstFake.setState({
             ...STATE_PRESETS[args.state],

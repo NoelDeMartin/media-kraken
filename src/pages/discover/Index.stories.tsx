@@ -35,10 +35,7 @@ const meta: Meta<StoryArgs> = {
         ];
         const followees = ref<string[]>(args.following ? initialFollowees.map((person) => person.webId) : []);
 
-        SolidFake.setState({
-            session: SolidFake.fakeSession(alice),
-            previousSession: { profile: alice, loginUrl: alice.webId, authenticator: 'inrupt', error: null },
-        });
+        SolidFake.fakeState({ status: 'connected', user: alice, session: SolidFake.fakeSession(alice) });
 
         const discovery = Discovery.requireInstance();
 

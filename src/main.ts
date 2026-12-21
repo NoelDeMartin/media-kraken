@@ -1,5 +1,6 @@
-import { bootstrap } from '@aerogel/core';
+import { App as AppService, appNamespace, bootstrap } from '@aerogel/core';
 import i18n from '@aerogel/plugin-i18n';
+import { Storage } from '@noeldemartin/utils';
 
 import '@/assets/css/main.css';
 import components from '@/components/overrides';
@@ -16,4 +17,11 @@ export default await bootstrap(App, {
     services,
     components,
     plugins: [i18n(), routing(), solid(), localFirst()],
+    resolvePreviousVersion() {
+        if (AppService.lastVersion) {
+            return AppService.lastVersion;
+        }
+
+        return Storage.has(`${appNamespace()}:solid`) ? '0.2.0-beta.2' : null;
+    },
 });

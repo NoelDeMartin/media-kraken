@@ -21,7 +21,7 @@ export const Default: Story = {
 
 export const WelcomeGuest: Story = {
     beforeEach: () => {
-        SolidFake.setState({ session: null, previousSession: null });
+        SolidFake.fakeState({ status: 'loggedOut', error: null });
     },
     render: () => <PageStory route={{ name: 'home' }} empty />,
 };
@@ -30,10 +30,7 @@ export const WelcomeLoggedIn: Story = {
     beforeEach: () => {
         const alice = SolidFake.fakeProfile('Alice');
 
-        SolidFake.setState({
-            session: SolidFake.fakeSession(alice),
-            previousSession: { profile: alice, loginUrl: alice.webId, authenticator: 'inrupt', error: null },
-        });
+        SolidFake.fakeState({ status: 'connected', user: alice, session: SolidFake.fakeSession(alice) });
     },
     render: () => <PageStory route={{ name: 'home' }} empty />,
 };

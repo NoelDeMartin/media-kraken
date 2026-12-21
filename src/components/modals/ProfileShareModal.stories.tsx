@@ -14,10 +14,7 @@ const meta: Meta = {
     tags: ['!autodocs'],
     parameters: modalStoryParameters,
     beforeEach: () => {
-        SolidFake.setState({
-            session: SolidFake.fakeSession(alice),
-            previousSession: null,
-        });
+        SolidFake.fakeState({ status: 'connected', user: alice, session: SolidFake.fakeSession(alice) });
     },
     render: () => <ModalStory component={ProfileShareModal} />,
 };

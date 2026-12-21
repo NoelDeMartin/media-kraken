@@ -52,12 +52,18 @@ const meta: Meta<StoryArgs> = {
         setup() {
             const profile = SolidFake.fakeProfile();
 
-            SolidFake.setState({
-                previousSession:
-                    args.state === 'guest'
-                        ? null
-                        : { profile, loginUrl: profile.webId, authenticator: 'inrupt', error: null },
-            });
+            if (args.state === 'guest') {
+                SolidFake.fakeState({ status: 'loggedOut', error: null });
+            } else if (args.state === 'disconnected') {
+                SolidFake.fakeState({
+                    status: 'disconnected',
+                    reason: 'login-required',
+                    user: profile,
+                    error: null,
+                });
+            } else {
+                SolidFake.fakeState({ status: 'connected', user: profile, session: SolidFake.fakeSession(profile) });
+            }
 
             const lists = useSeededModels(List, {
                 documents,

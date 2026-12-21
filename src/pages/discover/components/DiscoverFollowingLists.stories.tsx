@@ -32,10 +32,7 @@ const meta: Meta<StoryArgs> = {
         const followeeWebIds = ref(args.state.startsWith('noFollowing') ? [] : followees.map((person) => person.webId));
         const discovery = Discovery.requireInstance();
 
-        SolidFake.setState({
-            session: SolidFake.fakeSession(alice),
-            previousSession: { profile: alice, loginUrl: alice.webId, authenticator: 'inrupt', error: null },
-        });
+        SolidFake.fakeState({ status: 'connected', user: alice, session: SolidFake.fakeSession(alice) });
 
         mocked(useFollowing).mockReturnValue({
             followees: computed(() => followeeWebIds.value),

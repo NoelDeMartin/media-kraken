@@ -57,10 +57,7 @@ const meta: Meta<StoryArgs> = {
         const allProfiles = [...initialFollowees, ...new Set([...friends, diana])];
         const followees = ref<string[]>(args.state === 'empty' ? [] : initialFollowees.map((person) => person.webId));
 
-        SolidFake.setState({
-            session: SolidFake.fakeSession(alice),
-            previousSession: null,
-        });
+        SolidFake.fakeState({ status: 'connected', user: alice, session: SolidFake.fakeSession(alice) });
 
         const discovery = Discovery.requireInstance();
         const solid = Solid.requireInstance();

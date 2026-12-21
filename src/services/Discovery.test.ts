@@ -15,16 +15,16 @@ describe('Discovery', () => {
     const mediaAbout = [...Movie.getRDFClasses(), ...Show.getRDFClasses()];
 
     beforeEach(() => {
-        SolidFake.setState({
-            session: SolidFake.fakeSession({ ...alice, knows: [bob.webId, charlie.webId, alice.webId] }),
-        });
+        const user = { ...alice, knows: [bob.webId, charlie.webId, alice.webId] };
+
+        SolidFake.fakeState({ status: 'connected', user, session: SolidFake.fakeSession(user) });
         SolidFake.rememberProfile(bob);
         SolidFake.rememberProfile(charlie);
     });
 
     it('allows follow and unfollow actions when logged out', async () => {
         // Arrange
-        SolidFake.setState({ session: null });
+        SolidFake.fakeState({ status: 'loggedOut', error: null });
 
         // Act - Follow
         const followAction = await Discovery.follow(bob.webId);

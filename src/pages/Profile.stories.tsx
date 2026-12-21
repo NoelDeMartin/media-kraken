@@ -41,10 +41,11 @@ const meta: Meta<StoryArgs> = {
     beforeEach: ({ args }) => {
         const followees = ref<string[]>([]);
 
-        SolidFake.setState({
-            session: args.state === 'guest' ? null : SolidFake.fakeSession(alice),
-            previousSession: null,
-        });
+        if (args.state === 'guest') {
+            SolidFake.fakeState({ status: 'loggedOut', error: null });
+        } else {
+            SolidFake.fakeState({ status: 'connected', user: alice, session: SolidFake.fakeSession(alice) });
+        }
         SolidFake.rememberProfile(bob);
 
         const discovery = Discovery.requireInstance();
