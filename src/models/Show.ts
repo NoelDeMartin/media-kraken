@@ -1,9 +1,10 @@
 import { parseDate, stringToSlug } from '@noeldemartin/utils';
-import { emitModelInstanceEvent, isLocalUrl } from 'soukai-bis';
+import { emitModelInstanceEvent } from 'soukai-bis';
 import type { BelongsToManyRelation } from 'soukai-bis';
 import type { RouteLocationRaw } from 'vue-router';
 
 import { findExternalId } from '@/lib/domains';
+import { remoteMediaUrl, showRoute } from '@/lib/routes';
 import { parseTmdbId, tmdbPosterUrl, tmdbShowUrl } from '@/lib/tmdb';
 import type { TMDBImageSize } from '@/lib/tmdb';
 import type Person from '@/models/Person';
@@ -95,11 +96,7 @@ export default class Show extends Model {
     }
 
     public get route(): RouteLocationRaw {
-        return {
-            name: 'shows.show',
-            params: { show: this.slug },
-            query: this.url && !isLocalUrl(this.url) ? { url: this.url } : undefined,
-        };
+        return showRoute(this.slug, remoteMediaUrl(this.url));
     }
 
     public async loadAllRelationsIfUnloaded(): Promise<void> {

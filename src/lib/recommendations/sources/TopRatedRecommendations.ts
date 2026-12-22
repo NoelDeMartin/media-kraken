@@ -3,7 +3,7 @@ import IconTrophy from '~icons/ph/trophy-fill';
 
 import TMDB from '@/services/TMDB';
 
-import { cachedTMDB, fromTMDBMovie, fromTMDBShow } from '../helpers';
+import { fromTMDBMovie, fromTMDBShow } from '../helpers';
 import RecommendationSource from '../RecommendationSource';
 import type { Recommendation, RecommendationBadge, RecommendationContext } from '../types';
 
@@ -27,12 +27,12 @@ export default class TopRatedRecommendations extends RecommendationSource {
         };
 
         if (context.mediaType === 'movie') {
-            const movies = await cachedTMDB('tmdb:movie/top_rated', () => TMDB.getTopRatedMovies());
+            const movies = await TMDB.getTopRatedMovies();
 
             return movies.map((movie) => fromTMDBMovie(movie, badge, context));
         }
 
-        const shows = await cachedTMDB('tmdb:tv/top_rated', () => TMDB.getTopRatedShows());
+        const shows = await TMDB.getTopRatedShows();
 
         return shows.map((show) => fromTMDBShow(show, badge, context));
     }

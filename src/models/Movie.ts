@@ -1,10 +1,10 @@
 import { arraySorted, parseDate, stringToSlug } from '@noeldemartin/utils';
-import { isLocalUrl } from 'soukai-bis';
 import type { BelongsToManyRelation } from 'soukai-bis';
 import type { RouteLocationRaw } from 'vue-router';
 
 import { findExternalId } from '@/lib/domains';
 import { isoDurationToMinutes } from '@/lib/durations';
+import { movieRoute, remoteMediaUrl } from '@/lib/routes';
 import { parseTmdbId, tmdbMovieUrl, tmdbPosterUrl } from '@/lib/tmdb';
 import type { TMDBImageSize } from '@/lib/tmdb';
 import type Person from '@/models/Person';
@@ -83,11 +83,7 @@ export default class Movie extends Model {
     }
 
     public get route(): RouteLocationRaw {
-        return {
-            name: 'movies.show',
-            params: { movie: this.slug },
-            query: this.url && !isLocalUrl(this.url) ? { url: this.url } : undefined,
-        };
+        return movieRoute(this.slug, remoteMediaUrl(this.url));
     }
 
     public setWatchingStatus(status: MovieWatchingStatus, date?: Date): void {

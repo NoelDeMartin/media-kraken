@@ -6,7 +6,7 @@ import { tmdbGenreId } from '@/lib/genres';
 import { TMDB_GENRES } from '@/lib/tmdb';
 import TMDB from '@/services/TMDB';
 
-import { cachedTMDB, fromTMDBMovie, fromTMDBShow, hasEnoughHistory, resolveSettledLists } from '../helpers';
+import { fromTMDBMovie, fromTMDBShow, hasEnoughHistory, resolveSettledLists } from '../helpers';
 import RecommendationSource from '../RecommendationSource';
 import type { Recommendation, RecommendationBadge, RecommendationContext, RecommendationMediaType } from '../types';
 
@@ -37,24 +37,20 @@ export default class GenreRecommendations extends RecommendationSource {
                 };
 
                 if (context.mediaType === 'movie') {
-                    const movies = await cachedTMDB(`tmdb:discover/movie:${discoverGenreId}`, () =>
-                        TMDB.discoverMovies({
-                            with_genres: String(discoverGenreId),
-                            sort_by: 'popularity.desc',
-                            'vote_count.gte': 100,
-                        }),
-                    );
+                    const movies = await TMDB.discoverMovies({
+                        with_genres: String(discoverGenreId),
+                        sort_by: 'popularity.desc',
+                        'vote_count.gte': 100,
+                    });
 
                     return movies.map((movie) => fromTMDBMovie(movie, badge, context));
                 }
 
-                const shows = await cachedTMDB(`tmdb:discover/tv:${discoverGenreId}`, () =>
-                    TMDB.discoverShows({
-                        with_genres: String(discoverGenreId),
-                        sort_by: 'popularity.desc',
-                        'vote_count.gte': 50,
-                    }),
-                );
+                const shows = await TMDB.discoverShows({
+                    with_genres: String(discoverGenreId),
+                    sort_by: 'popularity.desc',
+                    'vote_count.gte': 50,
+                });
 
                 return shows.map((show) => fromTMDBShow(show, badge, context));
             }),

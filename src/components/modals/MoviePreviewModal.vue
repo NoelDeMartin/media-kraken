@@ -46,6 +46,7 @@ import { computed, onMounted, ref, shallowRef } from 'vue';
 
 import { sortExternalUrls } from '@/lib/domains';
 import { imdbUrl } from '@/lib/imdb';
+import { isMediaPreview, type MediaPreview } from '@/lib/previews';
 import { tmdbMovieUrl } from '@/lib/tmdb';
 import { wikidataUrl } from '@/lib/wikidata';
 import Movie from '@/models/Movie';
@@ -54,12 +55,20 @@ import Catalog from '@/services/Catalog';
 import type { TMDBMovie, TMDBMovieWithStaff } from '@/services/TMDB';
 import TMDB from '@/services/TMDB';
 
-const { movie } = defineProps<{ movie: TMDBMovie | Movie }>();
+interface MovieDisplay {
+    title: string;
+    posterUrl?: string;
+    releaseYear: number | null;
+    description?: string;
+}
+
+const { movie } = defineProps<{ movie: TMDBMovie | Movie | MediaPreview }>();
 const { close } = useModal();
-const tmdbId = isInstanceOf(movie, Movie) ? required(movie.tmdbId) : movie.id;
+const tmdbId = getTmdbId();
+const needsDetails = isInstanceOf(movie, Movie) || isMediaPreview(movie);
 const details = shallowRef<TMDBMovieWithStaff | null>(null);
 const detailsFailed = ref(false);
-const loadingDetails = computed(() => !details.value && !detailsFailed.value && isInstanceOf(movie, Movie));
+const loadingDetails = computed(() => !details.value && !detailsFailed.value && needsDetails);
 const externalUrls = computed(() =>
     sortExternalUrls(
         arrayFilter([
@@ -69,11 +78,29 @@ const externalUrls = computed(() =>
         ]),
     ),
 );
-const model = computed(() => {
-    const tmdbMovie = details.value ?? (isInstanceOf(movie, Movie) ? null : movie);
+const model = computed<MovieDisplay>(() => {
+    if (details.value) {
+        return Movie.fromTMDB(details.value, { posterSize: 'large' });
+    }
 
-    return tmdbMovie ? Movie.fromTMDB(tmdbMovie, { posterSize: 'large' }) : (movie as Movie);
+    if (isInstanceOf(movie, Movie)) {
+        return movie;
+    }
+
+    if (isMediaPreview(movie)) {
+        return { ...movie, description: movie.overview };
+    }
+
+    return Movie.fromTMDB(movie, { posterSize: 'large' });
 });
+
+function getTmdbId(): number {
+    if (isInstanceOf(movie, Movie)) {
+        return required(movie.tmdbId);
+    }
+
+    return isMediaPreview(movie) ? movie.tmdbId : movie.id;
+}
 
 async function saveToCollection(watchingStatus: MovieWatchingStatus) {
     close();

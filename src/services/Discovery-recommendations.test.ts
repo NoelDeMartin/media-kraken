@@ -543,7 +543,7 @@ describe('Discover Recommendations', () => {
         expect(recommendations.map((item) => item.id)).toEqual([canonicalMovieId(999)]);
     });
 
-    it('caches and hydrates recommendations across calls including sources, pendingMedia, and listMedia', async () => {
+    it('caches and hydrates slim recommendations across calls including sources and pending routes', async () => {
         // Arrange
         const pendingMovie = await Movie.create({
             title: 'Pending Film',
@@ -562,7 +562,7 @@ describe('Discover Recommendations', () => {
         const followingList: FollowingListEntry = { owner: SolidFake.fakeProfile('Bob'), list };
         const trendingSpy = vi
             .spyOn(TMDB.requireInstance(), 'getTrendingMovies')
-            .mockResolvedValue([makeTMDBMovie(10, { title: 'Pending Film' })]);
+            .mockResolvedValue([makeTMDBMovie(10, { title: 'Pending Film', overview: 'A pending film.' })]);
         const topRatedSpy = vi.spyOn(TMDB.requireInstance(), 'getTopRatedMovies').mockResolvedValue([]);
 
         // Act - First call computes and caches
@@ -600,13 +600,70 @@ describe('Discover Recommendations', () => {
         const cachedList = fromCache.find((item) => item.id === canonicalMovieId(20));
 
         expect(cachedPending?.badges.map((badge) => badge.source)).toEqual([getSource('trending')]);
-        expect(cachedPending?.tmdbMedia?.id).toBe(10);
-        expect(isInstanceOf(cachedPending?.pendingMedia, Movie)).toBe(true);
-        expect(cachedPending?.pendingMedia?.url).toBe(pendingMovie.url);
+        expect(cachedPending?.overview).toBe('A pending film.');
+        expect(cachedPending?.pendingMedia).toBe(pendingMovie);
+        expect(cachedPending?.pendingRoute).toBeUndefined();
 
         expect(cachedList?.badges.map((badge) => badge.source)).toEqual([getSource('followingLists')]);
-        expect(isInstanceOf(cachedList?.listMedia, Movie)).toBe(true);
-        expect(cachedList?.listMedia?.url).toBe(listMovie.url);
+        expect(cachedList?.identityKeys).toContain(listMovie.url);
+        expect(cachedList?.pendingMedia).toBeUndefined();
+
+        const loadingPending = fromCacheWhileLoading.find((item) => item.id === canonicalMovieId(10));
+
+        expect(loadingPending?.pendingMedia).toBeUndefined();
+        expect(loadingPending?.pendingRoute).toEqual(pendingMovie.route);
+
+        const serializedKeys = (await Cache.get<Record<string, unknown>[]>('discover:recommendations:movie'))?.flatMap(
+            (recommendation) => Object.keys(recommendation),
+        );
+
+        expect(serializedKeys).not.toContain('pendingMedia');
+        expect(serializedKeys).not.toContain('listMedia');
+        expect(serializedKeys).not.toContain('tmdbMedia');
+    });
+
+    it('reconciles cached following lists recommendations using identity keys', async () => {
+        // Arrange
+        const listMovie = await Movie.create({ title: 'Followed List Film' });
+        const list = (await List.create({ name: 'Favorites' })) as ModelWithUrl<List>;
+        const listItem = await list.relatedItems.create({ position: 1, mediaUrl: listMovie.url });
+
+        listItem.relatedMovie.attach(listMovie);
+        await list.save();
+
+        vi.spyOn(TMDB.requireInstance(), 'getTrendingMovies').mockResolvedValue([]);
+        vi.spyOn(TMDB.requireInstance(), 'getTopRatedMovies').mockResolvedValue([]);
+
+        await generateTestRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            followingLists: [{ owner: SolidFake.fakeProfile('Bob'), list }],
+            random: () => 0,
+        });
+
+        const cached = await Discovery.generateRecommendations({
+            mediaType: 'movie',
+            movies: [],
+            shows: [],
+            snapshot: null,
+        });
+
+        // Act - Pending
+        const whenPending = Discovery.reconcileRecommendations(cached, [listMovie], [], 'movie', []);
+
+        // Assert - Pending
+        expect(cached).toHaveLength(1);
+        expect(whenPending[0]?.pendingMedia).toBe(listMovie);
+
+        // Arrange - Watched
+        listMovie.setWatchingStatus('watched');
+
+        // Act - Watched
+        const whenWatched = Discovery.reconcileRecommendations(cached, [listMovie], [], 'movie', []);
+
+        // Assert - Watched
+        expect(whenWatched).toHaveLength(0);
     });
 
     it('returns empty array when snapshot is null and cache is empty', async () => {
@@ -719,8 +776,6 @@ describe('Discover Recommendations', () => {
         expect(await Cache.getEntry('discover:recommendations:movie')).toBeUndefined();
 
         // Act - Second call recomputes instead of serving cached empty array
-        await Cache.delete('tmdb:trending/movie/week');
-
         const populated = await generateTestRecommendations({
             mediaType: 'movie',
             movies: [],

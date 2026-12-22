@@ -42,13 +42,16 @@ export const Ranked: Story = {
 
             return () => {
                 const value = snapshot.value;
-                const watched = value && Array.from({ length: 20 }, () => value.movies.watched).flat();
+                const counts = value && {
+                    ...value.counts,
+                    movies: { ...value.counts.movies, watched: value.counts.movies.watched * 20 },
+                };
 
                 return (
                     value &&
-                    watched && (
+                    counts && (
                         <div class="max-w-4xl">
-                            <StatsRankAndTraits snapshot={{ ...value, movies: { ...value.movies, watched } }} />
+                            <StatsRankAndTraits snapshot={{ ...value, counts }} />
                         </div>
                     )
                 );

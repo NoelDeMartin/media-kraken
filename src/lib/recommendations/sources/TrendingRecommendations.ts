@@ -3,7 +3,7 @@ import IconFire from '~icons/ph/fire-fill';
 
 import TMDB from '@/services/TMDB';
 
-import { cachedTMDB, fromTMDBMovie, fromTMDBShow } from '../helpers';
+import { fromTMDBMovie, fromTMDBShow } from '../helpers';
 import RecommendationSource from '../RecommendationSource';
 import type { Recommendation, RecommendationBadge, RecommendationContext } from '../types';
 
@@ -23,12 +23,12 @@ export default class TrendingRecommendations extends RecommendationSource {
         };
 
         if (context.mediaType === 'movie') {
-            const movies = await cachedTMDB('tmdb:trending/movie/week', () => TMDB.getTrendingMovies('week'));
+            const movies = await TMDB.getTrendingMovies('week');
 
             return movies.map((movie) => fromTMDBMovie(movie, badge, context));
         }
 
-        const shows = await cachedTMDB('tmdb:trending/tv/week', () => TMDB.getTrendingShows('week'));
+        const shows = await TMDB.getTrendingShows('week');
 
         return shows.map((show) => fromTMDBShow(show, badge, context));
     }

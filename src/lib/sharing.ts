@@ -10,6 +10,7 @@ import {
     fetchSolidDocument,
     updateSolidDocument,
 } from '@noeldemartin/solid-utils';
+import { DAY_MILLISECONDS } from '@noeldemartin/utils';
 import { isLocalUrl } from 'soukai-bis';
 import type { ModelWithUrl, TypeIndex, TypeRegistration } from 'soukai-bis';
 
@@ -112,6 +113,8 @@ export function canShareList(list: List): list is ModelWithUrl<List> {
     return Solid.isLoggedIn() && !!list.url && !isLocalUrl(list.url);
 }
 
+export const LIST_VISIBILITY_MAX_AGE = DAY_MILLISECONDS;
+
 export function listVisibilityCacheKey(list: ModelWithUrl<List>): string {
     return `list-visibility:${list.url}`;
 }
@@ -119,7 +122,7 @@ export function listVisibilityCacheKey(list: ModelWithUrl<List>): string {
 export async function fetchListVisibility(list: ModelWithUrl<List>): Promise<ListVisibility> {
     const visibility = await resolveListVisibility(list);
 
-    await Cache.set(listVisibilityCacheKey(list), visibility);
+    await Cache.set(listVisibilityCacheKey(list), visibility, { maxAge: LIST_VISIBILITY_MAX_AGE });
 
     return visibility;
 }
@@ -166,5 +169,5 @@ export async function updateListVisibility(list: ModelWithUrl<List>, visibility:
         await unpublishList(list);
     }
 
-    await Cache.set(listVisibilityCacheKey(list), visibility);
+    await Cache.set(listVisibilityCacheKey(list), visibility, { maxAge: LIST_VISIBILITY_MAX_AGE });
 }

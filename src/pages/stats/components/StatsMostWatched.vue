@@ -31,10 +31,8 @@ import { translate } from '@aerogel/core';
 import { computed, ref } from 'vue';
 
 import { formatCountry, formatGenre, formatLanguage, formatNumber } from '@/lib/formatting';
-import { MediaTypes } from '@/lib/snapshot';
+import { MediaTypes, TOP_ENTRIES_LIMIT } from '@/lib/snapshot';
 import type { StatsSnapshot, MediaType, MediaStatsEntry, ChartEntry } from '@/lib/snapshot';
-
-const TOP_LIMIT = 10;
 
 const { snapshot } = defineProps<{ snapshot: StatsSnapshot }>();
 const mediaFilter = ref<MediaType>('all');
@@ -51,27 +49,27 @@ const mediaFilterOptions = computed(() =>
 const charts = computed(() => [
     {
         title: translate('stats.mostWatched.genres'),
-        entries: labelled(stats.value.genres.slice(0, TOP_LIMIT), formatGenre),
+        entries: labelled(stats.value.genres.slice(0, TOP_ENTRIES_LIMIT), formatGenre),
     },
     {
         title: translate('stats.mostWatched.countries'),
-        entries: labelled(stats.value.countries.slice(0, TOP_LIMIT), formatCountry),
+        entries: labelled(stats.value.countries.slice(0, TOP_ENTRIES_LIMIT), formatCountry),
     },
     {
         title: translate(`stats.mostWatched.makers.${mediaFilter.value}`),
-        entries: labelled(stats.value.makers.slice(0, TOP_LIMIT), (person) => person.name),
+        entries: labelled(stats.value.makers.slice(0, TOP_ENTRIES_LIMIT), (person) => person.name),
     },
     {
         title: translate('stats.mostWatched.actors'),
-        entries: labelled(stats.value.cast.slice(0, TOP_LIMIT), (person) => person.name),
+        entries: labelled(stats.value.cast.slice(0, TOP_ENTRIES_LIMIT), (person) => person.name),
     },
     {
         title: translate('stats.mostWatched.languages'),
-        entries: labelled(stats.value.languages.slice(0, TOP_LIMIT), formatLanguage),
+        entries: labelled(stats.value.languages.slice(0, TOP_ENTRIES_LIMIT), formatLanguage),
     },
     {
         title: translate('stats.mostWatched.decades'),
-        entries: labelled(stats.value.decades.slice(0, TOP_LIMIT), (decade) => `${decade}s`),
+        entries: labelled(stats.value.decades.slice(0, TOP_ENTRIES_LIMIT), (decade) => `${decade}s`),
     },
 ]);
 

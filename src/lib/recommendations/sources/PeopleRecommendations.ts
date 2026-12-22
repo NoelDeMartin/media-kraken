@@ -1,10 +1,10 @@
 import { translate } from '@aerogel/core';
 import IconUser from '~icons/ph/user-fill';
 
+import { TOP_IDENTIFIED_PEOPLE_LIMIT } from '@/lib/snapshot';
 import TMDB from '@/services/TMDB';
 
 import {
-    cachedTMDB,
     deduplicateById,
     fromTMDBMovie,
     fromTMDBShow,
@@ -17,8 +17,8 @@ import type { Recommendation, RecommendationBadge, RecommendationContext } from 
 
 const MIN_MOVIE_PERSON_COUNT = 3;
 const MIN_SHOW_PERSON_COUNT = 2;
-const MAX_MAKERS_PER_QUERY = 2;
-const MAX_ACTORS_PER_QUERY = 2;
+const MAX_MAKERS_PER_QUERY = TOP_IDENTIFIED_PEOPLE_LIMIT;
+const MAX_ACTORS_PER_QUERY = TOP_IDENTIFIED_PEOPLE_LIMIT;
 const MAX_CREDITS_PER_PERSON = 10;
 const MOVIE_VOTE_COUNT_FLOOR = 50;
 const SHOW_VOTE_COUNT_FLOOR = 25;
@@ -136,11 +136,11 @@ export default class PeopleRecommendations extends RecommendationSource {
     }
 
     private fetchPersonMovieCredits(tmdbId: number) {
-        return cachedTMDB(`tmdb:person/${tmdbId}/movie_credits`, () => TMDB.getPersonMovieCredits(tmdbId));
+        return TMDB.getPersonMovieCredits(tmdbId);
     }
 
     private fetchPersonShowCredits(tmdbId: number) {
-        return cachedTMDB(`tmdb:person/${tmdbId}/tv_credits`, () => TMDB.getPersonShowCredits(tmdbId));
+        return TMDB.getPersonShowCredits(tmdbId);
     }
 
     private isSelfAppearance(character?: string | null): boolean {

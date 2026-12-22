@@ -1,11 +1,11 @@
 import type { SolidUserProfile } from '@noeldemartin/solid-utils';
 import type { ModelWithUrl } from 'soukai-bis';
+import type { RouteLocationRaw } from 'vue-router';
 
 import type { StatsSnapshot } from '@/lib/snapshot';
 import type List from '@/models/List';
 import type Movie from '@/models/Movie';
 import type Show from '@/models/Show';
-import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
 
 import type RecommendationSource from './RecommendationSource';
 
@@ -29,9 +29,10 @@ export interface Recommendation {
     posterUrl?: string;
     releaseYear: number | null;
     badges: RecommendationBadge[];
+    overview?: string;
+    identityKeys?: string[];
     pendingMedia?: Movie | Show;
-    tmdbMedia?: TMDBMovie | TMDBShow;
-    listMedia?: Movie | Show;
+    pendingRoute?: RouteLocationRaw;
 }
 
 export interface RecommendationContext {

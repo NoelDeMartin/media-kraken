@@ -29,7 +29,7 @@ import { computed } from 'vue';
 
 import { formatGenre } from '@/lib/formatting';
 import { genreKey, type GenreKey, type KnownGenreName } from '@/lib/genres';
-import { getAllShows, getEpisodesWatched, getStartedShows } from '@/lib/snapshot';
+import { getShowsCount, getStartedShowsCount } from '@/lib/snapshot';
 import type { StatsSnapshot } from '@/lib/snapshot';
 
 const EPISODE_WATCH_POINTS = 1 / 10;
@@ -40,9 +40,7 @@ interface Trait {
 }
 
 const { snapshot } = defineProps<{ snapshot: StatsSnapshot }>();
-const watchPoints = computed(
-    () => snapshot.movies.watched.length + getEpisodesWatched(snapshot) * EPISODE_WATCH_POINTS,
-);
+const watchPoints = computed(() => snapshot.counts.movies.watched + snapshot.episodesWatched * EPISODE_WATCH_POINTS);
 
 const rank = computed(() => {
     const ranks = {
@@ -96,7 +94,7 @@ function getGenreTraits(): Trait[] {
         .map((genre) => {
             const trait = genreKeyTraits.get(genre.key);
 
-            if (trait === 'cartoonist' && prefersAnime()) {
+            if (trait === 'cartoonist' && snapshot.prefersAnime) {
                 return {
                     name: 'animaniac',
                     title: translate('stats.traits.genreTitle', { genre: formatGenre(genreKey('Anime')) }),
@@ -113,18 +111,6 @@ function getGenreTraits(): Trait[] {
             );
         })
         .filter(isTruthy);
-}
-
-function prefersAnime(): boolean {
-    const anime = genreKey('Anime');
-    const animation = genreKey('Animation');
-    const titles = [...snapshot.movies.watched, ...getStartedShows(snapshot)];
-    const animeCount = titles.filter((title) => title.genreKeys.includes(anime)).length;
-    const plainAnimationCount = titles.filter(
-        (title) => title.genreKeys.includes(animation) && !title.genreKeys.includes(anime),
-    ).length;
-
-    return animeCount > plainAnimationCount;
 }
 
 function getVarietyTraits(): Trait[] {
@@ -145,10 +131,9 @@ function getVarietyTraits(): Trait[] {
 }
 
 function getCompletionTraits(): Trait[] {
-    const { movies } = snapshot;
-    const processedCount = movies.watched.length + movies.dropped.length + getStartedShows(snapshot).length;
-    const totalCount =
-        movies.watched.length + movies.dropped.length + movies.pending.length + getAllShows(snapshot).length;
+    const { movies } = snapshot.counts;
+    const processedCount = movies.watched + movies.dropped + getStartedShowsCount(snapshot);
+    const totalCount = movies.watched + movies.dropped + movies.pending + getShowsCount(snapshot);
 
     if (totalCount === 0 || processedCount / totalCount < 0.5) {
         return [{ name: 'hoarder', title: translate('stats.traits.hoarderTitle') }];
@@ -158,7 +143,7 @@ function getCompletionTraits(): Trait[] {
 }
 
 function getMediaTypeTraits(): Trait[] {
-    if (10 * getStartedShows(snapshot).length > snapshot.movies.watched.length) {
+    if (10 * getStartedShowsCount(snapshot) > snapshot.counts.movies.watched) {
         return [{ name: 'seriesJunkie', title: translate('stats.traits.seriesJunkieTitle') }];
     }
 

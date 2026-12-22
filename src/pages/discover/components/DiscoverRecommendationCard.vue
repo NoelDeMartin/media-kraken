@@ -5,8 +5,8 @@
         <MediaImage :url="recommendation.posterUrl" class="rounded-card size-full" />
         <h3>
             <RouterLink
-                v-if="recommendation.pendingMedia"
-                :to="recommendation.pendingMedia.route"
+                v-if="pendingRoute"
+                :to="pendingRoute"
                 :title="recommendation.title"
                 class="group focus-visible:ring-focus focus-visible:ring-offset-background rounded-card absolute inset-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
@@ -41,10 +41,7 @@
             <span aria-hidden="true">{{ $t('discover.recommendations.hide') }}</span>
             <span class="sr-only">{{ $t('discover.recommendations.dismiss') }}: {{ recommendation.title }}</span>
         </button>
-        <span
-            v-if="recommendation.pendingMedia"
-            class="pointer-events-none absolute -top-1 -right-3.5 z-10 drop-shadow-sm"
-        >
+        <span v-if="pendingRoute" class="pointer-events-none absolute -top-1 -right-3.5 z-10 drop-shadow-sm">
             <i-app-bookmark class="size-12 text-blue-200" aria-hidden="true" />
             <i-mdi-clock-outline
                 class="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 text-blue-600"
@@ -76,34 +73,36 @@ import { computed } from 'vue';
 
 import MoviePreviewModal from '@/components/modals/MoviePreviewModal.vue';
 import ShowPreviewModal from '@/components/modals/ShowPreviewModal.vue';
+import type { MediaPreview } from '@/lib/previews';
 import type { Recommendation } from '@/lib/recommendations';
-import type Movie from '@/models/Movie';
-import type Show from '@/models/Show';
 import Discovery from '@/services/Discovery';
-import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
 
 const { recommendation } = defineProps<{ recommendation: Recommendation }>();
 
-const canOpenPreview = computed(
-    () =>
-        !recommendation.pendingMedia &&
-        Boolean(recommendation.tmdbMedia || (recommendation.listMedia && recommendation.tmdbId !== null)),
-);
+const pendingRoute = computed(() => recommendation.pendingMedia?.route ?? recommendation.pendingRoute);
+const canOpenPreview = computed(() => !pendingRoute.value && recommendation.tmdbId !== null);
 
 function openPreview(): void {
-    const media = recommendation.tmdbMedia ?? recommendation.listMedia;
-
-    if (!media) {
+    if (recommendation.tmdbId === null) {
         return;
     }
+
+    const preview: MediaPreview = {
+        kind: 'preview',
+        tmdbId: recommendation.tmdbId,
+        title: recommendation.title,
+        posterUrl: recommendation.posterUrl,
+        releaseYear: recommendation.releaseYear,
+        overview: recommendation.overview,
+    };
 
     if (recommendation.mediaType === 'movie') {
-        void UI.modal(MoviePreviewModal, { movie: media as TMDBMovie | Movie });
+        void UI.modal(MoviePreviewModal, { movie: preview });
 
         return;
     }
 
-    void UI.modal(ShowPreviewModal, { show: media as TMDBShow | Show });
+    void UI.modal(ShowPreviewModal, { show: preview });
 }
 
 function dismiss(): void {

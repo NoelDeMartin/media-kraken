@@ -4,8 +4,7 @@ import { spyOn } from 'storybook/test';
 import { canonicalMovieId, canonicalShowId, shuffle, type Recommendation } from '@/lib/recommendations';
 import { useSampleCollection } from '@/lib/storybook/composables/useSampleCollection';
 import stubMovies from '@/lib/stubs/solid-movies';
-import { tmdbMovieUrl } from '@/lib/tmdb';
-import Movie from '@/models/Movie';
+import type Movie from '@/models/Movie';
 import type Show from '@/models/Show';
 import { provideFollowingLists } from '@/pages/discover/composables/useFollowingLists';
 import Discovery from '@/services/Discovery';
@@ -70,12 +69,6 @@ function makeSampleRecommendations(movies: Movie[], shows: Show[]): Recommendati
         const title = template?.title ?? `Recommended Movie ${index + 1}`;
         const posterUrl = template?.posterUrl;
         const releaseYear = template?.releaseYear ?? 2020 + (index % 5);
-        const listMedia = new Movie({
-            title,
-            description: template?.description ?? 'A recommended movie from your Discover feed.',
-            posterUrl,
-            externalUrls: [tmdbMovieUrl(tmdbId)],
-        });
 
         return {
             id: canonicalMovieId(tmdbId),
@@ -84,7 +77,7 @@ function makeSampleRecommendations(movies: Movie[], shows: Show[]): Recommendati
             title,
             posterUrl,
             releaseYear,
-            listMedia,
+            overview: template?.description ?? 'A recommended movie from your Discover feed.',
             badges:
                 index % 4 === 1
                     ? [
@@ -101,7 +94,7 @@ function makeSampleRecommendations(movies: Movie[], shows: Show[]): Recommendati
         tmdbId: index + 100,
         title: `Recommended Show ${index + 1}`,
         releaseYear: 2021 + (index % 4),
-        listMedia: shows[index % Math.max(shows.length, 1)],
+        overview: shows[index % Math.max(shows.length, 1)]?.description,
         badges: [SAMPLE_SOURCES[(index + 1) % SAMPLE_SOURCES.length]!],
     }));
 

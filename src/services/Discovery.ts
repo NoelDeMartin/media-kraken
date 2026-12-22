@@ -143,10 +143,11 @@ export class DiscoveryService extends Service {
                     }
                 }
 
-                existing.tmdbMedia ??= item.tmdbMedia;
                 existing.posterUrl ||= item.posterUrl;
+                existing.overview ??= item.overview;
+                existing.identityKeys ??= item.identityKeys;
                 existing.pendingMedia ??= item.pendingMedia;
-                existing.listMedia ??= item.listMedia;
+                existing.pendingRoute ??= item.pendingRoute;
             }
         }
 
@@ -174,10 +175,12 @@ export class DiscoveryService extends Service {
 
             const pendingMedia =
                 pendingById.get(recommendation.id) ??
-                (recommendation.listMedia ? findPendingMedia(recommendation.listMedia, pendingById) : undefined);
+                (recommendation.identityKeys ? findPendingMedia(recommendation.identityKeys, pendingById) : undefined);
 
             result.push(
-                pendingMedia === recommendation.pendingMedia ? recommendation : { ...recommendation, pendingMedia },
+                pendingMedia === recommendation.pendingMedia && !recommendation.pendingRoute
+                    ? recommendation
+                    : { ...recommendation, pendingMedia, pendingRoute: undefined },
             );
         }
 
@@ -211,7 +214,7 @@ export class DiscoveryService extends Service {
         }
 
         try {
-            const recommendations = await hydrateRecommendations(cached, this.recommendationSources);
+            const recommendations = hydrateRecommendations(cached, this.recommendationSources);
 
             return snapshot
                 ? this.reconcileRecommendations(
@@ -232,7 +235,9 @@ export class DiscoveryService extends Service {
             const recommendations = await this.computeRecommendations({ ...options, snapshot });
 
             if (recommendations.length > 0) {
-                await silenced(Cache.set(key, recommendations.map(serializeRecommendation)));
+                await silenced(
+                    Cache.set(key, recommendations.map(serializeRecommendation), { maxAge: DAY_MILLISECONDS }),
+                );
             }
 
             return recommendations;

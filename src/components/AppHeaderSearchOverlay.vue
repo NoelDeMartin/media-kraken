@@ -44,15 +44,9 @@ import {
     type MediaSearchResult,
     type SearchResult,
 } from '@/lib/composables/useMediaSearch';
+import { findCollectionSearchEntry, indexCollectionMedia, type CollectionSearchIndex } from '@/lib/search-index';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
-import type { ShowWatchingStatus } from '@/models/ShowWatching';
-import type { MovieWatchingStatus } from '@/models/WatchAction';
-
-interface CollectionSearchIndex {
-    movies: Record<number, CollectionSearchEntry<MovieWatchingStatus>>;
-    shows: Record<number, CollectionSearchEntry<ShowWatchingStatus>>;
-}
 
 const COLLECTION_INDEX_CACHE_KEY = 'search-collection-index';
 
@@ -91,33 +85,16 @@ const results = computed<MediaSearchResult[]>(() =>
     })),
 );
 
-function indexCollectionMedia<TMedia extends Movie | Show>(
-    items: TMedia[],
-): Record<number, CollectionSearchEntry<TMedia['watchingStatus']>> {
-    const entries: Record<number, CollectionSearchEntry<TMedia['watchingStatus']>> = {};
-
-    for (const item of items) {
-        if (item.tmdbId === null) {
-            continue;
-        }
-
-        entries[item.tmdbId] = {
-            status: item.watchingStatus,
-            route: item.route,
-        };
-    }
-
-    return entries;
-}
-
 function findCollectionEntry(media: SearchResult): CollectionSearchEntry | undefined {
     if (media.tmdbId === null) {
         return undefined;
     }
 
-    return isInstanceOf(media, Movie)
-        ? collectionIndex.value.movies[media.tmdbId]
-        : collectionIndex.value.shows[media.tmdbId];
+    return findCollectionSearchEntry(
+        collectionIndex.value,
+        isInstanceOf(media, Movie) ? 'movie' : 'show',
+        media.tmdbId,
+    );
 }
 
 function close(options: { refocusButton: boolean }) {

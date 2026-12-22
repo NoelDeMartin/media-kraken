@@ -6,7 +6,7 @@ import type Movie from '@/models/Movie';
 import type Show from '@/models/Show';
 import TMDB from '@/services/TMDB';
 
-import { cachedTMDB, fromTMDBMovie, fromTMDBShow, resolveSettledLists, sampleItems } from '../helpers';
+import { fromTMDBMovie, fromTMDBShow, resolveSettledLists, sampleItems } from '../helpers';
 import RecommendationSource from '../RecommendationSource';
 import type { Recommendation, RecommendationBadge, RecommendationContext } from '../types';
 
@@ -34,16 +34,12 @@ export default class BestRatedRecommendations extends RecommendationSource {
                 };
 
                 if (context.mediaType === 'movie') {
-                    const movies = await cachedTMDB(`tmdb:movie/${seed.tmdbId}/recommendations`, () =>
-                        TMDB.getMovieRecommendations(seed.tmdbId!),
-                    );
+                    const movies = await TMDB.getMovieRecommendations(seed.tmdbId!);
 
                     return movies.map((movie) => fromTMDBMovie(movie, badge, context));
                 }
 
-                const shows = await cachedTMDB(`tmdb:tv/${seed.tmdbId}/recommendations`, () =>
-                    TMDB.getShowRecommendations(seed.tmdbId!),
-                );
+                const shows = await TMDB.getShowRecommendations(seed.tmdbId!);
 
                 return shows.map((show) => fromTMDBShow(show, badge, context));
             }),

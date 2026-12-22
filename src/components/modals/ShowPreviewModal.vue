@@ -49,6 +49,7 @@ import { computed, onMounted, ref, shallowRef } from 'vue';
 
 import { sortExternalUrls } from '@/lib/domains';
 import { imdbUrl } from '@/lib/imdb';
+import { isMediaPreview, type MediaPreview } from '@/lib/previews';
 import { tmdbShowUrl } from '@/lib/tmdb';
 import { wikidataUrl } from '@/lib/wikidata';
 import Show from '@/models/Show';
@@ -57,16 +58,34 @@ import Catalog from '@/services/Catalog';
 import type { TMDBShow, TMDBExternalIds, TMDBShowWithStaff } from '@/services/TMDB';
 import TMDB from '@/services/TMDB';
 
-const { show } = defineProps<{ show: TMDBShow | Show }>();
+interface ShowDisplay {
+    name: string;
+    posterUrl?: string;
+    releaseYear: number | null;
+    description?: string;
+}
+
+const { show } = defineProps<{ show: TMDBShow | Show | MediaPreview }>();
 const { close } = useModal();
-const tmdbId = isInstanceOf(show, Show) ? required(show.tmdbId) : show.id;
+const tmdbId = getTmdbId();
+const needsDetails = isInstanceOf(show, Show) || isMediaPreview(show);
 const details = shallowRef<TMDBShowWithStaff | null>(null);
 const detailsFailed = ref(false);
-const loadingDetails = computed(() => !details.value && !detailsFailed.value && isInstanceOf(show, Show));
-const model = computed(() => {
-    const tmdbShow = details.value ?? (isInstanceOf(show, Show) ? null : show);
+const loadingDetails = computed(() => !details.value && !detailsFailed.value && needsDetails);
+const model = computed<ShowDisplay>(() => {
+    if (details.value) {
+        return Show.fromTMDB(details.value, { posterSize: 'large' });
+    }
 
-    return tmdbShow ? Show.fromTMDB(tmdbShow, { posterSize: 'large' }) : (show as Show);
+    if (isInstanceOf(show, Show)) {
+        return show;
+    }
+
+    if (isMediaPreview(show)) {
+        return { ...show, name: show.title, description: show.overview };
+    }
+
+    return Show.fromTMDB(show, { posterSize: 'large' });
 });
 const statusOptions = Object.keys(SHOW_WATCHING_STATUSES) as ShowWatchingStatus[];
 const status = ref<ShowWatchingStatus>('pending');
@@ -93,8 +112,16 @@ async function saveToCollection() {
     UI.toast(translate('shows.added', { show: model.value.name }));
 }
 
+function getTmdbId(): number {
+    if (isInstanceOf(show, Show)) {
+        return required(show.tmdbId);
+    }
+
+    return isMediaPreview(show) ? show.tmdbId : show.id;
+}
+
 async function loadDetails(): Promise<void> {
-    if (!isInstanceOf(show, Show)) {
+    if (!needsDetails) {
         externalIds.value = await TMDB.getShowExternalIds(tmdbId);
 
         return;

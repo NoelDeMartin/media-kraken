@@ -35,22 +35,29 @@ export default class FollowingListsRecommendations extends RecommendationSource 
 
         return Array.from(grouped.entries())
             .sort(([, a], [, b]) => b.listUrls.size - a.listUrls.size)
-            .map(([id, { media, listUrls }]) => ({
-                id,
-                mediaType: context.mediaType,
-                tmdbId: media.tmdbId,
-                title: mediaDisplayName(media),
-                posterUrl: media.posterUrl,
-                releaseYear: media.releaseYear,
-                badges: [
-                    {
-                        source: this,
-                        reason: translate('discover.recommendations.reasons.followingLists', { count: listUrls.size }),
-                    },
-                ],
-                pendingMedia: findPendingMedia(media, context.pendingById),
-                listMedia: media,
-            }));
+            .map(([id, { media, listUrls }]) => {
+                const identityKeys = getMediaIdentityKeys(media);
+
+                return {
+                    id,
+                    mediaType: context.mediaType,
+                    tmdbId: media.tmdbId,
+                    title: mediaDisplayName(media),
+                    posterUrl: media.posterUrl,
+                    releaseYear: media.releaseYear,
+                    badges: [
+                        {
+                            source: this,
+                            reason: translate('discover.recommendations.reasons.followingLists', {
+                                count: listUrls.size,
+                            }),
+                        },
+                    ],
+                    overview: media.description || undefined,
+                    identityKeys,
+                    pendingMedia: findPendingMedia(identityKeys, context.pendingById),
+                };
+            });
     }
 
     private *iterEligibleItems(context: RecommendationContext): Generator<{ listUrl: string; media: Movie | Show }> {

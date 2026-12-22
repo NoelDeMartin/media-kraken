@@ -1,5 +1,4 @@
-import { Cache } from '@aerogel/core';
-import { DAY_MILLISECONDS, arrayUnique, isInstanceOf } from '@noeldemartin/utils';
+import { arrayUnique, isInstanceOf } from '@noeldemartin/utils';
 
 import { normalizeExternalUrl } from '@/lib/domains';
 import { mediaDisplayName } from '@/lib/media';
@@ -185,10 +184,10 @@ export async function resolveSettledLists<T>(promises: Promise<T[]>[]): Promise<
 }
 
 export function findPendingMedia(
-    media: Movie | Show,
+    identityKeys: string[],
     pendingById: Map<string, Movie | Show>,
 ): Movie | Show | undefined {
-    for (const key of getMediaIdentityKeys(media)) {
+    for (const key of identityKeys) {
         const found = pendingById.get(key);
 
         if (found !== undefined) {
@@ -214,8 +213,8 @@ export function fromTMDBMovie(
         posterUrl: tmdbPosterUrl(movie.poster_path, 'large'),
         releaseYear: parseReleaseYear(movie.release_date),
         badges: [badge],
+        overview: movie.overview || undefined,
         pendingMedia: context.pendingById.get(id),
-        tmdbMedia: movie,
     };
 }
 
@@ -234,8 +233,8 @@ export function fromTMDBShow(
         posterUrl: tmdbPosterUrl(show.poster_path, 'large'),
         releaseYear: parseReleaseYear(show.first_air_date),
         badges: [badge],
+        overview: show.overview || undefined,
         pendingMedia: context.pendingById.get(id),
-        tmdbMedia: show,
     };
 }
 
@@ -247,12 +246,7 @@ export function isEligibleRecommendation(
         return false;
     }
 
-    if (
-        recommendation.listMedia &&
-        getMediaIdentityKeys(recommendation.listMedia).some(
-            (key) => context.dismissedIds.has(key) || context.excludedIds.has(key),
-        )
-    ) {
+    if (recommendation.identityKeys?.some((key) => context.dismissedIds.has(key) || context.excludedIds.has(key))) {
         return false;
     }
 
@@ -267,8 +261,4 @@ export function hasEnoughHistory(context: RecommendationContext): boolean {
     return context.mediaType === 'movie'
         ? context.snapshot.mediaStats.movies.titles >= MIN_MOVIES_FOR_HISTORY
         : context.snapshot.mediaStats.shows.titles >= MIN_SHOWS_FOR_HISTORY;
-}
-
-export function cachedTMDB<T>(key: string, refresh: () => Promise<T>): Promise<T> {
-    return Cache.get(key, { maxAge: DAY_MILLISECONDS, refresh });
 }

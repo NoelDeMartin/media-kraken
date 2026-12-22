@@ -15,18 +15,18 @@
 
 <script setup lang="ts">
 import { useCache } from '@aerogel/core';
-import { DAY_MILLISECONDS, silenced } from '@noeldemartin/utils';
+import { silenced } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 import { watch } from 'vue';
 
 import { LIST_VISIBILITY_ICONS } from '@/lib/icons';
-import { canShareList, fetchListVisibility, listVisibilityCacheKey } from '@/lib/sharing';
+import { canShareList, fetchListVisibility, LIST_VISIBILITY_MAX_AGE, listVisibilityCacheKey } from '@/lib/sharing';
 import type { ListVisibility } from '@/lib/sharing';
 import type List from '@/models/List';
 
 const { list } = defineProps<{ list: ModelWithUrl<List> }>();
 const { value: visibility, stale } = useCache<ListVisibility>(listVisibilityCacheKey(list), {
-    maxAge: DAY_MILLISECONDS,
+    maxAge: LIST_VISIBILITY_MAX_AGE,
 });
 
 watch(

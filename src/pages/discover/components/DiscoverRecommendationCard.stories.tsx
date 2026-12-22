@@ -31,8 +31,8 @@ function makeRecommendation(
         posterUrl: movie.posterUrl,
         releaseYear: movie.releaseYear,
         badges,
+        overview: movie.description,
         pendingMedia: options.pending ? movie : undefined,
-        listMedia: movie,
     };
 }
 

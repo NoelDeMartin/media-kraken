@@ -2,22 +2,22 @@
     <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
         <StatsCard :title="$t('stats.overview.moviesWatched')">
             <span class="text-primary-text text-2xl font-semibold tabular-nums">
-                {{ formatNumber(snapshot.movies.watched.length) }}
+                {{ formatNumber(snapshot.counts.movies.watched) }}
             </span>
         </StatsCard>
         <StatsCard :title="$t('stats.overview.moviesWatchTime')">
             <span class="text-primary-text text-2xl font-semibold tabular-nums">
-                {{ formatHours(Math.round(watchTimeMinutes / 60)) }}
+                {{ formatHours(Math.round(snapshot.moviesWatchTimeMinutes / 60)) }}
             </span>
         </StatsCard>
         <StatsCard :title="$t('stats.overview.showsCompleted')">
             <span class="text-primary-text text-2xl font-semibold tabular-nums">
-                {{ formatNumber(snapshot.shows.completed.length) }}
+                {{ formatNumber(snapshot.counts.shows.completed) }}
             </span>
         </StatsCard>
         <StatsCard :title="$t('stats.overview.episodesWatched')">
             <span class="text-primary-text text-2xl font-semibold tabular-nums">
-                {{ formatNumber(episodesWatched) }}
+                {{ formatNumber(snapshot.episodesWatched) }}
             </span>
         </StatsCard>
     </div>
@@ -37,7 +37,6 @@ import { translate } from '@aerogel/core';
 import { computed } from 'vue';
 
 import { formatHours, formatNumber } from '@/lib/formatting';
-import { getEpisodesWatched, getMoviesWatchTime } from '@/lib/snapshot';
 import type { StatsSnapshot } from '@/lib/snapshot';
 import { SHOW_WATCHING_STATUSES } from '@/models/ShowWatching';
 import type { ShowWatchingStatus } from '@/models/ShowWatching';
@@ -59,14 +58,10 @@ const SHOW_STATUS_COLORS: Record<ShowWatchingStatus, string> = {
 
 const { snapshot } = defineProps<{ snapshot: StatsSnapshot }>();
 
-const episodesWatched = computed(() => getEpisodesWatched(snapshot));
-
-const watchTimeMinutes = computed(() => getMoviesWatchTime(snapshot));
-
 const movieStatusSlices = computed(() =>
     (Object.keys(MOVIE_WATCHING_STATUSES) as MovieWatchingStatus[]).map((status) => ({
         label: translate(`movies.${status}`),
-        value: snapshot.movies[status].length,
+        value: snapshot.counts.movies[status],
         color: MOVIE_STATUS_COLORS[status],
     })),
 );
@@ -74,7 +69,7 @@ const movieStatusSlices = computed(() =>
 const showStatusSlices = computed(() =>
     (Object.keys(SHOW_WATCHING_STATUSES) as ShowWatchingStatus[]).map((status) => ({
         label: translate(`shows.statuses.${status}`),
-        value: snapshot.shows[status].length,
+        value: snapshot.counts.shows[status],
         color: SHOW_STATUS_COLORS[status],
     })),
 );

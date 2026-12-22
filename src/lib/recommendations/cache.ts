@@ -1,36 +1,12 @@
-import { hydrateModel, serializeModel } from 'soukai-bis';
-import type { SerializedModel } from 'soukai-bis';
-import { toRaw } from 'vue';
-
-import type Movie from '@/models/Movie';
-import type Show from '@/models/Show';
-import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
+import type { RouteLocationRaw } from 'vue-router';
 
 import type RecommendationSource from './RecommendationSource';
 import type { Recommendation, RecommendationBadge, RecommendationMediaType } from './types';
 
-function serializeCleanModel(model?: Movie | Show): SerializedModel | undefined {
-    if (!model) {
-        return undefined;
-    }
-
-    const raw = toRaw(model);
-
-    if (raw.isDirty(undefined, true)) {
-        return undefined;
-    }
-
-    try {
-        return serializeModel(raw);
-    } catch {
-        return undefined;
-    }
-}
-
-async function hydrateRecommendation(
+function hydrateRecommendation(
     serialized: SerializedRecommendation,
     sourcesByName: ReadonlyMap<string, RecommendationSource>,
-): Promise<Recommendation> {
+): Recommendation {
     const badges: RecommendationBadge[] = [];
 
     for (const badge of serialized.badges) {
@@ -41,11 +17,6 @@ async function hydrateRecommendation(
         }
     }
 
-    const [pendingMedia, listMedia] = await Promise.all([
-        serialized.pendingMedia ? (hydrateModel(serialized.pendingMedia) as Promise<Movie | Show>) : undefined,
-        serialized.listMedia ? (hydrateModel(serialized.listMedia) as Promise<Movie | Show>) : undefined,
-    ]);
-
     return {
         id: serialized.id,
         mediaType: serialized.mediaType,
@@ -54,9 +25,9 @@ async function hydrateRecommendation(
         posterUrl: serialized.posterUrl,
         releaseYear: serialized.releaseYear,
         badges,
-        pendingMedia,
-        tmdbMedia: serialized.tmdbMedia,
-        listMedia,
+        overview: serialized.overview,
+        identityKeys: serialized.identityKeys,
+        pendingRoute: serialized.pendingRoute,
     };
 }
 
@@ -73,9 +44,9 @@ export interface SerializedRecommendation {
     posterUrl?: string;
     releaseYear: number | null;
     badges: SerializedRecommendationBadge[];
-    pendingMedia?: SerializedModel;
-    tmdbMedia?: TMDBMovie | TMDBShow;
-    listMedia?: SerializedModel;
+    overview?: string;
+    identityKeys?: string[];
+    pendingRoute?: RouteLocationRaw;
 }
 
 export function serializeRecommendation(recommendation: Recommendation): SerializedRecommendation {
@@ -90,17 +61,17 @@ export function serializeRecommendation(recommendation: Recommendation): Seriali
             source: badge.source.name,
             reason: badge.reason,
         })),
-        pendingMedia: serializeCleanModel(recommendation.pendingMedia),
-        tmdbMedia: recommendation.tmdbMedia ? toRaw(recommendation.tmdbMedia) : undefined,
-        listMedia: serializeCleanModel(recommendation.listMedia),
+        overview: recommendation.overview,
+        identityKeys: recommendation.identityKeys?.slice(),
+        pendingRoute: recommendation.pendingMedia?.route ?? recommendation.pendingRoute,
     };
 }
 
-export async function hydrateRecommendations(
+export function hydrateRecommendations(
     serialized: SerializedRecommendation[],
     sources: readonly RecommendationSource[],
-): Promise<Recommendation[]> {
+): Recommendation[] {
     const sourcesByName = new Map(sources.map((source) => [source.name, source]));
 
-    return Promise.all(serialized.map((recommendation) => hydrateRecommendation(recommendation, sourcesByName)));
+    return serialized.map((recommendation) => hydrateRecommendation(recommendation, sourcesByName));
 }
