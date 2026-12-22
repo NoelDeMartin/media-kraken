@@ -20,8 +20,8 @@ jobs:
               with:
                   node-version-file: '.node-version'
                   cache: true
-            - run: vp check
             - run: vp build
+            - run: vp check
             - run: vp run type-check
             - run: vp test
             - run: vp run build:storybook
