@@ -1,0 +1,15 @@
+name: media-kraken-e2e-telemetry
+
+services:
+    tempo:
+        image: grafana/tempo:3.1.2
+        command: ['-target=all', '-config.file=/etc/tempo.yaml']
+        volumes:
+            - ./tempo.yaml:/etc/tempo.yaml:ro
+            - tempo-data:/var/tempo
+        ports:
+            - '127.0.0.1:3200:3200'
+            - '127.0.0.1:4318:4318'
+
+volumes:
+    tempo-data:

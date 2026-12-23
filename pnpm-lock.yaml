@@ -212,22 +212,22 @@ importers:
     dependencies:
       '@aerogel/core':
         specifier: next
-        version: 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+        version: 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       '@aerogel/plugin-i18n':
         specifier: next
-        version: 0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(@aerogel/core@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vue-i18n@11.5.2(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+        version: 0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(@aerogel/core@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vue-i18n@11.5.2(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       '@aerogel/plugin-local-first':
         specifier: next
-        version: 0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(fb08a2fd1b4e8a3d9233adf6d5b064d1)
+        version: 0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(c28499030c46ed2f1e3415baa9d1f143)
       '@aerogel/plugin-routing':
         specifier: next
-        version: 0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(3fdd9129f5a83391c28a09b0d069231e)
+        version: 0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(cecfaab5786825739c9f7d8d7ecbe264)
       '@aerogel/plugin-solid':
         specifier: next
-        version: 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(cfa81a91103306d563b85695df6faf1d)
+        version: 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(93af441fdba405a02fdfb35b725b778b)
       '@aerogel/reactivity':
         specifier: next
-        version: 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+        version: 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/solid-utils':
         specifier: next
         version: 0.6.1-next.a57c6e59cfb4ba9d9782a09556ec929a525cd31e(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
@@ -273,7 +273,7 @@ importers:
         version: 0.1.2-next.59cd928a7a24d81b34dacbe13308b64d7394cb71(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(@playwright/test@1.66.1)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@aerogel/storybook':
         specifier: next
-        version: 0.1.2-next.59cd928a7a24d81b34dacbe13308b64d7394cb71(d9a3bbb195244744b6a2be835a150431)
+        version: 0.1.2-next.59cd928a7a24d81b34dacbe13308b64d7394cb71(9e2652d5820ffbee61972d3950479e5c)
       '@aerogel/vite':
         specifier: next
         version: 0.1.2-next.68e3410ac1f9f0cec1129cb8a2df88245f1664e7(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3)(vue-i18n@11.5.2(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
@@ -288,7 +288,19 @@ importers:
         version: 0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/vite-plus-config':
         specifier: next
-        version: 0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+        version: 0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      '@opentelemetry/api':
+        specifier: ^1.10.0
+        version: 1.10.0
+      '@opentelemetry/exporter-trace-otlp-http':
+        specifier: ^0.303.0
+        version: 0.303.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources':
+        specifier: ^3.2.0
+        version: 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace':
+        specifier: ^3.2.0
+        version: 3.2.0(@opentelemetry/api@1.10.0)
       '@playwright/test':
         specifier: ^1.60.0
         version: 1.66.1
@@ -297,10 +309,10 @@ importers:
         version: 7.1.6(encoding@0.1.14)(supports-color@11.0.0)
       '@storybook/addon-docs':
         specifier: ^10.5.7
-        version: 10.6.11(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))
+        version: 10.6.11(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))
       '@storybook/vue3-vite':
         specifier: ^10.5.4
-        version: 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
+        version: 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       '@total-typescript/ts-reset':
         specifier: ^0.4.2
         version: 0.4.2
@@ -324,7 +336,7 @@ importers:
         version: 3.0.13(supports-color@11.0.0)
       storybook:
         specifier: ^10.5.4
-        version: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+        version: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       typescript:
         specifier: ~6.0.2
         version: 6.0.3
@@ -336,10 +348,10 @@ importers:
         version: 0.0.0-next.425c2029eda7f1d1c4d001f624a149a76771d111(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       vite-plus:
         specifier: 'catalog:'
-        version: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
+        version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       vue-component-type-helpers:
         specifier: ^3.4.1
         version: 3.4.4
@@ -370,7 +382,7 @@ packages:
     resolution: {integrity: sha512-Es3Nakc7K+0H6eOy3guxV1rGMrhhwkX2I/JalHgm3duvbmwNROrfxXTWyXXstsZk1Je7p4qBqZa19xBT8rbBzw==}
     peerDependencies:
       '@playwright/test': ^1.60.0
-      soukai-bis: '*'
+      soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073
 
   '@aerogel/plugin-i18n@0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3':
     resolution: {integrity: sha512-UqtXmcGls8JnRi4OjFOzKdGyJzweFzLW/SPUMLoKPjOF2TSpePwqLF3I/v74HcoeR3KKbYCfXQk828+SVt5HJQ==}
@@ -384,7 +396,7 @@ packages:
       '@aerogel/core': '*'
       '@aerogel/plugin-solid': '*'
       '@aerogel/reactivity': '*'
-      soukai-bis: '*'
+      soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073
       vue: ^3.5.0
 
   '@aerogel/plugin-routing@0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3':
@@ -394,7 +406,7 @@ packages:
       '@aerogel/plugin-solid': '*'
       '@aerogel/reactivity': '*'
       '@aerogel/vite': '*'
-      soukai-bis: '*'
+      soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073
       vue: ^3.5.0
       vue-router: ^4.5.0
 
@@ -404,7 +416,7 @@ packages:
       '@aerogel/core': '*'
       '@aerogel/reactivity': '*'
       '@aerogel/vite': '*'
-      soukai-bis: '*'
+      soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073
       vite-plus: 1.10.0
       vue: ^3.5.0
       zod: ^4.3.4
@@ -412,9 +424,9 @@ packages:
   '@aerogel/reactivity@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216':
     resolution: {integrity: sha512-Mh0OrHCwyNhKBZ/qWzlFkWfNVLussBBU+g89b4Bxc4jDXpyYuHM3wGoL2yItaX7zgM859W2+FzwyPKv65aRwJA==}
     peerDependencies:
-      '@noeldemartin/testing': '*'
+      '@noeldemartin/testing': 0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525
       fake-indexeddb: '>=6.0.0'
-      soukai-bis: '*'
+      soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073
       vite-plus: 1.10.0
       vue: ^3.5.0
     peerDependenciesMeta:
@@ -431,9 +443,9 @@ packages:
       '@aerogel/core': '*'
       '@aerogel/plugin-solid': '*'
       '@aerogel/reactivity': '*'
-      '@noeldemartin/solid-utils': next
+      '@noeldemartin/solid-utils': 0.6.1-next.a57c6e59cfb4ba9d9782a09556ec929a525cd31e
       '@storybook/vue3-vite': ^10.0.0
-      soukai-bis: next
+      soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073
       vue: ^3.5.0
 
   '@aerogel/vite@0.1.2-next.68e3410ac1f9f0cec1129cb8a2df88245f1664e7':
@@ -2114,7 +2126,7 @@ packages:
   '@noeldemartin/solid-utils@0.6.1-next.a57c6e59cfb4ba9d9782a09556ec929a525cd31e':
     resolution: {integrity: sha512-3rWHZtT8bxpEI9A45TvGni1bYTvcLZVpuDa/Stc1tIBeWuuL07/q/zfwdZ1ujqiH/Kt231TxudKyR086L1w4og==}
     peerDependencies:
-      '@noeldemartin/testing': '*'
+      '@noeldemartin/testing': 0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525
       vitest: 5.1.2
     peerDependenciesMeta:
       '@noeldemartin/testing':
@@ -2148,6 +2160,62 @@ packages:
     peerDependenciesMeta:
       primevue:
         optional: true
+
+  '@opentelemetry/api@1.10.0':
+    resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
+    engines: {node: '>=8.0.0'}
+
+  '@opentelemetry/core@3.2.0':
+    resolution: {integrity: sha512-Hh6syhhRVNkgHAnFbW8Hcw/To9OfPkPhJpM6YHLloVZA9qNpnhTozadMFZf0yk6rEea05vymb4zWHnZfYEi+Qg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/exporter-trace-otlp-http@0.303.0':
+    resolution: {integrity: sha512-w05aFlzZa08fTfqmRPXK9/5t7ncPsqfpws9r7Hv3JqHHP18hIETszt5lG9nI9ue4C5PLRNEKRKJuJZu67ZX7ow==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/otlp-exporter-base@0.303.0':
+    resolution: {integrity: sha512-K/gTSRau7NC3H7FTg0aY1mRNTMdwwhZtvoUCkDS2jv7EltRkDIrQHEfx3LRwZIOgvUQxXZEHGvbkWJKp7oLaoQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/otlp-transformer@0.303.0':
+    resolution: {integrity: sha512-K+U69Hqx0dzgWo7Y1UhE3Y2W3JFAhO2kw++0eHcMMQNBBtooVf5RrvbwWfIrQV5iPitEQEBkp87eTMFz8bBwlA==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/resources@3.2.0':
+    resolution: {integrity: sha512-eMWIdtAd3Yu41Tk+a4dUJT8lq9jkfNZcvDPyml2cuwKDUUNUdlHeuGwX/TnEH7dxpfagHgideFrLK2D0ly+rEg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/sdk-logs@3.2.0':
+    resolution: {integrity: sha512-bo2Z99Bpefm8m5h78kitE0LwM1wSvasZYBwteeVgLOyjIbmvrraKxOmDzd8eLa9lgEwH3n374MK/gBFeKUowdQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/sdk-metrics@3.2.0':
+    resolution: {integrity: sha512-dHwuqtMX6F+4FyaZ0PFuaD6NLWQICMb5bCxc4lq5y3Ho++NkK0+Do1NjPMh/ZzsBSJf5x9Y1rOmU2JiM2Gj3dQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/sdk-trace@3.2.0':
+    resolution: {integrity: sha512-l8haEKX6004e121EPakzaiifhpvhU0skl4/HMh+8BNfN1AWuswSZXMgFLXdjEvAbDnqrwMAKbDD1oRPlEp86NA==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/semantic-conventions@1.45.0':
+    resolution: {integrity: sha512-aOP45mbcOKbQVvFWfQmgoOPT8R2iwbbbgl83k4CujGV9BrJhFr3qG55MFpwFs4YLabpuW3HhzUY9eQxPlDqaZw==}
+    engines: {node: '>=14'}
 
   '@oxc-parser/binding-android-arm-eabi@0.127.0':
     resolution: {integrity: sha512-0LC7ye4hvqbIKxAzThzvswgHLFu2AURKzYLeSVvLdu2TBOYWQDmHnTqPLeA597BcUCxiLqLsS4CJ5uoI5WYWCQ==}
@@ -6047,7 +6115,7 @@ packages:
   soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073:
     resolution: {integrity: sha512-ZTOBteXC4AAqWrcw5PHW6386REMTjvfP8mYvh2WYYDTZZyyL7eDtmIj2J1VxYN0InHpEwmlFRfPPyFRiQMJHAA==}
     peerDependencies:
-      '@noeldemartin/testing': '*'
+      '@noeldemartin/testing': 0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525
       fake-indexeddb: '>=6.0.0'
       vitest: 5.1.2
       zod: ^4.3.4
@@ -6919,7 +6987,7 @@ snapshots:
       - supports-color
       - vue
 
-  '@aerogel/core@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)':
+  '@aerogel/core@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
       '@noeldemartin/testing': 0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.6c7683aa426c101a1a2eb89ac6bd8ec9d0b53ef0(vue@3.5.48(typescript@6.0.3))
@@ -6938,7 +7006,7 @@ snapshots:
       soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       tailwind-merge: 3.7.3
       tailwindcss: 4.3.5
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
       vue: 3.5.48(typescript@6.0.3)
       vue-component-type-helpers: 2.2.12
       zod: 4.6.7
@@ -6960,19 +7028,19 @@ snapshots:
       - vitest
       - vue
 
-  '@aerogel/plugin-i18n@0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(@aerogel/core@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vue-i18n@11.5.2(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
+  '@aerogel/plugin-i18n@0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(@aerogel/core@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vue-i18n@11.5.2(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       '@noeldemartin/utils': 0.8.0-next.6c7683aa426c101a1a2eb89ac6bd8ec9d0b53ef0(vue@3.5.48(typescript@6.0.3))
       vue-i18n: 11.5.2(vue@3.5.48(typescript@6.0.3))
     transitivePeerDependencies:
       - vue
 
-  '@aerogel/plugin-local-first@0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(fb08a2fd1b4e8a3d9233adf6d5b064d1)':
+  '@aerogel/plugin-local-first@0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(c28499030c46ed2f1e3415baa9d1f143)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(cfa81a91103306d563b85695df6faf1d)
-      '@aerogel/reactivity': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(93af441fdba405a02fdfb35b725b778b)
+      '@aerogel/reactivity': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/solid-utils': 0.6.1-next.a57c6e59cfb4ba9d9782a09556ec929a525cd31e(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.6c7683aa426c101a1a2eb89ac6bd8ec9d0b53ef0(vue@3.5.48(typescript@6.0.3))
       idb: 8.0.4
@@ -6982,21 +7050,21 @@ snapshots:
       - '@noeldemartin/testing'
       - vitest
 
-  '@aerogel/plugin-routing@0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(3fdd9129f5a83391c28a09b0d069231e)':
+  '@aerogel/plugin-routing@0.1.2-next.6be800b297884e080e9aaec6581511062c0ddbd3(cecfaab5786825739c9f7d8d7ecbe264)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(cfa81a91103306d563b85695df6faf1d)
-      '@aerogel/reactivity': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(93af441fdba405a02fdfb35b725b778b)
+      '@aerogel/reactivity': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       '@aerogel/vite': 0.1.2-next.68e3410ac1f9f0cec1129cb8a2df88245f1664e7(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3)(vue-i18n@11.5.2(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
       '@noeldemartin/utils': 0.8.0-next.6c7683aa426c101a1a2eb89ac6bd8ec9d0b53ef0(vue@3.5.48(typescript@6.0.3))
       soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       vue: 3.5.48(typescript@6.0.3)
       vue-router: 4.6.5(vue@3.5.48(typescript@6.0.3))
 
-  '@aerogel/plugin-solid@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(cfa81a91103306d563b85695df6faf1d)':
+  '@aerogel/plugin-solid@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(93af441fdba405a02fdfb35b725b778b)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      '@aerogel/reactivity': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/reactivity': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       '@aerogel/vite': 0.1.2-next.68e3410ac1f9f0cec1129cb8a2df88245f1664e7(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(tsrs@7.1.0-rc.5)(typescript@6.0.3)(vue-i18n@11.5.2(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
       '@inrupt/solid-client-authn-browser': 5.0.3
       '@noeldemartin/solid-utils': 0.6.1-next.a57c6e59cfb4ba9d9782a09556ec929a525cd31e(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
@@ -7005,7 +7073,7 @@ snapshots:
       fake-indexeddb: 6.2.9
       solid-auth-client: 2.4.1(encoding@0.1.14)
       soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
       vue: 3.5.48(typescript@6.0.3)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -7013,7 +7081,7 @@ snapshots:
       - encoding
       - vitest
 
-  '@aerogel/reactivity@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))':
+  '@aerogel/reactivity@0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@noeldemartin/utils': 0.8.0-next.6c7683aa426c101a1a2eb89ac6bd8ec9d0b53ef0(vue@3.5.48(typescript@6.0.3))
       soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
@@ -7021,16 +7089,16 @@ snapshots:
     optionalDependencies:
       '@noeldemartin/testing': 0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       fake-indexeddb: 6.2.9
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
 
-  '@aerogel/storybook@0.1.2-next.59cd928a7a24d81b34dacbe13308b64d7394cb71(d9a3bbb195244744b6a2be835a150431)':
+  '@aerogel/storybook@0.1.2-next.59cd928a7a24d81b34dacbe13308b64d7394cb71(9e2652d5820ffbee61972d3950479e5c)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(cfa81a91103306d563b85695df6faf1d)
-      '@aerogel/reactivity': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      '@aerogel/core': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(93af441fdba405a02fdfb35b725b778b)
+      '@aerogel/reactivity': 0.1.2-next.679e29ae0c2eec2ee34cb1e793212a8b32f86216(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/solid-utils': 0.6.1-next.a57c6e59cfb4ba9d9782a09556ec929a525cd31e(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.6c7683aa426c101a1a2eb89ac6bd8ec9d0b53ef0(vue@3.5.48(typescript@6.0.3))
-      '@storybook/vue3-vite': 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
+      '@storybook/vue3-vite': 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       soukai-bis: 0.0.0-next.fc71136c7ce79a9d2624c39a01a05aa85ae54073(@noeldemartin/testing@0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       vue: 3.5.48(typescript@6.0.3)
 
@@ -9996,7 +10064,7 @@ snapshots:
       rdf-canonize: 5.0.0
     optionalDependencies:
       '@noeldemartin/testing': 0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
     transitivePeerDependencies:
       - vue
 
@@ -10004,7 +10072,7 @@ snapshots:
     dependencies:
       '@noeldemartin/faker': 7.6.0
       '@noeldemartin/utils': 0.8.0-next.6c7683aa426c101a1a2eb89ac6bd8ec9d0b53ef0(vue@3.5.48(typescript@6.0.3))
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
     transitivePeerDependencies:
       - vue
 
@@ -10014,14 +10082,71 @@ snapshots:
     optionalDependencies:
       vue: 3.5.48(typescript@6.0.3)
 
-  '@noeldemartin/vite-plus-config@0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))':
+  '@noeldemartin/vite-plus-config@0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))':
     dependencies:
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
 
   '@noeldemartin/vue-modals@0.1.1-next.202b16d6f8d11653ad51f600c12b7a1fbcc1465f(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@noeldemartin/utils': 0.8.0-next.6c7683aa426c101a1a2eb89ac6bd8ec9d0b53ef0(vue@3.5.48(typescript@6.0.3))
       vue: 3.5.48(typescript@6.0.3)
+
+  '@opentelemetry/api@1.10.0': {}
+
+  '@opentelemetry/core@3.2.0(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/semantic-conventions': 1.45.0
+
+  '@opentelemetry/exporter-trace-otlp-http@0.303.0(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/otlp-exporter-base': 0.303.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.303.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.2.0(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/otlp-exporter-base@0.303.0(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.303.0(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/otlp-transformer@0.303.0(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-metrics': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.2.0(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+
+  '@opentelemetry/sdk-logs@3.2.0(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+
+  '@opentelemetry/sdk-metrics@3.2.0(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.2.0(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/sdk-trace@3.2.0(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.2.0(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+
+  '@opentelemetry/semantic-conventions@1.45.0': {}
 
   '@oxc-parser/binding-android-arm-eabi@0.127.0':
     optional: true
@@ -10557,14 +10682,14 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-docs@10.6.11(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))':
+  '@storybook/addon-docs@10.6.11(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@storybook/icons': 2.2.0(react@19.3.1)
-      '@storybook/react-dom-shim': 10.6.11(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))
+      '@storybook/react-dom-shim': 10.6.11(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       ts-dedent: 2.3.0
       unplugin: 2.3.11
     optionalDependencies:
@@ -10572,9 +10697,9 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react-dom'
 
-  '@storybook/builder-vite@10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))':
+  '@storybook/builder-vite@10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))':
     dependencies:
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       ts-dedent: 2.3.0
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)'
 
@@ -10584,32 +10709,32 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/react-dom-shim@10.6.11(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))':
+  '@storybook/react-dom-shim@10.6.11(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@storybook/vue3-vite@10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))':
+  '@storybook/vue3-vite@10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@storybook/builder-vite': 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))
-      '@storybook/vue3': 10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
+      '@storybook/builder-vite': 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))
+      '@storybook/vue3': 10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       magic-string: 1.5.2
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)'
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
       - vue
 
-  '@storybook/vue3@10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))':
+  '@storybook/vue3@10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@storybook/global': 5.0.0
       '@vue/compiler-dom': 3.5.48
       '@vue/language-core': 3.4.4
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       type-fest: 5.10.0
       vue: 3.5.48(typescript@6.0.3)
       vue-component-meta: 3.4.4(typescript@6.0.3)
@@ -11087,7 +11212,7 @@ snapshots:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.15(@testing-library/dom@10.4.2)
       '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
     transitivePeerDependencies:
       - bufferutil
       - msw
@@ -11104,7 +11229,7 @@ snapshots:
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
@@ -11158,7 +11283,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
 
   '@vitest/utils@3.2.4':
     dependencies:
@@ -13327,7 +13452,7 @@ snapshots:
       '@oxc-resolver/binding-win32-arm64-msvc': 11.21.2
       '@oxc-resolver/binding-win32-x64-msvc': 11.21.2
 
-  oxfmt@0.83.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)):
+  oxfmt@0.83.0(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -13350,9 +13475,9 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.83.0
       '@oxfmt/binding-win32-ia32-msvc': 0.83.0
       '@oxfmt/binding-win32-x64-msvc': 0.83.0
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
 
-  oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)):
+  oxlint@1.98.0(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.98.0
       '@oxlint/binding-android-arm64': 1.98.0
@@ -13373,7 +13498,7 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.98.0
       '@oxlint/binding-win32-ia32-msvc': 1.98.0
       '@oxlint/binding-win32-x64-msvc': 1.98.0
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
 
   p-cancelable@3.0.0: {}
 
@@ -14152,7 +14277,7 @@ snapshots:
     optionalDependencies:
       '@noeldemartin/testing': 0.0.0-next.5d67e11a4cb4ac73d4111d3ef69787da8f796525(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       fake-indexeddb: 6.2.9
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
     transitivePeerDependencies:
       - vue
 
@@ -14241,7 +14366,7 @@ snapshots:
       es-errors: 1.3.0
       internal-slot: 1.1.0
 
-  storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)):
+  storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
@@ -14262,7 +14387,7 @@ snapshots:
       ws: 8.23.4
     optionalDependencies:
       '@types/react': 19.3.4
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)
     transitivePeerDependencies:
       - bufferutil
       - react
@@ -14647,7 +14772,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1):
+  vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1):
     dependencies:
       '@oxc-project/runtime': 0.163.0
       '@oxc-project/types': 0.163.0
@@ -14659,11 +14784,11 @@ snapshots:
       '@vitest/snapshot': 5.1.2
       '@vitest/spy': 5.1.2
       '@vitest/utils': 5.1.2
-      oxfmt: 0.83.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
-      oxlint: 1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      oxfmt: 0.83.0(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      oxlint: 1.98.0(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
       tsrs: 7.1.0-rc.5
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)'
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
     optionalDependencies:
       '@voidzero-dev/vite-plus-darwin-arm64': 1.11.1
       '@voidzero-dev/vite-plus-darwin-x64': 1.11.1
@@ -14710,7 +14835,7 @@ snapshots:
       - vue-tsc
       - yaml
 
-  vitest@5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)):
+  vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))
@@ -14727,6 +14852,7 @@ snapshots:
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1)'
       why-is-node-running: 3.2.1
     optionalDependencies:
+      '@opentelemetry/api': 1.10.0
       '@types/node': 26.6.12
       '@vitest/browser-preview': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)
       '@vitest/ui': 5.1.2(vitest@5.1.2)

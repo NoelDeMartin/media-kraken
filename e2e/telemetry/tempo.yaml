@@ -1,0 +1,32 @@
+server:
+    http_listen_port: 3200
+    log_level: warn
+
+distributor:
+    # Payloads are stored as span attributes, the 2KB default would truncate them.
+    max_attribute_bytes: 1048576
+    receivers:
+        otlp:
+            protocols:
+                http:
+                    endpoint: '0.0.0.0:4318'
+
+query_frontend:
+    mcp_server:
+        enabled: true
+
+storage:
+    trace:
+        backend: local
+        wal:
+            path: /var/tempo/wal
+        local:
+            path: /var/tempo/blocks
+
+overrides:
+    defaults:
+        global:
+            max_bytes_per_trace: 50000000
+
+usage_report:
+    reporting_enabled: false

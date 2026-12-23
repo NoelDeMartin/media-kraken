@@ -1,0 +1,31 @@
+specification {
+  element person
+  element component
+}
+
+model {
+  Alice = person 'Alice' {
+    App = component 'Media Kraken' 'app'
+    Pod = component 'Solid POD' 'storage'
+  }
+  Bob = person 'Bob' {
+    Pod = component 'Solid POD' 'storage'
+  }
+  Guest = person 'Guest' {
+    App = component 'Media Kraken' 'app'
+  }
+  Playwright = person 'Playwright' {
+    Test = component 'Test' 'test' {
+      description 'Requests sent by the test itself, such as populating PODs'
+    }
+  }
+  Services = person 'Services' {
+    Solid = component 'Solid Server' 'auth' {
+      description 'Accounts and Solid-OIDC'
+    }
+    TMDB = component 'TMDB' 'api' {
+      description 'Mocked with fixtures from e2e/fixtures'
+    }
+    Other = component 'Other services' 'api'
+  }
+}

@@ -9,3 +9,5 @@
 /src/types/models.d.ts
 /storybook-static
 /test-results
+
+# /e2e/likec4/generated

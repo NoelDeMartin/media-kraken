@@ -1,0 +1,13 @@
+{
+    "mcpServers": {
+        "likec4": {
+            "command": "npx",
+            "args": ["-y", "@likec4/mcp@1.62.0"],
+            "env": { "LIKEC4_WORKSPACE": "e2e/likec4" }
+        },
+        "tempo": {
+            "type": "http",
+            "url": "http://localhost:3200/api/mcp"
+        }
+    }
+}
