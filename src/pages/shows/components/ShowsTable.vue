@@ -24,7 +24,7 @@
                     <Link class="text-normal min-h-0 text-base leading-snug" :to="show.route">
                         {{ show.name }}
                     </Link>
-                    <Tooltip v-if="show.hasNotes" :text="show.notesPreview">
+                    <Tooltip v-if="show.notes" :text="show.notes" markdown>
                         <button type="button" class="flex">
                             <i-material-symbols-description-rounded aria-hidden="true" class="size-4 text-gray-400" />
                             <span class="sr-only">{{ $t('media.notes.hasNotes') }}</span>

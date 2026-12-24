@@ -1,5 +1,5 @@
 import type { RangeSliderValue } from '@aerogel/core';
-import { renderMarkdownAsText, translate } from '@aerogel/core';
+import { translate } from '@aerogel/core';
 import { isNullable, isTruthy, type Nullable } from '@noeldemartin/utils';
 
 import type { QueryFilterFields } from '@/lib/composables/useMediaFilters';
@@ -53,10 +53,7 @@ export function renderShowTableItem(show: Show) {
         watchingStatus: show.watchingStatus,
         status: translate(`shows.statuses.${show.watchingStatus}`),
         rating: show.rating,
-        hasNotes: !!show.notes,
-        get notesPreview(): string | undefined {
-            return show.notes ? renderMarkdownAsText(show.notes, { maxLength: 300 }) : undefined;
-        },
+        notes: show.notes,
     };
 }
 

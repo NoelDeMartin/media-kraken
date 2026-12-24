@@ -1,4 +1,4 @@
-import { renderMarkdownAsText, type RangeSliderValue } from '@aerogel/core';
+import type { RangeSliderValue } from '@aerogel/core';
 import { isNullable, isTruthy, type Nullable } from '@noeldemartin/utils';
 
 import type { QueryFilterFields } from '@/lib/composables/useMediaFilters';
@@ -51,10 +51,7 @@ export function renderMovieTableItem(movie: Movie) {
         watchedAt: movie.watchedAt,
         watchDates: movie.watches.map((watch) => watch.endTime ?? null),
         rating: movie.rating,
-        hasNotes: !!movie.notes,
-        get notesPreview(): string | undefined {
-            return movie.notes ? renderMarkdownAsText(movie.notes, { maxLength: 300 }) : undefined;
-        },
+        notes: movie.notes,
     };
 }
 
