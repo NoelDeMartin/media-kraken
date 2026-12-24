@@ -6,12 +6,14 @@
         <title>{{ app.name }}</title>
         <link rel="preconnect" href="https://image.tmdb.org" />
 
-        <!-- prettier-ignore -->
+        <!-- oxfmt-ignore -->
         {{ favicons() }}
         {{ socialMeta() }}
+        {{ css('./src/assets/css/splash.css') }}
     </head>
     <body class="bg-background text-primary-text size-full text-base leading-tight font-normal antialiased">
-        <div id="app" class="loading h-full"></div>
+        {{ splash({ icon: './src/assets/icons/media-kraken.svg' }) }}
+        <div id="app" class="h-full"></div>
         <script type="module" src="./src/main.ts"></script>
     </body>
 </html>

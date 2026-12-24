@@ -1,0 +1,12 @@
+:root {
+    --splash-background: var(--color-background, #fff7f7);
+    --splash-disk: #fed7d7;
+    --splash-track: #f79e9e;
+    --splash-accent: #f05252;
+    --splash-size: min(300px, 70vw);
+    --splash-ring-width: 8px;
+}
+
+:root.dark {
+    --splash-background: var(--color-background, #1b1b1b);
+}

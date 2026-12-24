@@ -172,15 +172,18 @@ watch(
 );
 
 watch(
-    webId,
-    async (url, _, onCleanup) => {
+    [webId, () => Solid.isLoggedIn()],
+    async ([url], [previousUrl], onCleanup) => {
         let stale = false;
         const isStale = () => stale;
 
         onCleanup(() => (stale = true));
 
-        profile.value = null;
-        lists.value = [];
+        if (url !== previousUrl) {
+            profile.value = null;
+            lists.value = [];
+        }
+
         loadingLists.value = false;
         notFound.value = false;
 

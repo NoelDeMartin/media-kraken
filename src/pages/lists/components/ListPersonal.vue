@@ -41,6 +41,7 @@
 import { translate, UI, useLoading } from '@aerogel/core';
 import { LocalFirst } from '@aerogel/plugin-local-first';
 import { Router } from '@aerogel/plugin-routing';
+import { Solid } from '@aerogel/plugin-solid';
 import { computed } from 'vue';
 import IconEdit from '~icons/mdi/pencil';
 import IconDelete from '~icons/ph/trash';
@@ -89,7 +90,9 @@ async function deleteList() {
     }
 
     await runUpdate(async () => {
-        if (canShareList(list) && LocalFirst.online) {
+        await Solid.sessionRestored;
+
+        if (canShareList(list) && (LocalFirst.online || LocalFirst.syncing)) {
             await unpublishList(list);
         }
 
