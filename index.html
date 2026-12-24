@@ -9,9 +9,14 @@
         <!-- prettier-ignore -->
         {{ favicons() }}
         {{ socialMeta() }}
+        {{ css('./src/assets/css/splash.css') }}
     </head>
     <body class="bg-background text-primary-text size-full text-base leading-tight font-normal antialiased">
+        <div id="splash" role="status" aria-label="Loading">
+            <div class="loader">{{ svg('./src/assets/icons/media-kraken.svg') }}</div>
+        </div>
         <div id="app" class="loading h-full"></div>
+        {{ splashJs() }}
         <script type="module" src="./src/main.ts"></script>
     </body>
 </html>

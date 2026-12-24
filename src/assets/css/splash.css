@@ -1,0 +1,43 @@
+#splash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-background, #fff7f7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 600ms ease-in-out;
+}
+
+#splash .loader {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(300px, 70vw);
+    aspect-ratio: 1;
+    border-radius: 100%;
+    background: #fed7d7;
+}
+
+#splash .loader::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 8px solid #f79e9e;
+    border-top-color: #f05252;
+    border-radius: 100%;
+    animation: splash-spin 1s linear infinite;
+}
+
+#splash svg {
+    height: 65%;
+}
+
+@keyframes splash-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

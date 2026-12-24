@@ -88,6 +88,12 @@ function createFollowingListsState(): FollowingListsState {
         loadingLists.value = true;
 
         try {
+            await Solid.sessionRestored;
+
+            if (isStale()) {
+                return;
+            }
+
             const loadedFollowees = await Discovery.fetchFollowees(addedWebIds);
 
             if (isStale()) {

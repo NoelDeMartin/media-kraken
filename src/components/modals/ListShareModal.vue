@@ -96,7 +96,7 @@ import { routeUrl } from '@aerogel/plugin-routing';
 import { Solid } from '@aerogel/plugin-solid';
 import { RadioGroupIndicator, RadioGroupItem, RadioGroupRoot } from 'reka-ui';
 import type { ModelWithUrl } from 'soukai-bis';
-import { computed, onMounted, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import { LIST_VISIBILITY_ICONS } from '@/lib/icons';
 import { canShareList, fetchListVisibility, updateListVisibility } from '@/lib/sharing';
@@ -105,7 +105,7 @@ import type List from '@/models/List';
 
 const { list } = defineProps<{ list: List }>();
 const { close } = useModal();
-const shareableList = canShareList(list) ? list : null;
+const shareableList = computed(() => (canShareList(list) ? list : null));
 const visibility = ref<ListVisibility | null>(null);
 const pendingVisibility = ref<ListVisibility | null>(null);
 const updating = computed(() => !!pendingVisibility.value);
@@ -116,7 +116,7 @@ async function connect() {
     await close();
 
     if (Solid.hasLoggedIn()) {
-        await Solid.reconnect();
+        await Solid.reconnect({ force: true });
 
         return;
     }
@@ -139,12 +139,12 @@ async function retry() {
 }
 
 async function fetchVisibility() {
-    if (!shareableList) {
+    if (!shareableList.value) {
         return;
     }
 
     try {
-        visibility.value = await fetchListVisibility(shareableList);
+        visibility.value = await fetchListVisibility(shareableList.value);
     } catch (fetchError) {
         error.value = { message: 'lists.share.fetchError', source: fetchError, retry: fetchVisibility };
     }
@@ -159,7 +159,9 @@ async function ensureListOwner(targetList: ModelWithUrl<List>) {
 }
 
 async function update(newVisibility: ListVisibility) {
-    if (!shareableList || newVisibility === visibility.value) {
+    const targetList = shareableList.value;
+
+    if (!targetList || newVisibility === visibility.value) {
         return;
     }
 
@@ -167,8 +169,8 @@ async function update(newVisibility: ListVisibility) {
     pendingVisibility.value = newVisibility;
 
     try {
-        await ensureListOwner(shareableList);
-        await updateListVisibility(shareableList, newVisibility);
+        await ensureListOwner(targetList);
+        await updateListVisibility(targetList, newVisibility);
 
         visibility.value = newVisibility;
     } catch (updateError) {
@@ -182,5 +184,5 @@ async function update(newVisibility: ListVisibility) {
     }
 }
 
-onMounted(() => fetchVisibility());
+watch(shareableList, () => fetchVisibility(), { immediate: true });
 </script>
