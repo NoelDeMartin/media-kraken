@@ -66,7 +66,7 @@ import type Show from '@/models/Show';
 
 const { show } = defineProps<{ show: Show }>();
 const { loading: watchingEpisode, run: runWatchEpisode } = useLoading({ min: 0 });
-const { releasedCount, nextEpisode, hasUpcoming } = useShowWatchProgress(show);
+const { releasedCount, nextEpisode, hasUpcoming } = useShowWatchProgress(() => show);
 const hasPendingEpisodes = computed(() => (releasedCount.value ?? 0) > 0);
 const nextEpisodeIn = computed(
     () =>

@@ -156,7 +156,7 @@
 <script setup lang="ts">
 import { translate, UI, useSelection } from '@aerogel/core';
 import { PageDock, Router } from '@aerogel/plugin-routing';
-import { computedModels } from '@aerogel/reactivity';
+import { useModel } from '@aerogel/reactivity';
 import { arraySorted } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 import { computed, ref, watch } from 'vue';
@@ -165,17 +165,21 @@ import IconBulkEdit from '~icons/ph/check-square';
 import { runBulkOperation } from '@/lib/bulkEdit';
 import { sortExternalUrls } from '@/lib/domains';
 import { formatCountries, formatGenres, formatLanguages } from '@/lib/formatting';
-import Episode from '@/models/Episode';
 import type PerformanceRole from '@/models/PerformanceRole';
 import type Person from '@/models/Person';
 import Show from '@/models/Show';
 import Catalog from '@/services/Catalog';
 
 const { show } = defineProps<{ show: ModelWithUrl<Show> }>();
+
+useModel(() => show, {
+    load: ['cast.actor', 'creators', 'note', 'review.rating', 'seasons.episodes.watched', 'watching'],
+});
+
 const externalUrls = computed(() => sortExternalUrls(show.externalUrls));
 const seasons = computed(() => show.seasons && arraySorted(show.seasons, 'number'));
 const bulkEditing = ref(false);
-const allEpisodes = computedModels(Episode, () =>
+const allEpisodes = computed(() =>
     (seasons.value ?? []).flatMap((season) => arraySorted(season.episodes ?? [], 'number')),
 );
 const episodesSelection = useSelection(allEpisodes, { key: 'url' });
@@ -268,11 +272,5 @@ watch(
             bulkEditing.value = false;
         }
     },
-);
-
-watch(
-    () => show,
-    (model) => model.loadAllRelationsIfUnloaded(),
-    { immediate: true },
 );
 </script>

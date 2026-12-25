@@ -64,7 +64,7 @@
 </template>
 
 <script setup lang="ts">
-import { computedModel, useModels } from '@aerogel/reactivity';
+import { useModels } from '@aerogel/reactivity';
 import { isInstanceOf } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 import { computed, onMounted, ref, useTemplateRef } from 'vue';
@@ -76,8 +76,7 @@ import Show from '@/models/Show';
 
 const MAX_RESULTS = 10;
 
-const { list: listProp } = defineProps<{ list: List }>();
-const list = computedModel(() => listProp);
+const { list } = defineProps<{ list: List }>();
 const query = ref('');
 const adding = ref<ModelWithUrl<Media> | null>(null);
 const $input = useTemplateRef('$inputRef');
@@ -102,7 +101,7 @@ async function add(media: ModelWithUrl<Media>) {
     adding.value = media;
 
     try {
-        await list.value.addMedia(media);
+        await list.addMedia(media);
     } finally {
         adding.value = null;
     }

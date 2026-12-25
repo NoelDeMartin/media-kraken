@@ -127,7 +127,6 @@
 import { UI, useKeyboardShortcut } from '@aerogel/core';
 import { PageDock } from '@aerogel/plugin-routing';
 import { useModels } from '@aerogel/reactivity';
-import { arraySorted } from '@noeldemartin/utils';
 import { computed, useTemplateRef } from 'vue';
 import IconSync from '~icons/mdi/sync';
 import IconUpload from '~icons/mdi/upload';
@@ -152,7 +151,12 @@ import Show from '@/models/Show';
 
 const $quickFilter = useTemplateRef('$quickFilterRef');
 const $quickFilterRow = useTemplateRef('$quickFilterRowRef');
-const { models: allShows, loading } = useModels(Show);
+const { models: allShows, loading } = useModels(Show, { orderBy: 'createdAt', direction: 'desc' });
+const { models: showsSearchIndex } = useModels(Show, {
+    orderBy: 'createdAt',
+    direction: 'desc',
+    map: createShowSearchEntry,
+});
 const {
     quickFilter,
     advancedFilters,
@@ -169,8 +173,7 @@ const headerWidthClass = computed(() =>
         : 'max-w-screen-content',
 );
 
-const showsSearchIndex = computed(() => allShows.value.map(createShowSearchEntry));
-const filteredShows = computed(() => {
+const sortedShows = computed(() => {
     if (!quickFilter.value && !hasAdvancedFilters.value) {
         return allShows.value;
     }
@@ -181,7 +184,6 @@ const filteredShows = computed(() => {
         .filter((entry) => showMatchesQuery(entry, searchQuery) && showMatchesFilters(entry, advancedFilters.value))
         .map((entry) => entry.show);
 });
-const sortedShows = computed(() => arraySorted(filteredShows.value, 'createdAt', 'desc'));
 const {
     enabled: bulkEditing,
     selectedUrls,

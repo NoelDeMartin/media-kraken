@@ -1,5 +1,5 @@
 <template>
-    <section v-if="pendingMovies && pendingMovies.length > 0">
+    <section v-if="!loading && pendingMovies.length > 0">
         <div class="flex items-center justify-between">
             <SectionTitle>
                 <i-ph-film-slate class="size-6" />
@@ -25,45 +25,32 @@
 </template>
 
 <script setup lang="ts">
-import { computedModels, useModels } from '@aerogel/reactivity';
-import { arraySorted } from '@noeldemartin/utils';
+import { useModels } from '@aerogel/reactivity';
 import { computed } from 'vue';
 
 import Movie from '@/models/Movie';
 
 const SAMPLE_MOVIES_LENGTH = 10;
 
-const { models: movies, loading: loadingMovies } = useModels(Movie);
-const pendingMovies = computedModels(
-    Movie,
-    () => {
-        if (loadingMovies.value) {
-            return null;
-        }
-
-        const sample: Movie[] = [];
-        const sortedMovies = arraySorted(movies.value, 'createdAt', 'desc');
-
-        for (const movie of sortedMovies) {
-            if (movie.watchingStatus !== 'pending') {
-                continue;
-            }
-
-            sample.push(movie);
-
-            if (sample.length === SAMPLE_MOVIES_LENGTH) {
-                break;
-            }
-        }
-
-        return sample;
-    },
-    { cacheKey: 'pendingMovies' },
-);
+const { models: movies, loading: loadingCollection } = useModels(Movie);
+const {
+    models: pendingMovies,
+    loading: loadingMovies,
+    stale,
+} = useModels(Movie, {
+    load: ['watchActions'],
+    where: (movie) => movie.watchingStatus === 'pending',
+    orderBy: 'createdAt',
+    direction: 'desc',
+    limit: SAMPLE_MOVIES_LENGTH,
+    cacheKey: 'pendingMovies',
+});
+const loading = computed(() => loadingMovies.value && !stale.value);
 
 defineExpose({
-    loading: computed(() => !pendingMovies.value),
+    loading,
+    loadingCollection,
     empty: computed(() => movies.value.length === 0),
-    caughtUp: computed(() => pendingMovies.value?.length === 0),
+    caughtUp: computed(() => !loading.value && pendingMovies.value.length === 0),
 });
 </script>

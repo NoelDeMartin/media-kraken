@@ -127,7 +127,6 @@
 import { UI, useKeyboardShortcut } from '@aerogel/core';
 import { PageDock } from '@aerogel/plugin-routing';
 import { useModels } from '@aerogel/reactivity';
-import { arraySorted } from '@noeldemartin/utils';
 import { computed, useTemplateRef } from 'vue';
 import IconSync from '~icons/mdi/sync';
 import IconUpload from '~icons/mdi/upload';
@@ -152,7 +151,12 @@ import Movie from '@/models/Movie';
 
 const $quickFilter = useTemplateRef('$quickFilterRef');
 const $quickFilterRow = useTemplateRef('$quickFilterRowRef');
-const { models: allMovies, loading } = useModels(Movie);
+const { models: allMovies, loading } = useModels(Movie, { orderBy: 'createdAt', direction: 'desc' });
+const { models: moviesSearchIndex } = useModels(Movie, {
+    orderBy: 'createdAt',
+    direction: 'desc',
+    map: createMovieSearchEntry,
+});
 const {
     quickFilter,
     advancedFilters,
@@ -169,8 +173,7 @@ const headerWidthClass = computed(() =>
         : 'max-w-screen-content',
 );
 
-const moviesSearchIndex = computed(() => allMovies.value.map(createMovieSearchEntry));
-const filteredMovies = computed(() => {
+const sortedMovies = computed(() => {
     if (!quickFilter.value && !hasAdvancedFilters.value) {
         return allMovies.value;
     }
@@ -181,7 +184,6 @@ const filteredMovies = computed(() => {
         .filter((entry) => movieMatchesQuery(entry, searchQuery) && movieMatchesFilters(entry, advancedFilters.value))
         .map((entry) => entry.movie);
 });
-const sortedMovies = computed(() => arraySorted(filteredMovies.value, 'createdAt', 'desc'));
 const {
     enabled: bulkEditing,
     selectedUrls,

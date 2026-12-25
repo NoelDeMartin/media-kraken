@@ -30,7 +30,7 @@ function sortedEntries<T>(items: T[]): MediaStatsEntry<T>[] {
         .sort((a, b) => b.count - a.count);
 }
 
-function getMovieSnapshot(movie: Movie): MovieSnapshot {
+export function getMovieSnapshot(movie: Movie): MovieSnapshot {
     return {
         title: movie.title,
         genreKeys: movie.genreKeys,
@@ -47,7 +47,7 @@ function getMovieSnapshot(movie: Movie): MovieSnapshot {
     };
 }
 
-function getShowSnapshot(show: Show): ShowSnapshot {
+export function getShowSnapshot(show: Show): ShowSnapshot {
     const watchProgress = show.watchProgress.value;
 
     return {
@@ -215,6 +215,10 @@ export function getShowsCount(snapshot: Pick<StatsSnapshot, 'counts'>): number {
 }
 
 export function getStatsSnapshot(movies: Movie[], shows: Show[]): StatsSnapshot {
+    return summarizeSnapshots(movies.map(getMovieSnapshot), shows.map(getShowSnapshot));
+}
+
+export function summarizeSnapshots(movies: MovieSnapshot[], shows: ShowSnapshot[]): StatsSnapshot {
     const movieSnapshots: Record<MovieWatchingStatus, MovieSnapshot[]> = {
         watched: [],
         dropped: [],
@@ -228,11 +232,11 @@ export function getStatsSnapshot(movies: Movie[], shows: Show[]): StatsSnapshot 
     };
 
     for (const movie of movies) {
-        movieSnapshots[movie.watchingStatus].push(getMovieSnapshot(movie));
+        movieSnapshots[movie.watchingStatus].push(movie);
     }
 
     for (const show of shows) {
-        showSnapshots[show.watchingStatus].push(getShowSnapshot(show));
+        showSnapshots[show.watchingStatus].push(show);
     }
 
     const watchedMovies = movieSnapshots.watched;

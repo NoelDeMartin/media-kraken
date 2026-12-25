@@ -44,7 +44,12 @@ import {
     type MediaSearchResult,
     type SearchResult,
 } from '@/lib/composables/useMediaSearch';
-import { findCollectionSearchEntry, indexCollectionMedia, type CollectionSearchIndex } from '@/lib/search-index';
+import {
+    findCollectionSearchEntry,
+    getCollectionMediaEntry,
+    indexCollectionMedia,
+    type CollectionSearchIndex,
+} from '@/lib/search-index';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
 
@@ -62,11 +67,11 @@ const { query, trimmedQuery, loading, results: searchResults, getTMDBResult } = 
 const { value: cachedIndex } = useCache<CollectionSearchIndex>(COLLECTION_INDEX_CACHE_KEY, {
     defaultValue: { movies: {}, shows: {} },
 });
-const { models: movies, loading: loadingMovies } = useModels(Movie);
-const { models: shows, loading: loadingShows } = useModels(Show);
+const { models: movies, loaded: loadedMovies } = useModels(Movie, { map: getCollectionMediaEntry<Movie> });
+const { models: shows, loaded: loadedShows } = useModels(Show, { map: getCollectionMediaEntry<Show> });
 
 const liveIndex = computed<CollectionSearchIndex | null>(() => {
-    if (loadingMovies.value || loadingShows.value) {
+    if (!loadedMovies.value || !loadedShows.value) {
         return null;
     }
 

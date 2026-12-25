@@ -103,13 +103,12 @@
 
 <script setup lang="ts">
 import { Browser, translate } from '@aerogel/core';
-import { computedModel, computedModels } from '@aerogel/reactivity';
 import { computed, ref } from 'vue';
 
 import { runBulkOperation } from '@/lib/bulkEdit';
 import { formatDate } from '@/lib/formatting';
-import Episode from '@/models/Episode';
-import Season from '@/models/Season';
+import type Episode from '@/models/Episode';
+import type Season from '@/models/Season';
 
 const emit = defineEmits<{
     selectEpisode: [episode: Episode, value: boolean, range: boolean];
@@ -117,16 +116,13 @@ const emit = defineEmits<{
 }>();
 
 const {
-    season: seasonProp,
+    season,
     selectable,
     selected = [],
 } = defineProps<{ season: Season; open?: boolean; selectable?: boolean; selected?: string[] }>();
-const season = computedModel(() => seasonProp);
-const episodes = computedModels(Episode, () => season.value.episodes ?? []);
+const episodes = computed(() => season.episodes ?? []);
 const seasonName = computed(() =>
-    season.value.number === 0
-        ? translate('shows.specials')
-        : translate('shows.seasonNumber', { number: season.value.number }),
+    season.number === 0 ? translate('shows.specials') : translate('shows.seasonNumber', { number: season.number }),
 );
 const watchedCount = computed(() => episodes.value.filter((episode) => episode.watched).length);
 const unwatchedEpisodes = computed(() => episodes.value.filter((episode) => !episode.watched));

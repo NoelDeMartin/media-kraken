@@ -27,10 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { computedModel } from '@aerogel/reactivity';
+import type Movie from '@/models/Movie';
 
-import Movie from '@/models/Movie';
-
-const { movie: movieProp } = defineProps<{ movie: Movie }>();
-const movie = computedModel(() => movieProp);
+defineProps<{ movie: Movie }>();
 </script>

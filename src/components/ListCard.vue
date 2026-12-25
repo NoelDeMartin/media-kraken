@@ -63,7 +63,6 @@ export const LIST_PREVIEWS = 4;
 <script setup lang="ts">
 import { translate } from '@aerogel/core';
 import { userDisplayName } from '@aerogel/plugin-solid';
-import { computedModel } from '@aerogel/reactivity';
 import type { SolidUserProfile } from '@noeldemartin/solid-utils';
 import { isTruthy } from '@noeldemartin/utils';
 import { computed } from 'vue';
@@ -71,21 +70,15 @@ import { computed } from 'vue';
 import ListCardVisibilityBadge from '@/components/ListCardVisibilityBadge.vue';
 import type List from '@/models/List';
 
-const {
-    list: listProp,
-    owner,
-    showVisibility,
-    sharing,
-} = defineProps<{
+const { list, owner, showVisibility, sharing } = defineProps<{
     list: List;
     owner?: SolidUserProfile;
     showVisibility?: boolean;
     sharing?: boolean;
 }>();
-const list = computedModel(() => listProp);
 const ownerLabel = computed(() => owner && translate('lists.by', { name: userDisplayName(owner) }));
 const previews = computed(() =>
-    list.value.sortedItems
+    list.sortedItems
         .slice(0, LIST_PREVIEWS)
         .map((item) => item.media)
         .filter(isTruthy),

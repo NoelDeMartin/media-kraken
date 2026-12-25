@@ -12,24 +12,27 @@ export interface CollectionSearchIndex {
     shows: Record<number, CompactCollectionEntry<ShowWatchingStatus>>;
 }
 
-export function indexCollectionMedia<TMedia extends Movie | Show>(
-    items: TMedia[],
-): Record<number, CompactCollectionEntry<TMedia['watchingStatus']>> {
-    const entries: Record<number, CompactCollectionEntry<TMedia['watchingStatus']>> = {};
+export type CollectionMediaEntry<TStatus extends string> = [tmdbId: number, entry: CompactCollectionEntry<TStatus>];
 
-    for (const item of items) {
-        if (item.tmdbId === null) {
-            continue;
-        }
-
-        const remoteUrl = remoteMediaUrl(item.url);
-
-        entries[item.tmdbId] = remoteUrl
-            ? [item.watchingStatus, item.slug, remoteUrl]
-            : [item.watchingStatus, item.slug];
+export function getCollectionMediaEntry<TMedia extends Movie | Show>(
+    media: TMedia,
+): CollectionMediaEntry<TMedia['watchingStatus']> | null {
+    if (media.tmdbId === null) {
+        return null;
     }
 
-    return entries;
+    const remoteUrl = remoteMediaUrl(media.url);
+
+    return [
+        media.tmdbId,
+        remoteUrl ? [media.watchingStatus, media.slug, remoteUrl] : [media.watchingStatus, media.slug],
+    ];
+}
+
+export function indexCollectionMedia<TStatus extends string>(
+    entries: (CollectionMediaEntry<TStatus> | null)[],
+): Record<number, CompactCollectionEntry<TStatus>> {
+    return Object.fromEntries(entries.filter((entry) => entry !== null));
 }
 
 export function findCollectionSearchEntry(

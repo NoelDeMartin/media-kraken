@@ -24,8 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { computedDebounce, computedModels, useModels } from '@aerogel/reactivity';
-import { arraySorted } from '@noeldemartin/utils';
+import { computedDebounce, useModels } from '@aerogel/reactivity';
 import { computed, ref, useTemplateRef } from 'vue';
 
 import { hasUpcomingEpisodes } from '@/lib/episodes';
@@ -37,41 +36,31 @@ const MIN_ROW_SIZE = 2;
 
 const $grid = useTemplateRef('$gridRef');
 const rows = ref(INITIAL_ROWS);
-const { models: shows, loading: loadingShows } = useModels(Show);
-const activeShows = computedModels(Show, () => shows.value.filter((show) => show.watchingStatus === 'watching'));
-const upcomingShows = computedModels(
-    Show,
-    () => {
-        if (loadingShows.value) {
-            return null;
-        }
-
-        const filtered = activeShows.value.filter(
-            (show) => show.watchProgress.value && hasUpcomingEpisodes(show.watchProgress.value),
-        );
-
-        return arraySorted(filtered, (a, b) => {
-            const aTime = a.watchProgress.value?.lastWatchedAt?.getTime() ?? -1;
-            const bTime = b.watchProgress.value?.lastWatchedAt?.getTime() ?? -1;
-
-            if (aTime !== bTime) {
-                return bTime - aTime;
-            }
-
-            return (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0);
-        });
-    },
-    { watchComputedAttributes: ['watchProgress'], cacheKey: 'upcomingShows' },
-);
+const { models: shows, loading: loadingCollection } = useModels(Show);
+const {
+    models: upcomingShows,
+    loading: loadingShows,
+    stale,
+} = useModels(Show, {
+    load: ['watching', 'watchProgress'],
+    where: (show) =>
+        show.watchingStatus === 'watching' &&
+        !!show.watchProgress.value &&
+        hasUpcomingEpisodes(show.watchProgress.value),
+    orderBy: (show) => [show.watchProgress.value?.lastWatchedAt, show.createdAt],
+    direction: 'desc',
+    cacheKey: 'upcomingShows',
+});
+const loading = computed(() => loadingShows.value && !stale.value);
 const debouncedOrder = computedDebounce(
     {
         delay: 3000,
         shouldDebounce: (next, prev) => Boolean(next && prev),
     },
-    () => upcomingShows.value?.map((show) => show.url) ?? null,
+    () => (loading.value ? null : upcomingShows.value.map((show) => show.url)),
 );
 const orderedUpcomingShows = computed(() => {
-    if (!upcomingShows.value) {
+    if (loading.value) {
         return null;
     }
 
@@ -103,8 +92,9 @@ const visibleShows = computed(() => orderedUpcomingShows.value?.slice(0, visible
 const remainingShowsCount = computed(() => Math.max(0, (orderedUpcomingShows.value?.length ?? 0) - visibleLimit.value));
 
 defineExpose({
-    loading: computed(() => !upcomingShows.value),
+    loading,
+    loadingCollection,
     empty: computed(() => shows.value.length === 0),
-    caughtUp: computed(() => upcomingShows.value?.length === 0),
+    caughtUp: computed(() => !loading.value && upcomingShows.value.length === 0),
 });
 </script>

@@ -4,7 +4,7 @@ import { tmdbMovieUrl, tmdbShowUrl } from '@/lib/tmdb';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
 
-import { findCollectionSearchEntry, indexCollectionMedia } from './search-index';
+import { findCollectionSearchEntry, getCollectionMediaEntry, indexCollectionMedia } from './search-index';
 
 describe('Collection search index', () => {
     it('stores compact entries and reconstructs routes', () => {
@@ -17,8 +17,8 @@ describe('Collection search index', () => {
 
         // Act
         const index = {
-            movies: indexCollectionMedia([localMovie]),
-            shows: indexCollectionMedia([remoteShow]),
+            movies: indexCollectionMedia([getCollectionMediaEntry(localMovie)]),
+            shows: indexCollectionMedia([getCollectionMediaEntry(remoteShow)]),
         };
 
         // Assert

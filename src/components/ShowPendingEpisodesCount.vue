@@ -12,5 +12,5 @@ import { useShowWatchProgress } from '@/lib/composables/useShowWatchProgress';
 import type Show from '@/models/Show';
 
 const { show } = defineProps<{ show: Show; langKey?: string }>();
-const { releasedCount } = useShowWatchProgress(show);
+const { releasedCount } = useShowWatchProgress(() => show);
 </script>

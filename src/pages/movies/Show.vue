@@ -118,8 +118,9 @@
 <script setup lang="ts">
 import { Browser, translate } from '@aerogel/core';
 import { Router } from '@aerogel/plugin-routing';
+import { useModel } from '@aerogel/reactivity';
 import type { ModelWithUrl } from 'soukai-bis';
-import { computed, watch } from 'vue';
+import { computed } from 'vue';
 
 import { sortExternalUrls } from '@/lib/domains';
 import { formatDate, formatDuration, formatCountries, formatGenres, formatLanguages } from '@/lib/formatting';
@@ -128,6 +129,11 @@ import type PerformanceRole from '@/models/PerformanceRole';
 import type Person from '@/models/Person';
 
 const { movie } = defineProps<{ movie: ModelWithUrl<Movie> }>();
+
+useModel(() => movie, {
+    load: ['cast.actor', 'directors', 'note', 'review.rating', 'watchActions'],
+});
+
 const externalUrls = computed(() => sortExternalUrls(movie.externalUrls));
 const watchingStatusTitle = computed(() => {
     if (movie.watchCount > 1) {
@@ -169,10 +175,4 @@ const details = computed(() => {
         },
     ].filter((detail) => detail.value);
 });
-
-watch(
-    () => movie,
-    (model) => model.loadAllRelationsIfUnloaded(),
-    { immediate: true },
-);
 </script>

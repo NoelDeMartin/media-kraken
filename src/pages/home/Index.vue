@@ -18,7 +18,9 @@ import { computed, useTemplateRef } from 'vue';
 
 const $shows = useTemplateRef('$showsRef');
 const $movies = useTemplateRef('$moviesRef');
-const loading = computed(() => ($shows.value?.loading ?? true) || ($movies.value?.loading ?? true));
-const isEmpty = computed(() => Boolean($shows.value?.empty && $movies.value?.empty));
 const isCaughtUp = computed(() => Boolean($shows.value?.caughtUp && $movies.value?.caughtUp));
+const isEmpty = computed(() => isCaughtUp.value && Boolean($shows.value?.empty && $movies.value?.empty));
+const loadingSections = computed(() => ($shows.value?.loading ?? true) || ($movies.value?.loading ?? true));
+const loadingCollection = computed(() => $shows.value?.loadingCollection || $movies.value?.loadingCollection);
+const loading = computed(() => loadingSections.value || (isEmpty.value && loadingCollection.value));
 </script>
