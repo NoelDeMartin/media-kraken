@@ -5,6 +5,7 @@ import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
     plugins: [Aerogel({ baseUrl: 'https://media-kraken.noeldemartin.com', name: 'Media Kraken' }), Workspace()],
+    optimizeDeps: { include: ['papaparse'] },
     fmt,
     lint: { extends: [lint] },
 });

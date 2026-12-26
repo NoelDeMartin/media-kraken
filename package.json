@@ -14,7 +14,7 @@
         "e2e:open": "UI=true playwright test --ui",
         "e2e:run": "playwright test",
         "e2e:serve-app": "vp dev --port 5001 --mode testing",
-        "e2e:serve-pod": "community-solid-server -l warn",
+        "e2e:serve-pod": "community-solid-server -c ./node_modules/@aerogel/playwright/config/community-solid-server.json -l error",
         "e2e:test:chromium": "start-server-and-test e2e:serve-app http-get://localhost:5001 e2e:serve-pod http-get://localhost:3000 'vp run e2e:run --project=chromium'",
         "e2e:test:firefox": "start-server-and-test e2e:serve-app http-get://localhost:5001 e2e:serve-pod http-get://localhost:3000 'vp run e2e:run --project=firefox'",
         "e2e:test:webkit": "start-server-and-test e2e:serve-app http-get://localhost:5001 e2e:serve-pod http-get://localhost:3000 'vp run e2e:run --project=webkit'",
