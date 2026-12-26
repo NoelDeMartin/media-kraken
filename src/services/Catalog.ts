@@ -26,7 +26,7 @@ import { imdbUrl } from '@/lib/imdb';
 import type { Media } from '@/lib/media';
 import type { ExternalMovie, ExternalShow, ExternalUntypedMedia } from '@/lib/parsers/MediaParser';
 import {
-    getEpisodeAttributes,
+    attachEpisodeWithSeasonUrl,
     getSeasonAttributes,
     getShowEndDate,
     getShowState,
@@ -270,9 +270,7 @@ export class CatalogService extends Service {
                     const season = await show.relatedSeasons.create(getSeasonAttributes(tmdbSeason.season));
 
                     for (const tmdbEpisode of tmdbSeason.details.episodes) {
-                        const episode = season.relatedEpisodes.attach(getEpisodeAttributes(tmdbEpisode), {
-                            mintUrl: true,
-                        });
+                        const episode = attachEpisodeWithSeasonUrl(season, tmdbEpisode);
 
                         if (options.watchingStatus === 'completed') {
                             episode.relatedWatched.attach({ date: new Date() });

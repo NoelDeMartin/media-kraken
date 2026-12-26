@@ -1,10 +1,11 @@
 import { Browser, translate } from '@aerogel/core';
 import { LocalFirst } from '@aerogel/plugin-local-first';
-import { isNullable, stringToSlug } from '@noeldemartin/utils';
+import { getTrackedModels, loadTrackedModels } from '@aerogel/reactivity';
+import { arrayFilter, isNullable, stringToSlug } from '@noeldemartin/utils';
 import { ComputedAttribute } from 'soukai-bis';
 
 import MediaNotFoundError from '@/lib/errors/MediaNotFoundError';
-import { mediaDisplayName, type Media } from '@/lib/media';
+import { getMediaType, mediaDisplayName, type Media, type MediaType } from '@/lib/media';
 import {
     isInvalidExternalMedia,
     isSkippedExternalMedia,
@@ -53,6 +54,7 @@ export interface ImportMediaJobResult {
 export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMediaJobResult> {
     private readonly failedShows = new Set<string>();
     private readonly showsToRefresh = new Set<Show>();
+    private readonly existingMedia = new Map<string, Media>();
 
     constructor(data: ExternalMedia[]) {
         super(data);
@@ -72,10 +74,16 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
             unprocessed: [],
         };
 
-        const [existingMovies, existingShows] = await Promise.all([Movie.all(), Show.all({ depth: Show.sync.depth })]);
+        await Promise.all([loadTrackedModels(Movie), loadTrackedModels(Show)]);
+
+        const existingMovies = getTrackedModels(Movie);
+        const existingShows = getTrackedModels(Show);
 
         this.failedShows.clear();
         this.showsToRefresh.clear();
+        this.existingMedia.clear();
+
+        [...existingMovies, ...existingShows].forEach((media) => this.trackExistingMedia(media));
 
         try {
             for (const [index, media] of this.items.entries()) {
@@ -86,7 +94,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
                 }
 
                 try {
-                    await this.importMediaItem(media, existingMovies, existingShows, result);
+                    await this.importMediaItem(media, existingShows, result);
                 } catch (error) {
                     if (!isInvalidExternalMedia(media) && !isSkippedExternalMedia(media) && media.type === 'show') {
                         this.recordFailedShow(media);
@@ -115,7 +123,6 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
 
     private async importMediaItem(
         media: ExternalMedia,
-        existingMovies: Movie[],
         existingShows: Show[],
         result: ImportMediaJobResult,
     ): Promise<void> {
@@ -159,10 +166,11 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
             return;
         }
 
-        const existingCollection: Media[] = resolved.type === 'movie' ? existingMovies : existingShows;
-        const matchingInCollection = existingCollection.find((existing) => this.isSameMedia(existing, resolved, media));
+        const matchingInCollection = this.findExistingMedia(resolved, media);
 
         if (matchingInCollection) {
+            await matchingInCollection.loadRelationIfUnloaded('review');
+
             const importedRating = matchingInCollection.rating === null ? media.rating : null;
 
             if (!isNullable(importedRating)) {
@@ -193,7 +201,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
             });
 
             result.added.push(savedMovie);
-            existingMovies.push(savedMovie);
+            this.trackExistingMedia(savedMovie);
 
             return;
         }
@@ -207,6 +215,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
 
         result.added.push(savedShow);
         existingShows.push(savedShow);
+        this.trackExistingMedia(savedShow);
     }
 
     private async importEpisode(
@@ -399,23 +408,35 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
         });
     }
 
-    private isSameMedia(
-        existing: Media,
+    private trackExistingMedia(media: Media): void {
+        for (const key of this.getMediaKeys(getMediaType(media), media)) {
+            if (this.existingMedia.has(key)) {
+                continue;
+            }
+
+            this.existingMedia.set(key, media);
+        }
+    }
+
+    private findExistingMedia(
         resolved: ResolvedExternalMedia,
         media: { imdbId?: string; wikidataId?: string },
-    ): boolean {
-        if (existing.tmdbId === resolved.tmdb.id) {
-            return true;
-        }
+    ): Media | undefined {
+        const { imdbId, wikidataId } = media;
 
-        if (media.imdbId && existing.imdbId === media.imdbId) {
-            return true;
-        }
+        return this.getMediaKeys(resolved.type, { tmdbId: resolved.tmdb.id, imdbId, wikidataId })
+            .map((key) => this.existingMedia.get(key))
+            .find((existing) => !!existing);
+    }
 
-        if (media.wikidataId && existing.wikidataId === media.wikidataId) {
-            return true;
-        }
-
-        return false;
+    private getMediaKeys(
+        type: MediaType,
+        { tmdbId, imdbId, wikidataId }: Partial<Pick<Media, 'tmdbId' | 'imdbId' | 'wikidataId'>>,
+    ): string[] {
+        return arrayFilter([
+            tmdbId && `${type}:tmdb:${tmdbId}`,
+            imdbId && `${type}:imdb:${imdbId}`,
+            wikidataId && `${type}:wikidata:${wikidataId}`,
+        ]);
     }
 }

@@ -20,23 +20,31 @@ function attachSeason(show: Show, attributes: GetModelInput<typeof Season>): Sea
     return show.relatedSeasons.attach(season);
 }
 
+function getEpisodeAttributes(episode: TMDBEpisode): GetModelInput<typeof Episode> {
+    return {
+        name: episode.name,
+        number: episode.episode_number,
+        publishedAt: episode.air_date ? new Date(episode.air_date) : undefined,
+    };
+}
+
 export interface ShowState {
     ended: boolean;
     episodesCount: number;
     pendingCount: number;
 }
 
+export function attachEpisodeWithSeasonUrl(season: Season, tmdbEpisode: TMDBEpisode): Episode {
+    const episode = season.relatedEpisodes.attach(getEpisodeAttributes(tmdbEpisode));
+
+    episode.mintUrl();
+
+    return episode;
+}
+
 export function getSeasonAttributes(season: Pick<TMDBSeasonEpisodes, 'season_number'>): GetModelInput<typeof Season> {
     return {
         number: season.season_number,
-    };
-}
-
-export function getEpisodeAttributes(episode: TMDBEpisode): GetModelInput<typeof Episode> {
-    return {
-        name: episode.name,
-        number: episode.episode_number,
-        publishedAt: episode.air_date ? new Date(episode.air_date) : undefined,
     };
 }
 
@@ -74,13 +82,12 @@ export async function saveShowSeasons(show: Show, seasons: TMDBSeasonEpisodes[])
         season.setAttributes(seasonAttributes);
 
         for (const tmdbEpisode of tmdbSeason.episodes) {
-            const episodeAttributes = getEpisodeAttributes(tmdbEpisode);
             const episode = season.episodes?.find((episode) => episode.number === tmdbEpisode.episode_number);
 
             if (episode) {
-                episode.setAttributes(episodeAttributes);
+                episode.setAttributes(getEpisodeAttributes(tmdbEpisode));
             } else {
-                season.relatedEpisodes.attach(episodeAttributes);
+                attachEpisodeWithSeasonUrl(season, tmdbEpisode);
             }
         }
 

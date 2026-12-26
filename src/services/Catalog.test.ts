@@ -290,7 +290,10 @@ describe('Catalog service', () => {
 
         const episodes = freshShow.seasons?.flatMap((season) => season.episodes ?? []) ?? [];
 
-        expect(episodes).toHaveLength(2);
+        expect(episodes.map((episode) => episode.getDocumentUrl())).toEqual([
+            `${show.getContainerUrl()}season-1/episode-1`,
+            `${show.getContainerUrl()}season-1/episode-2`,
+        ]);
         expect(episodes.every((episode) => !!episode.watched)).toBe(true);
         expect(freshShow.watchProgress.value?.watchedEpisodes).toBe(2);
     });

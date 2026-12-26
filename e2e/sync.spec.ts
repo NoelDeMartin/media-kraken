@@ -13,6 +13,7 @@ import {
 } from '@aerogel/playwright';
 import { requiredFixture } from '@e2e/lib/fixtures';
 import { test, expect } from '@e2e/lib/setup';
+import { seedShow } from '@e2e/lib/shows';
 
 test.beforeEach(async ({ page }) => {
     await solidUseNewAccount();
@@ -69,6 +70,24 @@ test('Import a movie from tmdb', async ({ page }) => {
             name: 'The Matrix',
         }),
     );
+});
+
+test('Import a show from tmdb', async ({ page }) => {
+    const createDocument = interceptRequests(page, 'PATCH', podUrl('/shows/*'));
+
+    await localFirstLogin(page);
+    await seedShow(page);
+    await waitSync(page);
+
+    const seasonUrl = podUrl('/shows/breaking-bad-2008/season-1');
+    const episodeUrls = [1, 2, 3, 4, 5, 6, 7].map((number) => `${seasonUrl}/episode-${number}`);
+    const documentUrls = createDocument.all.map((request) => request.url);
+
+    expect(Array.from(new Set(documentUrls)).sort()).toEqual([
+        podUrl('/shows/breaking-bad-2008/index'),
+        ...episodeUrls,
+    ]);
+    expect(createDocument.first(`${seasonUrl}/episode-1`)?.body).toContain('Pilot');
 });
 
 test('Delete movies', async ({ page }) => {

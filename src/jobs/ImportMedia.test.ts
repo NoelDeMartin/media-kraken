@@ -1,3 +1,4 @@
+import { getTrackedModels, loadTrackedModels } from '@aerogel/reactivity';
 import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { tmdbShowUrl } from '@/lib/tmdb';
@@ -220,6 +221,48 @@ describe('ImportMedia job', () => {
         existingShow.mintUrl();
         existingShow.setRating(8);
         await existingShow.save();
+
+        vi.spyOn(TMDB.requireInstance(), 'findByImdbId').mockResolvedValue({
+            movie: null,
+            show: {
+                id: 1396,
+                name: 'Breaking Bad',
+                first_air_date: '2008-01-20',
+                poster_path: null,
+                backdrop_path: null,
+            },
+        });
+        const getShowSpy = vi.spyOn(TMDB.requireInstance(), 'getShow');
+
+        const job = new ImportMedia([{ imdbId: 'tt0903747', rating: 10, raw: {} }]);
+
+        // Act
+        const result = await job.process();
+
+        // Assert
+        expect(getShowSpy).not.toHaveBeenCalled();
+        expect(result.added).toHaveLength(0);
+        expect(result.ignored).toHaveLength(1);
+
+        const reloaded = await Show.findOrFail(existingShow.requireUrl());
+        await reloaded.loadRelation('review');
+        expect(reloaded.rating).toBe(8);
+    });
+
+    it('preserves existing show rating when the review is not loaded', async () => {
+        // Arrange
+        const existingShow = new Show({
+            name: 'Breaking Bad',
+            startDate: new Date('2008-01-20'),
+            externalUrls: [tmdbShowUrl(1396)],
+        });
+
+        existingShow.mintUrl();
+        existingShow.setRating(8);
+        await existingShow.save();
+        await loadTrackedModels(Show);
+
+        getTrackedModels(Show).forEach((show) => show.relatedReview.unload());
 
         vi.spyOn(TMDB.requireInstance(), 'findByImdbId').mockResolvedValue({
             movie: null,
