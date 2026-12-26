@@ -31,7 +31,7 @@ function handleRequest(url: URL) {
     const showMatch = url.pathname.match(/^\/3\/tv\/(\d+)$/);
 
     if (showMatch) {
-        return fixture(`/tv/${showMatch[1]}.json`);
+        return handleShow(showMatch[1] as string, url.searchParams.get('append_to_response')?.split(',') ?? []);
     }
 
     const externalIdsMatch = url.pathname.match(/^\/3\/tv\/(\d+)\/external_ids$/);
@@ -61,6 +61,21 @@ function handleRequest(url: URL) {
     }
 
     return null;
+}
+
+function handleShow(id: string, appendToResponse: string[]) {
+    const show = fixture(`/tv/${id}.json`);
+
+    if (!show) {
+        return null;
+    }
+
+    const seasons = appendToResponse
+        .filter((path) => path.startsWith('season/'))
+        .map((path) => [path, fixture(`/tv/${id}/${path}.json`)] as const)
+        .flatMap(([path, season]) => (season ? [[path, JSON.parse(season)]] : []));
+
+    return JSON.stringify({ ...(JSON.parse(show) as object), ...Object.fromEntries(seasons) });
 }
 
 function handleSearch(query: string) {

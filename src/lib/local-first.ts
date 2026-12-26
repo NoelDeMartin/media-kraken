@@ -1,9 +1,10 @@
 import { translate } from '@aerogel/core';
 import localFirst from '@aerogel/plugin-local-first';
-import type { ConflictHandlerResult, ResourceConflictPrompt } from '@aerogel/plugin-local-first';
+import type { ConflictHandlerResult, CustomSyncStatus, ResourceConflictPrompt } from '@aerogel/plugin-local-first';
 import type { SolidDocument } from '@noeldemartin/solid-utils';
 import { isFileConflict } from 'soukai-bis';
 import type { ResourceConflict, SyncConflict } from 'soukai-bis';
+import { computed } from 'vue';
 
 import { getMediaType, mediaDisplayName } from '@/lib/media';
 import type { Media } from '@/lib/media';
@@ -11,6 +12,7 @@ import List from '@/models/List';
 import ListItem from '@/models/ListItem';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
+import EpisodesSync from '@/services/EpisodesSync';
 
 function getConflictDocument(conflict: ResourceConflict): SolidDocument {
     return conflict.type === 'resource-deleted-remotely' ? conflict.localDocument : conflict.remoteDocument;
@@ -86,7 +88,39 @@ async function handleConflict(conflict: SyncConflict): Promise<ConflictHandlerRe
     };
 }
 
+function getEpisodesSyncStatus(): CustomSyncStatus | null {
+    if (EpisodesSync.progress?.status !== 'running' && EpisodesSync.progress?.status !== 'paused') {
+        return null;
+    }
+
+    const { status, completed, total } = EpisodesSync.progress;
+
+    return {
+        label: translate(`shows.episodesSync.${status}`),
+        details: total > 0 ? translate('shows.episodesSync.progress', { completed, total }) : undefined,
+        progress: completed / Math.max(total, 1),
+        paused: status === 'paused',
+    };
+}
+
 // oxlint-disable-next-line typescript/explicit-module-boundary-types
 export default function () {
-    return localFirst({ handleConflict });
+    return localFirst({
+        handleConflict,
+        syncs: [
+            {
+                status: computed(getEpisodesSyncStatus),
+                pause: () => EpisodesSync.pause(),
+                resume: () => EpisodesSync.resume(),
+                stop: () => EpisodesSync.stop(),
+                advancedOption: {
+                    langKey: 'shows.episodesSync.startup',
+                    enabled: computed({
+                        get: () => EpisodesSync.runOnStartup,
+                        set: (enabled) => (EpisodesSync.runOnStartup = enabled),
+                    }),
+                },
+            },
+        ],
+    });
 }

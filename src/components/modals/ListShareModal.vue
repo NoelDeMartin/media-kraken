@@ -6,7 +6,7 @@
             </p>
             <div class="mt-4 flex justify-end gap-2">
                 <Button variant="secondary" @click="close()">{{ $t('ui.cancel') }}</Button>
-                <Button @click="connect()">
+                <Button :disabled="$episodesSync.running" @click="connect()">
                     {{ $solid.hasLoggedIn() ? $t('lists.share.reconnect') : $t('lists.share.connect') }}
                 </Button>
             </div>

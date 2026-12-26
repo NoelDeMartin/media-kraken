@@ -1,9 +1,13 @@
 import { Cache, Events, Lang, env } from '@aerogel/core';
-import { arrayFilter, facade, objectFromEntries } from '@noeldemartin/utils';
+import { arrayChunk, arrayFilter, facade, isTruthy, objectFromEntries } from '@noeldemartin/utils';
 import { watch } from 'vue';
 import { z } from 'zod';
 
+import TMDBUnavailableError from '@/lib/errors/TMDBUnavailableError';
+
 import Service from './TMDB.state';
+
+const MAX_APPENDED_RESPONSES = 20;
 
 const TMDBMovieSchema = z.object({
     id: z.number(),
@@ -140,9 +144,21 @@ const TMDBShowDetailsSchema = TMDBShowSchema.extend(TMDBMediaDetailsSchema.shape
         .transform((val) => val ?? []),
     number_of_seasons: z.number().nullish(),
     number_of_episodes: z.number().nullish(),
+    status: z.string().nullish(),
+    last_air_date: z.string().nullish(),
 });
 
 const TMDBSeasonDetailsSchema = TMDBSeasonSchema.extend({ episodes: z.array(TMDBEpisodeSchema) });
+
+const TMDBSeasonEpisodesSchema = TMDBSeasonDetailsSchema.pick({ season_number: true, episodes: true });
+
+const TMDBShowUpdatesSchema = TMDBShowDetailsSchema.pick({
+    seasons: true,
+    number_of_seasons: true,
+    number_of_episodes: true,
+    status: true,
+    last_air_date: true,
+}).catchall(z.unknown());
 
 const SearchMovieResultSchema = TMDBMovieSchema.extend({
     media_type: z.literal('movie'),
@@ -290,6 +306,8 @@ export type TMDBMovieSearchResult = z.infer<typeof SearchMovieResultSchema>;
 export type TMDBShowSearchResult = z.infer<typeof SearchShowResultSchema>;
 export type TMDBSearchResult = TMDBMovieSearchResult | TMDBShowSearchResult;
 export type TMDBSeasonDetails = z.infer<typeof TMDBSeasonDetailsSchema>;
+export type TMDBSeasonEpisodes = z.infer<typeof TMDBSeasonEpisodesSchema>;
+export type TMDBShowUpdates = z.infer<typeof TMDBShowUpdatesSchema>;
 export type TMDBMediaWithStaff<T extends TMDBMediaDetails = TMDBMediaDetails> = Omit<T, 'credits'> & {
     cast?: TMDBCastCredit[];
 };
@@ -397,6 +415,34 @@ export class TMDBService extends Service {
             : [];
 
         return { details, externalIds: details.external_ids ?? {}, seasons };
+    }
+
+    public async getShowUpdates(
+        id: number,
+        seasonNumbers: number[],
+    ): Promise<{ details: TMDBShowUpdates; seasons: TMDBSeasonEpisodes[] }> {
+        const responses = await Promise.all(
+            arrayChunk(seasonNumbers, MAX_APPENDED_RESPONSES).map((numbers) =>
+                this.request(
+                    TMDBShowUpdatesSchema,
+                    `tv/${id}`,
+                    this.getAppendToResponseParameters(numbers.map((number) => `season/${number}`)),
+                ),
+            ),
+        );
+
+        const [details] = responses;
+
+        if (!details) {
+            throw new Error('At least one season is required to get show updates');
+        }
+
+        const seasons = seasonNumbers
+            .map((number) => responses.map((response) => response[`season/${number}`]).find(isTruthy))
+            .filter(isTruthy)
+            .map((season) => TMDBSeasonEpisodesSchema.parse(season));
+
+        return { details, seasons };
     }
 
     public async getShowExternalIds(id: number): Promise<TMDBExternalIds> {
@@ -593,7 +639,13 @@ export class TMDBService extends Service {
             url.searchParams.append(key, String(value));
         });
 
-        const response = await fetch(url.href);
+        const response = await fetch(url.href).catch((error) => {
+            throw new TMDBUnavailableError('request failed', { cause: error });
+        });
+
+        if (response.status === 429 || response.status >= 500) {
+            throw new TMDBUnavailableError(`${response.status} ${response.statusText}`);
+        }
 
         if (!response.ok) {
             throw new Error(`TMDB API error: ${response.status} ${response.statusText}`);

@@ -9,6 +9,8 @@ import { matchesAny, matchesRange, personFilterKey, toSearchText } from '@/lib/m
 import type Show from '@/models/Show';
 import type { ShowWatchingStatus } from '@/models/ShowWatching';
 
+const WATCHING_STATUSES_WITHOUT_SEASONS = ['dropped', 'pending'] satisfies ShowWatchingStatus[];
+
 export type ShowsFilter = {
     watchingStatus?: Nullable<ShowWatchingStatus>;
     genres?: Nullable<GenreKey[]>;
@@ -55,6 +57,10 @@ export function renderShowTableItem(show: Show) {
         rating: show.rating,
         notes: show.notes,
     };
+}
+
+export function ignoresSeasons(watchingStatus: ShowWatchingStatus): boolean {
+    return WATCHING_STATUSES_WITHOUT_SEASONS.includes(watchingStatus);
 }
 
 export function hasActiveShowFilters(filters: Nullable<ShowsFilter>): boolean {

@@ -106,7 +106,16 @@ export class FakeTMDBService extends TMDBService {
                     return this.paginate(this.toResults(SHOWS.filter((item) => item.id !== show.id)));
                 }
 
-                return show;
+                const appended = String(parameters.append_to_response ?? '').split(',');
+
+                return {
+                    ...show,
+                    ...Object.fromEntries(
+                        show.seasons
+                            ?.map((season) => [`season/${season.season_number}`, season] as const)
+                            .filter(([key]) => appended.includes(key)) ?? [],
+                    ),
+                };
             }
         }
 

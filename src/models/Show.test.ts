@@ -206,6 +206,7 @@ describe('Show model', () => {
             watchedEpisodes: 0,
             watchedSeasons: 0,
             lastWatchedAt: null,
+            lastReleasedAt: publishedAt,
         });
 
         s1e1.relatedWatched.attach(new EpisodeWatched({ episodeUrl: 'local://shows/test-show/season-1/episode-1#it' }));
@@ -244,6 +245,7 @@ describe('Show model', () => {
             watchedEpisodes: 3,
             watchedSeasons: 1,
             lastWatchedAt: latest,
+            lastReleasedAt: publishedAt,
         });
     });
 });

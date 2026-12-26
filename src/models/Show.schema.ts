@@ -8,11 +8,16 @@ import BaseMedia from '@/models/BaseMedia';
 
 import type { PendingEpisode, ShowCredits, WatchProgress } from './Show';
 
+function latestDate(current: Date | null, date: Date): Date {
+    return !current || date.getTime() > current.getTime() ? date : current;
+}
+
 export default defineSchema(BaseMedia, {
     rdfClass: 'TVSeries',
     fields: {
         name: string().useAsContainerSlug(),
         startDate: date().rdfProperty('startDate').optional(),
+        endDate: date().rdfProperty('endDate').optional(),
         backdropUrl: url().rdfProperty('thumbnailUrl').optional(),
         creatorUrls: array(url()).rdfProperty('creator').default([]),
         seasonUrls: array(url()).rdfProperty('containsSeason').default([]),
@@ -34,6 +39,7 @@ export default defineSchema(BaseMedia, {
                 let watchedEpisodes = 0;
                 let watchedSeasons = 0;
                 let lastWatchedAt: Date | null = null;
+                let lastReleasedAt: Date | null = null;
 
                 for (const season of loaded(show, 'seasons')) {
                     const seasonEpisodes = loaded(season, 'episodes');
@@ -45,8 +51,12 @@ export default defineSchema(BaseMedia, {
                         if (watched) {
                             seasonWatchedEpisodes++;
 
-                            if (watched.date && (!lastWatchedAt || watched.date.getTime() > lastWatchedAt.getTime())) {
-                                lastWatchedAt = watched.date;
+                            if (watched.date) {
+                                lastWatchedAt = latestDate(lastWatchedAt, watched.date);
+                            }
+
+                            if (season.number !== 0 && episode.publishedAt) {
+                                lastReleasedAt = latestDate(lastReleasedAt, episode.publishedAt);
                             }
                         } else if (season.number !== 0 && episode.url && episode.publishedAt) {
                             const pendingEpisode: PendingEpisode = {
@@ -59,6 +69,7 @@ export default defineSchema(BaseMedia, {
 
                             if (pendingEpisode.publishedAt.getTime() < NOW) {
                                 releasedPendingCount++;
+                                lastReleasedAt = latestDate(lastReleasedAt, pendingEpisode.publishedAt);
 
                                 if (!nextReleasedEpisode || isEarlierEpisode(pendingEpisode, nextReleasedEpisode)) {
                                     nextReleasedEpisode = pendingEpisode;
@@ -87,6 +98,7 @@ export default defineSchema(BaseMedia, {
                     watchedEpisodes,
                     watchedSeasons,
                     lastWatchedAt,
+                    lastReleasedAt,
                 };
             },
         },

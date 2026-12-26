@@ -109,6 +109,8 @@ import { runBulkOperation } from '@/lib/bulkEdit';
 import { formatDate } from '@/lib/formatting';
 import type Episode from '@/models/Episode';
 import type Season from '@/models/Season';
+import type Show from '@/models/Show';
+import EpisodesSync from '@/services/EpisodesSync';
 
 const emit = defineEmits<{
     selectEpisode: [episode: Episode, value: boolean, range: boolean];
@@ -116,10 +118,11 @@ const emit = defineEmits<{
 }>();
 
 const {
+    show,
     season,
     selectable,
     selected = [],
-} = defineProps<{ season: Season; open?: boolean; selectable?: boolean; selected?: string[] }>();
+} = defineProps<{ show: Show; season: Season; open?: boolean; selectable?: boolean; selected?: string[] }>();
 const episodes = computed(() => season.episodes ?? []);
 const seasonName = computed(() =>
     season.number === 0 ? translate('shows.specials') : translate('shows.seasonNumber', { number: season.number }),
@@ -162,6 +165,8 @@ async function watchEpisode(episode: Episode) {
     } finally {
         loadingEpisode.value = null;
     }
+
+    await EpisodesSync.completeShowIfFinished(show);
 }
 
 async function watchSeason(): Promise<void> {
@@ -170,5 +175,6 @@ async function watchSeason(): Promise<void> {
         operation: (episode) => episode.watch(),
         successMessage: (count) => translate('shows.bulkEdit.watched', count),
     });
+    await EpisodesSync.completeShowIfFinished(show);
 }
 </script>

@@ -13,6 +13,7 @@ import {
     type ExternalEpisode,
     type ExternalMedia,
 } from '@/lib/parsers/MediaParser';
+import { ignoresSeasons } from '@/lib/shows';
 import type Episode from '@/models/Episode';
 import Movie from '@/models/Movie';
 import type Season from '@/models/Season';
@@ -20,6 +21,7 @@ import Show from '@/models/Show';
 import type { ShowWatchingStatus } from '@/models/ShowWatching';
 import type { MovieWatchingStatus } from '@/models/WatchAction';
 import Catalog, { type ResolvedExternalMedia } from '@/services/Catalog';
+import EpisodesSync from '@/services/EpisodesSync';
 
 import ProcessingJob from './ProcessingJob';
 
@@ -103,6 +105,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
             await Promise.all(
                 Array.from(this.showsToRefresh).map(async (show) => {
                     await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
+                    await EpisodesSync.completeShowIfFinished(show);
                 }),
             );
         }
@@ -231,7 +234,7 @@ export default class ImportMedia extends ProcessingJob<ExternalMedia, ImportMedi
         await show.loadAllRelationsIfUnloaded();
 
         if (!show.seasons?.length) {
-            if (Catalog.ignoresSeasons(show.watchingStatus)) {
+            if (ignoresSeasons(show.watchingStatus)) {
                 await show.updateWatchingStatus('watching');
             }
 

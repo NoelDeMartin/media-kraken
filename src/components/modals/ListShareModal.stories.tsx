@@ -6,6 +6,7 @@ import { mocked, userEvent, within } from 'storybook/test';
 
 import { canShareList, fetchListVisibility, updateListVisibility } from '@/lib/sharing';
 import type { ListVisibility } from '@/lib/sharing';
+import { fakeEpisodesSync } from '@/lib/storybook/episodesSync';
 import { documents, seedLists } from '@/lib/stubs/lists';
 import List from '@/models/List';
 
@@ -96,6 +97,11 @@ export const Updating: Story = {
 
 export const Disconnected: Story = {
     args: { state: 'disconnected' },
+};
+
+export const DisconnectedSynchronizingNewEpisodes: Story = {
+    ...Disconnected,
+    beforeEach: () => fakeEpisodesSync(),
 };
 
 export const Guest: Story = {

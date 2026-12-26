@@ -25,31 +25,36 @@ import { keywordGenreUrls } from '@/lib/genres';
 import { imdbUrl } from '@/lib/imdb';
 import type { Media } from '@/lib/media';
 import type { ExternalMovie, ExternalShow, ExternalUntypedMedia } from '@/lib/parsers/MediaParser';
+import {
+    getEpisodeAttributes,
+    getSeasonAttributes,
+    getShowEndDate,
+    getShowState,
+    restoreRelationsUnloadedWhileFetching,
+    saveShowSeasons,
+    updateStatusAfterChanges,
+} from '@/lib/show-episodes';
+import { ignoresSeasons } from '@/lib/shows';
 import { tmdbBackdropUrl, tmdbGenreUrl, tmdbMovieUrl, tmdbPosterUrl, tmdbProfileUrl, tmdbShowUrl } from '@/lib/tmdb';
 import { wikidataUrl } from '@/lib/wikidata';
-import type Episode from '@/models/Episode';
 import Movie from '@/models/Movie';
 import PerformanceRole from '@/models/PerformanceRole';
 import Person from '@/models/Person';
-import type Season from '@/models/Season';
 import Show from '@/models/Show';
 import type { ShowWatchingStatus } from '@/models/ShowWatching';
 import type { MovieWatchingStatus } from '@/models/WatchAction';
+import EpisodesSync from '@/services/EpisodesSync';
 import TMDB, {
     type TMDBCastCredit,
-    type TMDBEpisode,
     type TMDBMediaWithStaff,
     type TMDBMovie,
     type TMDBMovieWithStaff,
     type TMDBPerson,
-    type TMDBSeason,
     type TMDBShow,
     type TMDBExternalIds,
     type TMDBFindResult,
     type TMDBShowWithStaff,
 } from '@/services/TMDB';
-
-const WATCHING_STATUSES_WITHOUT_SEASONS = ['dropped', 'pending'] satisfies ShowWatchingStatus[];
 
 type MovieImportOptions = {
     watchingStatus?: Nullable<MovieWatchingStatus>;
@@ -67,10 +72,6 @@ type ShowImportOptions = {
 export type ResolvedExternalMedia = { type: 'movie'; tmdb: TMDBMovie } | { type: 'show'; tmdb: TMDBShow };
 
 export class CatalogService extends Service {
-    public ignoresSeasons(watchingStatus: ShowWatchingStatus): boolean {
-        return WATCHING_STATUSES_WITHOUT_SEASONS.includes(watchingStatus);
-    }
-
     public async needsSync(media: Media): Promise<boolean> {
         if (media instanceof Movie) {
             return !(
@@ -103,7 +104,7 @@ export class CatalogService extends Service {
             return true;
         }
 
-        if (WATCHING_STATUSES_WITHOUT_SEASONS.includes(media.watchingStatus)) {
+        if (ignoresSeasons(media.watchingStatus)) {
             return false;
         }
 
@@ -234,7 +235,7 @@ export class CatalogService extends Service {
 
     public async importShowFromTMDB(tmdbShowId: number, options: ShowImportOptions = {}): Promise<ModelWithUrl<Show>> {
         const { details, externalIds, seasons } = await TMDB.getShow(tmdbShowId, {
-            includeSeasons: !!options.watchingStatus && !this.ignoresSeasons(options.watchingStatus),
+            includeSeasons: !!options.watchingStatus && !ignoresSeasons(options.watchingStatus),
             includeCredits: true,
             includeKeywords: true,
         });
@@ -266,10 +267,10 @@ export class CatalogService extends Service {
 
             try {
                 for (const tmdbSeason of seasons) {
-                    const season = await show.relatedSeasons.create(this.getSeasonAttributes(tmdbSeason.season));
+                    const season = await show.relatedSeasons.create(getSeasonAttributes(tmdbSeason.season));
 
                     for (const tmdbEpisode of tmdbSeason.details.episodes) {
-                        const episode = season.relatedEpisodes.attach(this.getEpisodeAttributes(tmdbEpisode), {
+                        const episode = season.relatedEpisodes.attach(getEpisodeAttributes(tmdbEpisode), {
                             mintUrl: true,
                         });
 
@@ -334,6 +335,7 @@ export class CatalogService extends Service {
             posterUrl: tmdbPosterUrl(details.poster_path),
             backdropUrl: tmdbBackdropUrl(details.backdrop_path),
             startDate: parseDate(details.first_air_date) ?? undefined,
+            endDate: getShowEndDate(details),
             externalUrls,
             _numberOfSeasons: details.number_of_seasons ?? undefined,
             _numberOfEpisodes: details.number_of_episodes ?? undefined,
@@ -361,20 +363,6 @@ export class CatalogService extends Service {
         };
     }
 
-    private getSeasonAttributes(season: TMDBSeason): GetModelInput<typeof Season> {
-        return {
-            number: season.season_number,
-        };
-    }
-
-    private getEpisodeAttributes(episode: TMDBEpisode): GetModelInput<typeof Episode> {
-        return {
-            name: episode.name,
-            number: episode.episode_number,
-            publishedAt: episode.air_date ? new Date(episode.air_date) : undefined,
-        };
-    }
-
     private async syncShow(show: Show): Promise<void> {
         if (!show.tmdbId) {
             return;
@@ -383,12 +371,15 @@ export class CatalogService extends Service {
         await show.loadAllRelationsIfUnloaded();
 
         const { details, externalIds, seasons } = await TMDB.getShow(show.tmdbId, {
-            includeSeasons: !WATCHING_STATUSES_WITHOUT_SEASONS.includes(show.watchingStatus),
+            includeSeasons: !ignoresSeasons(show.watchingStatus),
             includeCredits: true,
             includeKeywords: true,
         });
 
+        await restoreRelationsUnloadedWhileFetching(show);
+
         const attributes = this.getShowAttributes(details, externalIds);
+        const previousState = getShowState(show);
 
         show.setAttributes({
             ...attributes,
@@ -402,36 +393,21 @@ export class CatalogService extends Service {
         ComputedAttribute.disableLoadingRelations();
 
         try {
-            for (const tmdbSeason of seasons) {
-                const seasonAttributes = this.getSeasonAttributes(tmdbSeason.season);
-                const season =
-                    show.seasons?.find((season) => season.number === tmdbSeason.season.season_number) ??
-                    show.relatedSeasons.attach(seasonAttributes, { mintUrl: true });
-
-                season.setAttributes(seasonAttributes);
-
-                for (const tmdbEpisode of tmdbSeason.details.episodes) {
-                    const episodeAttributes = this.getEpisodeAttributes(tmdbEpisode);
-                    const episode = season.episodes?.find((episode) => episode.number === tmdbEpisode.episode_number);
-
-                    if (episode) {
-                        episode.setAttributes(episodeAttributes);
-                    } else {
-                        season.relatedEpisodes.attach(episodeAttributes);
-                    }
-                }
-
-                await Promise.all(season.relatedEpisodes.getLoadedModels().map((episode) => episode.save()));
-                await season.save();
-            }
-
-            await show.save();
+            await saveShowSeasons(
+                show,
+                seasons.map((season) => season.details),
+            );
+            await updateStatusAfterChanges(show, previousState);
         } finally {
             ComputedAttribute.enableRefreshes();
             ComputedAttribute.enableLoadingRelations();
         }
 
         await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
+
+        if (seasons.length > 0) {
+            await EpisodesSync.markAsSynced(show);
+        }
     }
 
     private async syncMovie(movie: Movie): Promise<void> {

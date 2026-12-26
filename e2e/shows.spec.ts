@@ -38,6 +38,30 @@ test('Change watching status from details page', async ({ page }) => {
     await see(page, 'Completed');
 });
 
+test('Synchronize new episodes', async ({ page }) => {
+    const show = await createModel(page, 'Show', {
+        name: 'Breaking Bad',
+        externalUrls: ['https://www.themoviedb.org/tv/1396'],
+    });
+
+    await show.updateWatchingStatus('watching');
+    await page.goto('/shows');
+    await see(page, 'Shows (1)');
+    await dontSee(page, 'Synchronizing new episodes...');
+
+    await press(page, 'Open actions menu', { role: 'button' });
+    await press(page, 'Synchronize new episodes');
+    await see(page, 'Found new episodes in 1 show.');
+
+    await press(page, 'Open actions menu', { role: 'button' });
+    await press(page, 'Synchronize new episodes');
+    await see(page, 'Synchronizing new episodes...');
+    await dontSee(page, 'Synchronizing new episodes...');
+
+    await page.goto('/shows/breaking-bad');
+    await see(page, '0/7 episodes watched');
+});
+
 test('Mark episodes as watched from home', async ({ page }) => {
     await seedShow(page);
 

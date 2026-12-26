@@ -24,11 +24,8 @@ const meta: Meta<StoryArgs> = {
     render: (args) => ({
         setup() {
             const collection = useSampleCollection();
-            const season = computed(
-                () =>
-                    collection.value &&
-                    sampleShow(collection.value, args.show).seasons?.find(({ number }) => number === args.season),
-            );
+            const show = computed(() => collection.value && sampleShow(collection.value, args.show));
+            const season = computed(() => show.value?.seasons?.find(({ number }) => number === args.season));
             const episodes = computed(() => season.value?.episodes ?? []);
             const selection = useSelection(episodes, { key: 'url' });
 
@@ -43,9 +40,11 @@ const meta: Meta<StoryArgs> = {
             );
 
             return () =>
+                show.value &&
                 season.value && (
                     <div class="max-w-3xl">
                         <ShowSeason
+                            show={show.value}
                             season={season.value}
                             open={args.open}
                             selectable={args.selectable}

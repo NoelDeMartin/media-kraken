@@ -11,6 +11,7 @@ import type Person from '@/models/Person';
 import type { PersonCredit } from '@/models/Person';
 import type { TMDBShow } from '@/services/TMDB';
 
+import type Episode from './Episode';
 import type Season from './Season';
 import Model from './Show.schema';
 import { SHOW_WATCHING_STATUSES } from './ShowWatching';
@@ -31,6 +32,7 @@ export type WatchProgress = {
     watchedEpisodes: number;
     watchedSeasons: number;
     lastWatchedAt: Date | null;
+    lastReleasedAt?: Date | null;
 };
 
 export type ShowCredits = {
@@ -85,6 +87,10 @@ export default class Show extends Model {
 
     public get watchingStatus(): ShowWatchingStatus {
         return this.watching?.status ?? 'pending';
+    }
+
+    public get regularEpisodes(): Episode[] {
+        return this.regularSeasons?.flatMap((season) => season.episodes ?? []) ?? [];
     }
 
     private get regularSeasons(): Season[] | undefined {

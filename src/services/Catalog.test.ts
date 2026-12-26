@@ -8,6 +8,7 @@ import Person from '@/models/Person';
 import Show from '@/models/Show';
 
 import Catalog from './Catalog';
+import { createShow } from './testing/helpers';
 import TMDB from './TMDB';
 import type { TMDBMovieWithStaff, TMDBPerson, TMDBSeasonDetails, TMDBShowWithStaff } from './TMDB';
 
@@ -228,6 +229,37 @@ describe('Catalog service', () => {
             'http://www.wikidata.org/entity/Q1079',
         ]);
         expect(freshShow.wikidataId).toBe('Q1079');
+    });
+
+    it('Syncs shows with relations unloaded while fetching', async () => {
+        // Arrange
+        const show = await createShow(1396, { 1: 1 });
+        const season = { id: 1, season_number: 1, name: 'Season 1' } as TMDBShowWithStaff['seasons'][number];
+        const episodes = [1, 2].map((number) => ({
+            id: number,
+            episode_number: number,
+            name: `Episode ${number}`,
+            air_date: '2008-01-20',
+        }));
+        const seasons = [{ season, details: { ...season, episodes } as unknown as TMDBSeasonDetails }];
+
+        vi.spyOn(TMDB.requireInstance(), 'getShow').mockImplementation(async () => {
+            show.relatedSeasons.unload();
+
+            return { details: tmdbShow({}), externalIds: { imdb_id: null }, seasons };
+        });
+
+        // Act
+        await Catalog.sync(show);
+
+        // Assert
+        const freshShow = await Show.findOrFail(show.url);
+
+        await freshShow.loadAllRelationsIfUnloaded();
+
+        expect(freshShow.seasons).toHaveLength(1);
+        expect(freshShow.regularEpisodes).toHaveLength(2);
+        expect(new Set(freshShow.regularEpisodes.map((episode) => episode.number))).toEqual(new Set([1, 2]));
     });
 
     it('Marks all episodes as watched when importing a completed show', async () => {

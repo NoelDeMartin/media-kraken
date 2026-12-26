@@ -63,6 +63,7 @@ import { computed } from 'vue';
 import { useShowWatchProgress } from '@/lib/composables/useShowWatchProgress';
 import { NOW } from '@/lib/time';
 import type Show from '@/models/Show';
+import EpisodesSync from '@/services/EpisodesSync';
 
 const { show } = defineProps<{ show: Show }>();
 const { loading: watchingEpisode, run: runWatchEpisode } = useLoading({ min: 0 });
@@ -96,5 +97,6 @@ async function watchNextEpisode() {
 
         await episodes?.find(({ url }) => url === episodeUrl)?.watch();
     });
+    await EpisodesSync.completeShowIfFinished(show);
 }
 </script>

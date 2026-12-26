@@ -98,11 +98,7 @@
                 </li>
             </ul>
         </section>
-        <section
-            v-if="seasons && !$catalog.ignoresSeasons(show.watchingStatus)"
-            class="mt-10"
-            aria-labelledby="seasons"
-        >
+        <section v-if="seasons && !ignoresSeasons(show.watchingStatus)" class="mt-10" aria-labelledby="seasons">
             <SectionTitle id="seasons" :menu="seasonsMenuOptions">{{ $t('shows.seasons') }}</SectionTitle>
             <p v-if="seasons.length === 0" class="mt-4 text-sm text-gray-500 dark:text-gray-400">
                 {{ $t('shows.noSeasons') }}
@@ -111,6 +107,7 @@
                 <ShowSeason
                     v-for="season of seasons"
                     :key="season.url"
+                    :show
                     :season
                     :open="defaultSeason?.url === season.url"
                     :selectable="bulkEditing"
@@ -165,10 +162,11 @@ import IconBulkEdit from '~icons/ph/check-square';
 import { runBulkOperation } from '@/lib/bulkEdit';
 import { sortExternalUrls } from '@/lib/domains';
 import { formatCountries, formatGenres, formatLanguages } from '@/lib/formatting';
+import { ignoresSeasons } from '@/lib/shows';
 import type PerformanceRole from '@/models/PerformanceRole';
 import type Person from '@/models/Person';
 import Show from '@/models/Show';
-import Catalog from '@/services/Catalog';
+import EpisodesSync from '@/services/EpisodesSync';
 
 const { show } = defineProps<{ show: ModelWithUrl<Show> }>();
 
@@ -235,6 +233,7 @@ async function watchSelectedEpisodes(): Promise<void> {
         successMessage: (count) => translate('shows.bulkEdit.watched', count),
         onComplete: () => episodesSelection.clear(),
     });
+    await EpisodesSync.completeShowIfFinished(show);
 }
 
 async function unwatchSelectedEpisodes(): Promise<void> {
@@ -266,7 +265,7 @@ watch(bulkEditing, (value) => {
 });
 
 watch(
-    () => !allEpisodes.value.length || Catalog.ignoresSeasons(show.watchingStatus),
+    () => !allEpisodes.value.length || ignoresSeasons(show.watchingStatus),
     (hidden) => {
         if (hidden) {
             bulkEditing.value = false;

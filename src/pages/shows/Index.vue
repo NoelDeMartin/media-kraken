@@ -12,6 +12,12 @@
                     click: () => $ui.modal(MediaImportModal, { defaultType: 'show' }),
                 },
                 {
+                    icon: IconTelevision,
+                    label: $episodesSync.running ? $t('shows.episodesSync.running') : $t('shows.episodesSync.action'),
+                    class: canSyncEpisodes ? undefined : 'pointer-events-none opacity-50',
+                    click: () => canSyncEpisodes && $episodesSync.sync({ force: true }),
+                },
+                {
                     icon: IconSync,
                     label: $t('media.synchronizeAll'),
                     click: () => $ui.modal(MediaSynchronizeModal, { media: allShows, type: 'shows' }),
@@ -124,13 +130,16 @@
 </template>
 
 <script setup lang="ts">
-import { UI, useKeyboardShortcut } from '@aerogel/core';
+import { Browser, UI, useKeyboardShortcut } from '@aerogel/core';
+import { LocalFirst } from '@aerogel/plugin-local-first';
 import { PageDock } from '@aerogel/plugin-routing';
+import { Solid } from '@aerogel/plugin-solid';
 import { useModels } from '@aerogel/reactivity';
 import { computed, useTemplateRef } from 'vue';
 import IconSync from '~icons/mdi/sync';
 import IconUpload from '~icons/mdi/upload';
 import IconBulkEdit from '~icons/ph/check-square';
+import IconTelevision from '~icons/ph/television-simple';
 
 import MediaImportModal from '@/components/modals/MediaImportModal.vue';
 import MediaSynchronizeModal from '@/components/modals/MediaSynchronizeModal.vue';
@@ -148,6 +157,7 @@ import {
     type ShowTableItem,
 } from '@/lib/shows';
 import Show from '@/models/Show';
+import EpisodesSync from '@/services/EpisodesSync';
 
 const $quickFilter = useTemplateRef('$quickFilterRef');
 const $quickFilterRow = useTemplateRef('$quickFilterRowRef');
@@ -166,6 +176,14 @@ const {
     clear: clearAllFilters,
 } = useMediaFilters<ShowsFilter, ShowTableItem>(SHOWS_FILTER_FIELDS);
 const hasEmptyCollection = computed(() => !loading.value && allShows.value.length === 0);
+const canSyncEpisodes = computed(
+    () =>
+        Browser.online &&
+        !Solid.loginOngoing &&
+        !LocalFirst.syncing &&
+        !EpisodesSync.running &&
+        !hasEmptyCollection.value,
+);
 const hasAdvancedFilters = computed(() => hasActiveShowFilters(advancedFilters.value));
 const headerWidthClass = computed(() =>
     display.value === 'table'

@@ -4,6 +4,7 @@ import { Storage } from '@noeldemartin/utils';
 
 import '@/assets/css/main.css';
 import components from '@/components/overrides';
+import StartupEpisodesSyncSetting from '@/components/StartupEpisodesSyncSetting.vue';
 import env from '@/lib/env';
 import localFirst from '@/lib/local-first';
 import solid from '@/lib/solid';
@@ -16,6 +17,7 @@ export default await bootstrap(App, {
     env,
     services,
     components,
+    settings: [{ component: StartupEpisodesSyncSetting, priority: 50 }],
     plugins: [i18n(), routing(), solid(), localFirst()],
     resolvePreviousVersion() {
         if (AppService.lastVersion) {
