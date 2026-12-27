@@ -1,6 +1,8 @@
+import { translate } from '@aerogel/core';
 import { isTruthy, memo } from '@noeldemartin/utils';
 
 import type { GenreKey } from './genres';
+import { TMDB_NO_LANGUAGE } from './tmdb';
 import { translateGenre } from './translations';
 
 const durationFormatter =
@@ -58,6 +60,10 @@ export function formatCountry(country: string): string {
 }
 
 export function formatLanguage(language: string): string {
+    if (language === TMDB_NO_LANGUAGE) {
+        return translate('media.noLanguage');
+    }
+
     try {
         return languageFormatter.of(language) || language;
     } catch {

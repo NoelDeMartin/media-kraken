@@ -75,4 +75,13 @@ describe('Stats snapshot', () => {
         expect(snapshot.mediaStats.all.countries).toHaveLength(10);
         expect(snapshot.achievements.countries).toBe(15);
     });
+
+    it('ignores titles without language in language stats', () => {
+        // Act
+        const snapshot = getStatsSnapshot([makeMovie({ languages: ['xx'] }), makeMovie({ languages: ['en'] })], []);
+
+        // Assert
+        expect(snapshot.mediaStats.all.languages).toEqual([{ key: 'en', count: 1 }]);
+        expect(snapshot.achievements.languages).toBe(1);
+    });
 });

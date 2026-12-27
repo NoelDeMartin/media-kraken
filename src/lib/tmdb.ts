@@ -8,6 +8,8 @@ export const TMDB_IMAGE_SIZE_SHORTHANDS = {
 
 export type TMDBImageSize = keyof typeof TMDB_IMAGE_SIZE_SHORTHANDS;
 
+export const TMDB_NO_LANGUAGE = 'xx';
+
 export const TMDB_GENRES = {
     'Action & Adventure': 10759,
     'Sci-Fi & Fantasy': 10765,

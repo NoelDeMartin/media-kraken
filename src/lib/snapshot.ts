@@ -10,6 +10,7 @@ import type { MovieWatchingStatus } from '@/models/WatchAction';
 
 import { getAchievementsStats, type AchievementsStats } from './achievements';
 import { countEntries } from './count';
+import { TMDB_NO_LANGUAGE } from './tmdb';
 
 const SUPERFLUOUS_GENRES: KnownGenreName[] = [
     'Action & Adventure',
@@ -112,7 +113,9 @@ function getMediaStats(titles: MediaSnapshot[]): MediaStats {
             titles.flatMap((title) => title.genreKeys).filter((key) => !SUPERFLUOUS_GENRE_KEYS.has(key)),
         ),
         countries: sortedEntries(titles.flatMap((title) => title.countryCodes)),
-        languages: sortedEntries(titles.flatMap((title) => title.languages)),
+        languages: sortedEntries(
+            titles.flatMap((title) => title.languages).filter((language) => language !== TMDB_NO_LANGUAGE),
+        ),
         makers: sortedPeople(titles.flatMap((title) => title.makers)),
         cast: sortedPeople(titles.flatMap((title) => title.cast)),
         decades: sortedEntries(

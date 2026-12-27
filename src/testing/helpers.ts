@@ -13,6 +13,7 @@ export function makeMovie(
         status?: 'watched' | 'pending';
         genres?: KnownGenreName[];
         countryCodes?: string[];
+        languages?: string[];
         releaseDate?: Date;
         watchedAt?: Date;
         runtimeMinutes?: number;
@@ -24,6 +25,7 @@ export function makeMovie(
         releaseDate: attributes.releaseDate,
         genreUrls: attributes.genres?.map(genreUrl),
         countryUrls: attributes.countryCodes?.map(countryUrlFromCode).filter((url) => url !== null),
+        languages: attributes.languages,
         duration: attributes.runtimeMinutes ? minutesToISODuration(attributes.runtimeMinutes) : undefined,
     });
     const url = movie.mintUrl();

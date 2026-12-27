@@ -280,6 +280,7 @@ shows:
         actions: 'Actions'
 
 media:
+    noLanguage: 'No language'
     synchronize: 'Synchronize metadata'
     synchronized: 'Metadata synchronized'
     synchronizeAll: 'Synchronize all metadata'
