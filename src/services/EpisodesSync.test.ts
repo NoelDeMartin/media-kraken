@@ -110,8 +110,8 @@ describe('EpisodesSync', () => {
         // Arrange
         await createShow(1, { 1: 1 }, { status: 'dropped' });
         await createShow(2, { 1: 1 }, { status: 'pending' });
-        await createShow(3, { 1: 11 }, { watched: false });
-        await createShow(4, { 1: 10 }, { watched: false });
+        await createShow(3, { 1: 6 }, { watched: false });
+        await createShow(4, { 1: 5 }, { watched: false });
         await createShow(5, { 1: 1 }, { status: 'completed' });
 
         const getShowUpdates = mockTMDBShowUpdates({ 1: 1 });

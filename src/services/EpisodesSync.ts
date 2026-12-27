@@ -41,7 +41,7 @@ const AIRING_WINDOW = 14 * DAY_MILLISECONDS;
 const MIN_SYNC_INTERVAL = DAY_MILLISECONDS;
 const DEFAULT_SYNC_INTERVAL = WEEK_MILLISECONDS;
 const MAX_SYNC_INTERVAL = MONTH_MILLISECONDS;
-const MAX_PENDING_EPISODES = 10;
+const MAX_PENDING_EPISODES = 5;
 
 export class EpisodesSyncService extends Service {
     private job: SynchronizeEpisodes | null = null;
