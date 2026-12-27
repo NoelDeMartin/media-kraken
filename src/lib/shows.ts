@@ -3,13 +3,35 @@ import { translate } from '@aerogel/core';
 import { isNullable, isTruthy, type Nullable } from '@noeldemartin/utils';
 
 import type { QueryFilterFields } from '@/lib/composables/useMediaFilters';
+import { getEpisodesQueue } from '@/lib/episodes';
 import { formatCountries, formatGenres, formatLanguages } from '@/lib/formatting';
 import type { GenreKey } from '@/lib/genres';
 import { matchesAny, matchesRange, personFilterKey, toSearchText } from '@/lib/media';
+import type { PendingEpisode } from '@/models/Show';
 import type Show from '@/models/Show';
 import type { ShowWatchingStatus } from '@/models/ShowWatching';
 
 const WATCHING_STATUSES_WITHOUT_SEASONS = ['dropped', 'pending'] satisfies ShowWatchingStatus[];
+
+function hasChangedWatchingStatus({ watching }: Show): boolean {
+    return !!watching?.createdAt && !!watching.updatedAt && watching.updatedAt > watching.createdAt;
+}
+
+function getUserActivityDates(show: Show): Nullable<Date>[] {
+    const lastWatchedAt = show.watchProgress.value?.lastWatchedAt;
+
+    if (!lastWatchedAt) {
+        return [show.createdAt, show.watching?.updatedAt];
+    }
+
+    return [lastWatchedAt, hasChangedWatchingStatus(show) ? show.watching?.updatedAt : null];
+}
+
+function getLatestActivityTime(show: Show, nextEpisode: Nullable<PendingEpisode>): number {
+    const activityDates = [nextEpisode?.publishedAt, ...getUserActivityDates(show)].filter(isTruthy);
+
+    return Math.max(0, ...activityDates.map((date) => date.getTime()));
+}
 
 export type ShowsFilter = {
     watchingStatus?: Nullable<ShowWatchingStatus>;
@@ -61,6 +83,17 @@ export function renderShowTableItem(show: Show) {
 
 export function ignoresSeasons(watchingStatus: ShowWatchingStatus): boolean {
     return WATCHING_STATUSES_WITHOUT_SEASONS.includes(watchingStatus);
+}
+
+export function getWatchingSortKeys(show: Show): number[] {
+    const progress = show.watchProgress.value;
+    const queue = progress ? getEpisodesQueue(progress) : null;
+
+    if (queue?.nextEpisode && queue.releasedCount === 0) {
+        return [1, -queue.nextEpisode.publishedAt.getTime()];
+    }
+
+    return [0, getLatestActivityTime(show, queue?.nextEpisode)];
 }
 
 export function hasActiveShowFilters(filters: Nullable<ShowsFilter>): boolean {

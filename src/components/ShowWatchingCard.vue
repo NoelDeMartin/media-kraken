@@ -13,7 +13,7 @@
             <span class="absolute inset-0"></span>
         </RouterLink>
         <span
-            v-if="hasUpcoming"
+            v-if="hasNextEpisode"
             class="pointer-events-none absolute top-2.5 right-2.5 flex items-center justify-center rounded-full bg-blue-200 text-xs font-semibold text-blue-700 shadow-sm"
             :class="{
                 'px-2.5 py-1': !hasPendingEpisodes,
@@ -48,7 +48,10 @@
                 <i-material-symbols-check class="size-5" />
                 <span class="sr-only">{{ $t('shows.watchEpisode') }}</span>
             </Button>
-            <span v-else-if="hasUpcoming" class="-mr-1 flex size-10 shrink-0 items-center justify-center text-white/80">
+            <span
+                v-else-if="hasNextEpisode"
+                class="-mr-1 flex size-10 shrink-0 items-center justify-center text-white/80"
+            >
                 <i-mdi-clock-outline class="size-5" />
             </span>
         </div>
@@ -67,14 +70,14 @@ import EpisodesSync from '@/services/EpisodesSync';
 
 const { show } = defineProps<{ show: Show }>();
 const { loading: watchingEpisode, run: runWatchEpisode } = useLoading({ min: 0 });
-const { releasedCount, nextEpisode, hasUpcoming } = useShowWatchProgress(() => show);
+const { releasedCount, nextEpisode, hasNextEpisode } = useShowWatchProgress(() => show);
 const hasPendingEpisodes = computed(() => (releasedCount.value ?? 0) > 0);
 const nextEpisodeIn = computed(
     () =>
         nextEpisode.value?.publishedAt && Math.ceil((nextEpisode.value.publishedAt.getTime() - NOW) / DAY_MILLISECONDS),
 );
 const nextEpisodeLabel = computed(() =>
-    hasUpcoming.value && nextEpisode.value
+    hasNextEpisode.value && nextEpisode.value
         ? translate('shows.nextEpisode', {
               season: nextEpisode.value.seasonNumber,
               number: nextEpisode.value.episodeNumber,

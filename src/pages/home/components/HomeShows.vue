@@ -27,7 +27,7 @@
 import { computedDebounce, useModels } from '@aerogel/reactivity';
 import { computed, ref, useTemplateRef } from 'vue';
 
-import { hasUpcomingEpisodes } from '@/lib/episodes';
+import { useWatchingShows } from '@/lib/composables/useWatchingShows';
 import Show from '@/models/Show';
 
 const INITIAL_ROWS = 2;
@@ -37,20 +37,7 @@ const MIN_ROW_SIZE = 2;
 const $grid = useTemplateRef('$gridRef');
 const rows = ref(INITIAL_ROWS);
 const { models: shows, loading: loadingCollection } = useModels(Show);
-const {
-    models: upcomingShows,
-    loading: loadingShows,
-    stale,
-} = useModels(Show, {
-    load: ['watching', 'watchProgress'],
-    where: (show) =>
-        show.watchingStatus === 'watching' &&
-        !!show.watchProgress.value &&
-        hasUpcomingEpisodes(show.watchProgress.value),
-    orderBy: (show) => [show.watchProgress.value?.lastWatchedAt, show.createdAt],
-    direction: 'desc',
-    cacheKey: 'upcomingShows',
-});
+const { models: upcomingShows, loading: loadingShows, stale } = useWatchingShows();
 const loading = computed(() => loadingShows.value && !stale.value);
 const debouncedOrder = computedDebounce(
     {

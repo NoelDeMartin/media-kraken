@@ -69,7 +69,7 @@ function createEdgeCaseShow(options: {
         seasonNumber: options.seasonNumber ?? 1,
         episodeNumber: options.episodeNumber ?? 1,
         name: options.episodeName,
-        publishedAt: new Date(options.upcoming ? NOW + 3 * DAY_MILLISECONDS : NOW - DAY_MILLISECONDS),
+        publishedAt: new Date(options.upcoming ? NOW + 2 * DAY_MILLISECONDS : NOW - DAY_MILLISECONDS),
     };
 
     show.getComputedAttribute('watchProgress').setValue({

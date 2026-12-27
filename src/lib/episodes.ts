@@ -1,9 +1,27 @@
-import { DAY_MILLISECONDS } from '@noeldemartin/utils';
+import { arraySorted, DAY_MILLISECONDS } from '@noeldemartin/utils';
 
 import { NOW } from '@/lib/time';
 import type { PendingEpisode, WatchProgress } from '@/models/Show';
 
-const UPCOMING_THRESHOLD = NOW + 7 * DAY_MILLISECONDS;
+const UPCOMING_THRESHOLD = NOW + 3 * DAY_MILLISECONDS;
+
+export type EpisodesQueue = {
+    releasedCount: number;
+    nextEpisode: PendingEpisode | null;
+};
+
+export function getEpisodesQueue(progress: WatchProgress): EpisodesQueue {
+    const upcomingEpisodes = arraySorted(
+        progress.unreleasedEpisodes.filter(({ publishedAt }) => publishedAt.getTime() < UPCOMING_THRESHOLD),
+        (a, b) => (isEarlierEpisode(a, b) ? -1 : 1),
+    );
+    const releasedSinceCachedCount = upcomingEpisodes.filter(({ publishedAt }) => publishedAt.getTime() < NOW).length;
+
+    return {
+        releasedCount: progress.releasedPendingCount + releasedSinceCachedCount,
+        nextEpisode: progress.nextReleasedEpisode ?? upcomingEpisodes[0] ?? null,
+    };
+}
 
 export function isEarlierEpisode(a: PendingEpisode, b: PendingEpisode): boolean {
     const timeDiff = a.publishedAt.getTime() - b.publishedAt.getTime();
@@ -19,9 +37,6 @@ export function isEarlierEpisode(a: PendingEpisode, b: PendingEpisode): boolean 
     return a.episodeNumber < b.episodeNumber;
 }
 
-export function hasUpcomingEpisodes(progress: WatchProgress): boolean {
-    return (
-        progress.releasedPendingCount > 0 ||
-        progress.unreleasedEpisodes.some(({ publishedAt }) => publishedAt.getTime() < UPCOMING_THRESHOLD)
-    );
+export function hasNextEpisode(progress: WatchProgress): boolean {
+    return !!getEpisodesQueue(progress).nextEpisode;
 }

@@ -41,7 +41,7 @@ if (pluribus) {
     const episode = season.relatedEpisodes.attach({
         number: 4,
         name: 'Please, Carol',
-        publishedAt: new Date(Date.now() + 3 * DAY_MILLISECONDS),
+        publishedAt: new Date(Date.now() + 2 * DAY_MILLISECONDS),
     });
 
     episode.mintUrl();

@@ -134,7 +134,7 @@ async function seedShow(name: string, sample: SampleShow): Promise<ModelWithUrl<
     await Promise.all(episodes.slice(0, sample.watchedEpisodes ?? 0).map((episode) => episode.watch()));
 
     if (sample.upcomingEpisode) {
-        await episodes.at(-1)?.update({ publishedAt: new Date(Date.now() + 3 * DAY_MILLISECONDS) });
+        await episodes.at(-1)?.update({ publishedAt: new Date(Date.now() + 2 * DAY_MILLISECONDS) });
     }
 
     await show.watchProgress.updateValue({ refresh: true, loadRelations: true });
