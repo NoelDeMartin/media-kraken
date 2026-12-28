@@ -23,7 +23,7 @@
             <div class="flex min-w-0 flex-1 flex-col gap-0.5">
                 <h2 class="text-primary-text truncate font-medium">
                     <RouterLink
-                        :to="sharing ? list.shareRoute : list.route"
+                        :to="sharing ? getListShareRoute(list) : list.route"
                         class="group focus-visible:ring-focus focus-visible:ring-offset-background after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2"
                     >
                         {{ list.name }}
@@ -68,6 +68,7 @@ import { isTruthy } from '@noeldemartin/utils';
 import { computed } from 'vue';
 
 import ListCardVisibilityBadge from '@/components/ListCardVisibilityBadge.vue';
+import { getListShareRoute } from '@/lib/sharing';
 import type List from '@/models/List';
 
 const { list, owner, showVisibility, sharing } = defineProps<{

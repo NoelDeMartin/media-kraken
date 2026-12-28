@@ -13,7 +13,10 @@ import {
 import { DAY_MILLISECONDS } from '@noeldemartin/utils';
 import { isLocalUrl } from 'soukai-bis';
 import type { ModelWithUrl, TypeIndex, TypeRegistration } from 'soukai-bis';
+import type { RouteLocationRaw } from 'vue-router';
 
+import { atproto, getListRecordKey, getPublicListUrl } from '@/lib/atproto';
+import { deleteListSnapshot, isListPublished, publishListSnapshot } from '@/lib/public-lists';
 import List from '@/models/List';
 
 const ABOUT_PREDICATE = new RDFNamedNode(expandIRI('schema:about'));
@@ -31,6 +34,12 @@ async function isListed(list: ModelWithUrl<List>): Promise<boolean> {
 }
 
 async function publishList(list: ModelWithUrl<List>): Promise<void> {
+    if (atproto) {
+        await publishListSnapshot(list);
+
+        return;
+    }
+
     if (await isListed(list)) {
         return;
     }
@@ -80,6 +89,10 @@ async function isOwnerOfList(owner: SolidUserProfile, listUrl: string): Promise<
 }
 
 async function resolveListVisibility(list: ModelWithUrl<List>): Promise<ListVisibility> {
+    if (atproto) {
+        return (await isListPublished(list)) ? 'public' : 'private';
+    }
+
     await list.fetchPermissions();
 
     if (list.isPrivate()) {
@@ -91,7 +104,16 @@ async function resolveListVisibility(list: ModelWithUrl<List>): Promise<ListVisi
 
 export type ListVisibility = 'public' | 'unlisted' | 'private';
 
+// Anyone can discover what's in a public atproto repository, so there isn't such a thing as unlisted.
+export const LIST_VISIBILITIES: ListVisibility[] = atproto ? ['public', 'private'] : ['public', 'unlisted', 'private'];
+
 export async function unpublishList(list: ModelWithUrl<List>): Promise<void> {
+    if (atproto) {
+        await deleteListSnapshot(list);
+
+        return;
+    }
+
     const publicTypeIndexes = await Solid.findPublicTypeIndexes();
 
     for (const typeIndex of publicTypeIndexes) {
@@ -107,6 +129,16 @@ export async function unpublishList(list: ModelWithUrl<List>): Promise<void> {
         await typeIndex.save();
         await removeListAbout(typeIndex, list);
     }
+}
+
+export function getListShareRoute(list: List): RouteLocationRaw {
+    const rkey = atproto && list.url && list.owner && getListRecordKey(list.url, list.owner);
+
+    return {
+        name: 'lists.show',
+        params: { list: list.slug },
+        query: { url: rkey && list.owner ? getPublicListUrl(rkey, list.owner) : list.url, sharing: 'true' },
+    };
 }
 
 export function canShareList(list: List): list is ModelWithUrl<List> {
@@ -161,7 +193,9 @@ export async function fetchListOwner(list: List): Promise<SolidUserProfile | nul
 }
 
 export async function updateListVisibility(list: ModelWithUrl<List>, visibility: ListVisibility): Promise<void> {
-    await list.updatePublicPermissions(visibility === 'private' ? [] : [SolidDocumentPermissions.Read]);
+    if (!atproto) {
+        await list.updatePublicPermissions(visibility === 'private' ? [] : [SolidDocumentPermissions.Read]);
+    }
 
     if (visibility === 'public') {
         await publishList(list);

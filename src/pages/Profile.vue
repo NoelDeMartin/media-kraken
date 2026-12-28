@@ -9,20 +9,25 @@
             <div class="flex min-w-0 flex-col gap-1">
                 <PageTitle class="truncate">{{ userDisplayName(profile) }}</PageTitle>
                 <a
-                    :href="profile.webId"
+                    :href="profile.handle ? `https://bsky.app/profile/${profile.webId}` : profile.webId"
                     target="_blank"
                     rel="noopener"
                     class="truncate text-sm text-gray-500 hover:underline dark:text-gray-400"
                 >
-                    {{ profile.webId }}
+                    {{ profile.handle ? `@${profile.handle}` : profile.webId }}
                 </a>
                 <div class="mt-1 flex flex-wrap items-center gap-2">
-                    <Button v-if="isSelf" size="small" variant="secondary" @click="$solid.editProfile()">
+                    <Button
+                        v-if="isSelf && !$solid.backend"
+                        size="small"
+                        variant="secondary"
+                        @click="$solid.editProfile()"
+                    >
                         <i-ph-pencil-simple class="size-4 shrink-0" />
                         {{ $t('profile.edit.action') }}
                     </Button>
                     <Button
-                        v-else-if="following"
+                        v-else-if="!isSelf && following"
                         size="small"
                         variant="secondary"
                         :loading="updatingFollow"
@@ -31,7 +36,7 @@
                         <i-ph-user-check class="size-4 shrink-0" />
                         {{ $t('profile.following') }}
                     </Button>
-                    <Button v-else size="small" :loading="updatingFollow" @click="followProfile()">
+                    <Button v-else-if="!isSelf" size="small" :loading="updatingFollow" @click="followProfile()">
                         {{ $t('profile.follow') }}
                     </Button>
                 </div>

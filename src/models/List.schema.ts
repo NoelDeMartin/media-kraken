@@ -6,6 +6,7 @@ import { getMediaRDFClasses } from '@/lib/media';
 export default defineSchema({
     rdfContext: 'https://schema.org/',
     rdfClass: 'ItemList',
+    atCollection: 'com.noeldemartin.mediakraken.list',
     history: true,
     fields: {
         name: string().useAsSlug(),

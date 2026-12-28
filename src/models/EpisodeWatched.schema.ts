@@ -7,7 +7,7 @@ export default defineSchema({
     immutable: true,
     fields: {
         episodeUrl: url().rdfProperty('object'),
-        date: date().rdfProperty('endTime').optional(),
+        date: date().rdfProperty('endTime').atProperty('watchedAt').optional(),
     },
     relations: {
         episode: belongsToOne('Episode', 'episodeUrl'),

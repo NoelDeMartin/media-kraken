@@ -4,9 +4,13 @@
             <Form :form class="flex items-end gap-2" @submit="follow()">
                 <Input
                     name="webId"
-                    :label="$t('discover.manageFollows.webId')"
+                    :label="atproto ? $t('discover.manageFollows.handle') : $t('discover.manageFollows.webId')"
                     label-class="sr-only"
-                    :placeholder="$t('discover.manageFollows.webIdPlaceholder')"
+                    :placeholder="
+                        atproto
+                            ? $t('discover.manageFollows.handlePlaceholder')
+                            : $t('discover.manageFollows.webIdPlaceholder')
+                    "
                     class="min-w-0 flex-1"
                     :disabled="adding"
                     @update:model-value="error = null"
@@ -79,7 +83,7 @@
                             {{ item.name }}
                         </RouterLink>
                         <span v-if="item.profile" class="block truncate text-xs text-gray-500 dark:text-gray-400">
-                            {{ item.webId }}
+                            {{ item.profile.handle ? `@${item.profile.handle}` : item.webId }}
                         </span>
                     </div>
                     <Button
@@ -122,6 +126,7 @@ import type { SolidUserProfile } from '@noeldemartin/solid-utils';
 import { computed, reactive, ref, shallowRef, watch } from 'vue';
 import { z } from 'zod';
 
+import { atproto } from '@/lib/atproto';
 import { useFollowing } from '@/lib/composables/useFollowing';
 import { useFollowSuggestions } from '@/lib/composables/useFollowSuggestions';
 import { sortByLocale } from '@/lib/media';
@@ -139,7 +144,7 @@ const adding = computed(() => addingWebId.value !== null);
 const unfollowingWebId = ref<string | null>(null);
 const error = ref<string | null>(null);
 const form = useForm({ webId: z.string().default('') });
-const suggestCreator = computed(() => Solid.user?.webId !== CREATOR_WEBID);
+const suggestCreator = computed(() => !atproto && Solid.user?.webId !== CREATOR_WEBID);
 const creatorProfile = shallowRef<SolidUserProfile | null>(null);
 const { suggestions: friends, loading: loadingFriends } = useFollowSuggestions();
 const friendSuggestions = computed(() => friends.value.map((friend) => ({ webId: friend.webId, profile: friend })));
@@ -181,17 +186,7 @@ async function follow(suggestedWebId?: string): Promise<void> {
 
     error.value = null;
 
-    let parsedUrl: URL;
-
-    try {
-        parsedUrl = new URL(webId);
-    } catch {
-        error.value = translate('discover.manageFollows.invalidWebId');
-
-        return;
-    }
-
-    if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+    if (!atproto && !['http:', 'https:'].includes(URL.parse(webId)?.protocol ?? '')) {
         error.value = translate('discover.manageFollows.invalidWebId');
 
         return;
@@ -215,7 +210,9 @@ async function follow(suggestedWebId?: string): Promise<void> {
         const profile = await Solid.getUserProfile(webId, { shallow: true }).catch(() => null);
 
         if (!profile) {
-            error.value = translate('discover.manageFollows.profileNotFound');
+            error.value = translate(
+                atproto ? 'discover.manageFollows.handleNotFound' : 'discover.manageFollows.profileNotFound',
+            );
 
             return;
         }

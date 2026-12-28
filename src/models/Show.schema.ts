@@ -14,6 +14,7 @@ function latestDate(current: Date | null, date: Date): Date {
 
 export default defineSchema(BaseMedia, {
     rdfClass: 'TVSeries',
+    atCollection: 'com.noeldemartin.mediakraken.show',
     fields: {
         name: string().useAsContainerSlug(),
         startDate: date().rdfProperty('startDate').optional(),
@@ -21,8 +22,8 @@ export default defineSchema(BaseMedia, {
         backdropUrl: url().rdfProperty('thumbnailUrl').optional(),
         creatorUrls: array(url()).rdfProperty('creator').default([]),
         seasonUrls: array(url()).rdfProperty('containsSeason').default([]),
-        _numberOfSeasons: number().rdfProperty('numberOfSeasons').optional(),
-        _numberOfEpisodes: number().rdfProperty('numberOfEpisodes').optional(),
+        _numberOfSeasons: number().rdfProperty('numberOfSeasons').atProperty('numberOfSeasons').optional(),
+        _numberOfEpisodes: number().rdfProperty('numberOfEpisodes').atProperty('numberOfEpisodes').optional(),
     },
     relations: {
         creators: belongsToMany('Person', 'creatorUrls').usingSameDocument().autoload(false).onDelete('cascade'),

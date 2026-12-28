@@ -8,6 +8,7 @@ import type { MovieCredits } from './Movie';
 
 export default defineSchema(BaseMedia, {
     rdfClass: 'Movie',
+    atCollection: 'com.noeldemartin.mediakraken.movie',
     fields: {
         title: string().rdfProperty('name'),
         releaseDate: date().rdfProperty('datePublished').optional(),

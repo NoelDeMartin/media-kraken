@@ -6,6 +6,7 @@ import { mocked } from 'storybook/test';
 import { computed } from 'vue';
 
 import { useResolvedListItems } from '@/lib/composables/useResolvedListItems';
+import { getListShareRoute } from '@/lib/sharing';
 import { sampleList, sampleMovie, sampleShow, type SampleCollection } from '@/lib/storybook/collection';
 import PageStory from '@/lib/storybook/PageStory.vue';
 import List from '@/models/List';
@@ -101,7 +102,9 @@ export const ForeignUnknown: Story = {
 
 export const Sharing: Story = {
     render: () => (
-        <PageStory route={async (collection: SampleCollection) => (await seedForeignList(collection)).shareRoute} />
+        <PageStory
+            route={async (collection: SampleCollection) => getListShareRoute(await seedForeignList(collection))}
+        />
     ),
 };
 

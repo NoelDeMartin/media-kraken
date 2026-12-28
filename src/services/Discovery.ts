@@ -7,7 +7,9 @@ import type { Nullable, Override } from '@noeldemartin/utils';
 import { TypeIndex, remote } from 'soukai-bis';
 import type { ModelWithUrl } from 'soukai-bis';
 
+import { atproto } from '@/lib/atproto';
 import { getMediaRDFClasses } from '@/lib/media';
+import { fetchPublicListUrls } from '@/lib/public-lists';
 import {
     hydrateRecommendations,
     serializeRecommendation,
@@ -116,7 +118,9 @@ export class DiscoveryService extends Service {
     }
 
     public async fetchPublicLists(user: SolidUserProfile): Promise<ModelWithUrl<List>[]> {
-        const listUrls = await Promise.all(user.publicTypeIndexUrls.map((url) => this.findPublicListUrls(url)));
+        const listUrls = atproto
+            ? await fetchPublicListUrls(user.webId)
+            : await Promise.all(user.publicTypeIndexUrls.map((url) => this.findPublicListUrls(url)));
         const lists = await Promise.all(arrayUnique(listUrls.flat()).map((url) => this.fetchReadableList(url)));
 
         return arrayFilter(lists);
@@ -291,7 +295,7 @@ export class DiscoveryService extends Service {
     }
 
     private async ensureKnowsLoaded(): Promise<void> {
-        if (!Solid.isLoggedIn() || Solid.user.knows) {
+        if (atproto || !Solid.isLoggedIn() || Solid.user.knows) {
             return;
         }
 

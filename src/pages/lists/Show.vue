@@ -9,10 +9,11 @@ import { Solid } from '@aerogel/plugin-solid';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 
+import { atproto } from '@/lib/atproto';
 import type List from '@/models/List';
 
 const { list } = defineProps<{ list: List }>();
 const route = useRoute();
 const sharing = computed(() => route.query.sharing === 'true');
-const foreign = computed(() => list.static().remote && (!list.owner || list.owner !== Solid.user?.webId));
+const foreign = computed(() => list.static().remote && (!!atproto || !list.owner || list.owner !== Solid.user?.webId));
 </script>

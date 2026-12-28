@@ -7,7 +7,7 @@ export default defineSchema({
     history: true,
     fields: {
         object: url().rdfProperty('object'),
-        endTime: date().rdfProperty('endTime').optional(),
+        endTime: date().rdfProperty('endTime').atProperty('watchedAt').optional(),
         statusUrl: url().rdfProperty('actionStatus').optional(),
     },
     relations: {

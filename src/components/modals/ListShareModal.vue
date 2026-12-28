@@ -40,13 +40,13 @@
                 @update:model-value="(value) => update(value as ListVisibility)"
             >
                 <RadioGroupItem
-                    v-for="(icon, option) of LIST_VISIBILITY_ICONS"
+                    v-for="option of LIST_VISIBILITIES"
                     :key="option"
                     :value="option"
                     class="group focus-visible:outline-primary-500 data-[state=checked]:border-primary-500 data-[state=checked]:bg-primary-50 flex cursor-pointer items-start gap-3 rounded-md border border-gray-200 p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 not-data-[state=checked]:enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:not-data-[state=checked]:enabled:hover:bg-white/5"
                 >
                     <component
-                        :is="icon"
+                        :is="LIST_VISIBILITY_ICONS[option]"
                         class="group-data-[state=checked]:text-primary-600 mt-0.5 size-5 shrink-0 text-gray-500 dark:text-gray-400"
                     />
                     <span class="min-w-0 flex-1">
@@ -54,7 +54,11 @@
                             {{ $t(`lists.share.${option}`) }}
                         </span>
                         <span class="block text-sm text-gray-500 dark:text-gray-400">
-                            {{ $t(`lists.share.${option}Description`) }}
+                            {{
+                                option === 'public' && atproto
+                                    ? $t('lists.share.publicSnapshotDescription')
+                                    : $t(`lists.share.${option}Description`)
+                            }}
                         </span>
                     </span>
                     <i-svg-spinners-90-ring-with-bg
@@ -98,8 +102,15 @@ import { RadioGroupIndicator, RadioGroupItem, RadioGroupRoot } from 'reka-ui';
 import type { ModelWithUrl } from 'soukai-bis';
 import { computed, ref, watch } from 'vue';
 
+import { atproto } from '@/lib/atproto';
 import { LIST_VISIBILITY_ICONS } from '@/lib/icons';
-import { canShareList, fetchListVisibility, updateListVisibility } from '@/lib/sharing';
+import {
+    LIST_VISIBILITIES,
+    canShareList,
+    fetchListVisibility,
+    getListShareRoute,
+    updateListVisibility,
+} from '@/lib/sharing';
 import type { ListVisibility } from '@/lib/sharing';
 import type List from '@/models/List';
 
@@ -109,7 +120,7 @@ const shareableList = computed(() => (canShareList(list) ? list : null));
 const visibility = ref<ListVisibility | null>(null);
 const pendingVisibility = ref<ListVisibility | null>(null);
 const updating = computed(() => !!pendingVisibility.value);
-const shareUrl = computed(() => routeUrl(list.shareRoute).href);
+const shareUrl = computed(() => routeUrl(getListShareRoute(list)).href);
 const error = ref<{ message: string; source: unknown; retry(): Promise<void> } | null>(null);
 
 async function connect() {

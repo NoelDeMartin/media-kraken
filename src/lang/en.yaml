@@ -430,6 +430,7 @@ lists:
         visibility: 'Visibility'
         public: 'Public'
         publicDescription: 'Anyone with the link can view this list, and it will appear in the Discover page of people who follow you.'
+        publicSnapshotDescription: 'A copy of this list will be published in your public repository, and it will be updated with your changes. Your movies, shows, and watch history will remain private. You can withdraw it later, but others may have saved it.'
         unlisted: 'Unlisted'
         unlistedDescription: 'Anyone with the link can view this list.'
         private: 'Private'
@@ -442,6 +443,7 @@ lists:
         reconnect: 'Reconnect'
         fetchError: "It wasn't possible to read the permissions for this list."
         updateError: "It wasn't possible to update the permissions for this list."
+        refreshError: "It wasn't possible to update your public lists"
         errorDetails: 'View error details'
         retry: 'Try again'
     manage:
@@ -631,12 +633,15 @@ discover:
         suggestions: 'Suggestions'
         webId: 'WebID'
         webIdPlaceholder: 'https://example.com/profile/card#me'
+        handle: 'Handle'
+        handlePlaceholder: 'alice.bsky.social'
         add: 'Follow'
         unfollow: 'Unfollow'
         invalidWebId: 'Please enter a valid WebID URL.'
         cannotFollowSelf: 'You cannot follow yourself.'
         alreadyFollowing: 'You are already following this person.'
         profileNotFound: 'Could not load a Solid profile from that WebID.'
+        handleNotFound: 'Could not find an account with that handle.'
     recommendations:
         title: 'Recommendations'
         shuffle: 'Shuffle recommendations'

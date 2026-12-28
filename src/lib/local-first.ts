@@ -6,6 +6,7 @@ import { isFileConflict } from 'soukai-bis';
 import type { ResourceConflict, SyncConflict } from 'soukai-bis';
 import { computed } from 'vue';
 
+import { atproto } from '@/lib/atproto';
 import { getMediaType, mediaDisplayName } from '@/lib/media';
 import type { Media } from '@/lib/media';
 import List from '@/models/List';
@@ -107,6 +108,7 @@ function getEpisodesSyncStatus(): CustomSyncStatus | null {
 export default function () {
     return localFirst({
         handleConflict,
+        syncWorker: !atproto, // The worker only knows how to communicate with Solid PODs.
         syncs: [
             {
                 status: computed(getEpisodesSyncStatus),

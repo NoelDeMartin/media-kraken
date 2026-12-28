@@ -32,14 +32,6 @@ export default class List extends Model {
         };
     }
 
-    public get shareRoute(): RouteLocationRaw {
-        return {
-            name: 'lists.show',
-            params: { list: this.slug },
-            query: { url: this.url, sharing: 'true' },
-        };
-    }
-
     public hasMedia(media: Media): boolean {
         return this.itemsFor(media).length > 0;
     }

@@ -1,4 +1,4 @@
-import { AutoLinking, Service } from '@aerogel/core';
+import { AutoLinking, Errors, Events, Service, translate } from '@aerogel/core';
 import type { AutoLinkingHandler } from '@aerogel/core';
 import { Router } from '@aerogel/plugin-routing';
 import { getTrackedModels, loadTrackedModels } from '@aerogel/reactivity';
@@ -6,6 +6,7 @@ import { facade } from '@noeldemartin/utils';
 import type { ModelConstructor } from 'soukai-bis';
 
 import { type Media } from '@/lib/media';
+import { refreshPublishedLists } from '@/lib/public-lists';
 import List from '@/models/List';
 import Movie from '@/models/Movie';
 import Show from '@/models/Show';
@@ -20,7 +21,16 @@ export class ListsService extends Service {
     protected override async boot(): Promise<void> {
         this.watchMediaModel(Movie);
         this.watchMediaModel(Show);
+        Events.on('sync:completed', ({ succeeded }) => (succeeded ? this.refreshPublished() : undefined));
         AutoLinking.registerResolver('lists', (url) => this.captureViewerLink(url));
+    }
+
+    private async refreshPublished(): Promise<void> {
+        try {
+            await refreshPublishedLists();
+        } catch (error) {
+            await Errors.report(error, translate('lists.share.refreshError'));
+        }
     }
 
     private watchMediaModel(mediaClass: ModelConstructor<Media>): void {
