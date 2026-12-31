@@ -47,7 +47,7 @@ test('Synchronize new episodes', async ({ page }) => {
     await show.updateWatchingStatus('watching');
     await page.goto('/shows');
     await see(page, 'Shows (1)');
-    await dontSee(page, 'Synchronizing new episodes...');
+    await dontSee(page, 'Syncing new episodes...');
 
     await press(page, 'Open actions menu', { role: 'button' });
     await press(page, 'Synchronize new episodes');
@@ -55,8 +55,8 @@ test('Synchronize new episodes', async ({ page }) => {
 
     await press(page, 'Open actions menu', { role: 'button' });
     await press(page, 'Synchronize new episodes');
-    await see(page, 'Synchronizing new episodes...');
-    await dontSee(page, 'Synchronizing new episodes...');
+    await see(page, 'Syncing new episodes...');
+    await dontSee(page, 'Syncing new episodes...');
 
     await page.goto('/shows/breaking-bad');
     await see(page, '0/7 episodes watched');

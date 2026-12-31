@@ -1,5 +1,6 @@
 .env
 *storybook.log
+storybook.lock
 /.vitest
 /dist
 /node_modules

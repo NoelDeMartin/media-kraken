@@ -45,9 +45,4 @@ export const WithOtherToasts: Story = {
     },
 };
 
-export const Mobile: Story = {
-    ...WithOtherToasts,
-    globals: { viewport: { value: 'mobile1', isRotated: false } },
-};
-
 export default meta;

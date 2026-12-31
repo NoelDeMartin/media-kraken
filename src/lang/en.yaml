@@ -165,8 +165,8 @@ shows:
     watchSeason: 'Mark season as watched'
     episodesSync:
         action: 'Synchronize new episodes'
-        running: 'Synchronizing new episodes...'
-        paused: 'New episodes synchronization'
+        running: 'Syncing new episodes...'
+        paused: 'New episodes sync'
         progress: '{completed} of {total} shows'
         updated: 'Found new episodes in 1 show.|Found new episodes in {count} shows.'
         pause: 'Pause synchronization'
