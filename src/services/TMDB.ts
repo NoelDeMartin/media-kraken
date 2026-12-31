@@ -1,5 +1,13 @@
 import { Cache, Events, Lang, env } from '@aerogel/core';
-import { arrayChunk, arrayFilter, facade, isTruthy, objectFromEntries } from '@noeldemartin/utils';
+import {
+    arrayChunk,
+    arrayFilter,
+    arrayUnique,
+    facade,
+    isTruthy,
+    objectFromEntries,
+    stringToSlug,
+} from '@noeldemartin/utils';
 import { watch } from 'vue';
 import { z } from 'zod';
 
@@ -8,6 +16,7 @@ import TMDBUnavailableError from '@/lib/errors/TMDBUnavailableError';
 import Service from './TMDB.state';
 
 const MAX_APPENDED_RESPONSES = 20;
+const TITLE_WITH_YEAR_REGEX = /^(.+?)\s+\(?((?:18|19|20)\d{2})\)?$/;
 
 const TMDBMovieSchema = z.object({
     id: z.number(),
@@ -162,10 +171,12 @@ const TMDBShowUpdatesSchema = TMDBShowDetailsSchema.pick({
 
 const SearchMovieResultSchema = TMDBMovieSchema.extend({
     media_type: z.literal('movie'),
+    popularity: z.number().nullish(),
 });
 
 const SearchShowResultSchema = TMDBShowSchema.extend({
     media_type: z.literal('tv'),
+    popularity: z.number().nullish(),
 });
 
 const SearchMultiResponseSchema = z.object({
@@ -179,6 +190,14 @@ const SearchMultiResponseSchema = z.object({
             z.looseObject({ media_type: z.literal('person') }),
         ]),
     ),
+});
+
+const SearchMoviesResponseSchema = z.object({
+    results: z.array(SearchMovieResultSchema.extend({ media_type: z.literal('movie').default('movie') })),
+});
+
+const SearchShowsResponseSchema = z.object({
+    results: z.array(SearchShowResultSchema.extend({ media_type: z.literal('tv').default('tv') })),
 });
 
 const FindResponseSchema = z.object({
@@ -338,12 +357,70 @@ export class TMDBService extends Service {
         }
 
         const types = options.types ? [options.types] : ['movie', 'tv'];
-        const response = await this.request(SearchMultiResponseSchema, 'search/multi', {
+        const [, title, year] = query.trim().match(TITLE_WITH_YEAR_REGEX) ?? [];
+
+        if (!title || !year) {
+            return this.searchByQuery(query, types);
+        }
+
+        const [queryResults = [], ...yearLookupResults] = await this.settleLookups([
+            this.searchByQuery(query, types),
+            ...types.map((type) =>
+                type === 'movie' ? this.searchMoviesByYear(title, year) : this.searchShowsByYear(title, year),
+            ),
+        ]);
+        const yearResults = yearLookupResults.flat().sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0));
+
+        if (yearResults.length === 0) {
+            return queryResults;
+        }
+
+        const results = arrayUnique([...yearResults, ...queryResults], (result) => `${result.media_type}-${result.id}`);
+
+        return this.prioritizeExactTitles(results, [query, title]);
+    }
+
+    private async searchByQuery(query: string, types: string[]): Promise<TMDBSearchResult[]> {
+        const results = await this.requestResults(SearchMultiResponseSchema, 'search/multi', {
             query,
             type: types.join(','),
         });
 
-        return response.results.filter((result): result is TMDBSearchResult => types.includes(result.media_type));
+        return results.filter((result): result is TMDBSearchResult => types.includes(result.media_type));
+    }
+
+    private async searchMoviesByYear(title: string, year: string): Promise<TMDBSearchResult[]> {
+        return this.requestResults(SearchMoviesResponseSchema, 'search/movie', {
+            query: title,
+            primary_release_year: year,
+        });
+    }
+
+    private async searchShowsByYear(title: string, year: string): Promise<TMDBSearchResult[]> {
+        return this.requestResults(SearchShowsResponseSchema, 'search/tv', {
+            query: title,
+            first_air_date_year: year,
+        });
+    }
+
+    private async settleLookups(lookups: Promise<TMDBSearchResult[]>[]): Promise<TMDBSearchResult[][]> {
+        const settledLookups = await Promise.allSettled(lookups);
+        const failure = settledLookups.find((lookup) => lookup.status === 'rejected');
+        const results = settledLookups.map((lookup) => (lookup.status === 'fulfilled' ? lookup.value : []));
+
+        if (failure && results.every((lookupResults) => lookupResults.length === 0)) {
+            throw failure.reason;
+        }
+
+        return results;
+    }
+
+    private prioritizeExactTitles(results: TMDBSearchResult[], titles: string[]): TMDBSearchResult[] {
+        const slugs = titles.map((title) => stringToSlug(title));
+        const isExactMatch = (result: TMDBSearchResult) =>
+            slugs.includes(stringToSlug(result.media_type === 'movie' ? result.title : result.name));
+
+        return [...results.filter(isExactMatch), ...results.filter((result) => !isExactMatch(result))];
     }
 
     public async findByImdbId(imdbId: string): Promise<TMDBFindResult> {

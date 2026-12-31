@@ -10,6 +10,8 @@ type Fixture = {
     id: number;
     title?: string;
     name?: string;
+    release_date?: string;
+    first_air_date?: string;
     imdb_id?: string | null;
     genres?: { id: number; name: string }[];
     external_ids?: { imdb_id?: string | null; wikidata_id?: string | null };
@@ -38,7 +40,11 @@ export class FakeTMDBService extends TMDBService {
 
         switch (resource) {
             case 'search':
-                return this.searchFixtures(String(parameters.query), String(parameters.type));
+                return this.searchFixtures(
+                    String(parameters.query),
+                    id === 'multi' ? String(parameters.type) : String(id),
+                    parameters.primary_release_year ?? parameters.first_air_date_year,
+                );
             case 'find': {
                 const source = parameters.external_source === 'wikidata_id' ? 'wikidata_id' : 'imdb_id';
                 const matches = (fixture: Fixture) =>
@@ -122,14 +128,15 @@ export class FakeTMDBService extends TMDBService {
         throw new Error(`Fake TMDB request not implemented: ${path}`);
     }
 
-    private searchFixtures(query: string, types: string): unknown {
-        const matches = (name?: string) => !!name?.toLowerCase().includes(query.toLowerCase());
+    private searchFixtures(query: string, types: string, year?: string | number): unknown {
+        const matches = (name?: string, date?: string) =>
+            !!name?.toLowerCase().includes(query.toLowerCase()) && (!year || !!date?.startsWith(String(year)));
         const results = [
             ...(types.includes('movie') ? MOVIES : [])
-                .filter((movie) => matches(movie.title))
+                .filter((movie) => matches(movie.title, movie.release_date))
                 .map((movie) => ({ ...movie, media_type: 'movie' })),
             ...(types.includes('tv') ? SHOWS : [])
-                .filter((show) => matches(show.name))
+                .filter((show) => matches(show.name, show.first_air_date))
                 .map((show) => ({ ...show, media_type: 'tv' })),
         ];
 
