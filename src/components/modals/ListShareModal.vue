@@ -72,18 +72,16 @@
                 v-if="visibility && visibility !== 'private'"
                 class="flex items-center gap-2 rounded-md bg-gray-100 p-1 pl-3 dark:bg-white/10"
             >
-                <span class="min-w-0 flex-1 truncate text-sm text-gray-700 dark:text-gray-300" :title="shareUrl">{{
-                    shareUrl
-                }}</span>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    :title="$t('lists.share.copyUrl')"
-                    :aria-label="$t('lists.share.copyUrl')"
-                    @click="copyShareUrl()"
-                >
-                    <i-ph-copy-bold class="size-4" />
-                </Button>
+                <span class="min-w-0 flex-1 truncate text-sm text-gray-700 dark:text-gray-300" :title="shareUrl">
+                    {{ shareUrl }}
+                </span>
+                <div class="flex">
+                    <ShareButton variant="ghost" :title="list.name" :url="shareUrl" />
+                    <Button variant="ghost" :title="$t('lists.share.copyUrl')" @click="copyShareUrl()">
+                        <i-ph-copy-bold class="size-4" />
+                        <span class="sr-only">{{ $t('lists.share.copyUrl') }}</span>
+                    </Button>
+                </div>
             </div>
         </div>
     </Modal>

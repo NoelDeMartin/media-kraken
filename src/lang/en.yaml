@@ -916,6 +916,7 @@ ui:
     ok: OK
     openIn: 'Open in {domain}'
     openActionsMenu: 'Open actions menu'
+    share: 'Share'
 
 pagination:
     sortAscending: 'Sort ascending'

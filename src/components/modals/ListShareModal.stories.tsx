@@ -1,8 +1,10 @@
+import { BrowserFake } from '@aerogel/core';
 import { SolidFake } from '@aerogel/plugin-solid';
 import { ModalStory, modalStoryParameters, useSeededModels } from '@aerogel/storybook';
 import { after } from '@noeldemartin/utils';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { mocked, userEvent, within } from 'storybook/test';
+import { watchEffect } from 'vue';
 
 import { canShareList, fetchListVisibility, updateListVisibility } from '@/lib/sharing';
 import type { ListVisibility } from '@/lib/sharing';
@@ -16,6 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 type StoryArgs = {
     state: ListVisibility | 'loading' | 'failed' | 'disconnected' | 'guest';
+    supportsSharing: boolean;
 };
 
 const meta: Meta<StoryArgs> = {
@@ -25,6 +28,7 @@ const meta: Meta<StoryArgs> = {
     parameters: modalStoryParameters,
     args: {
         state: 'private',
+        supportsSharing: true,
     },
     argTypes: {
         state: {
@@ -66,6 +70,8 @@ const meta: Meta<StoryArgs> = {
                 SolidFake.fakeState({ status: 'connected', user: profile, session: SolidFake.fakeSession(profile) });
             }
 
+            watchEffect(() => BrowserFake.setState({ supportsSharing: args.supportsSharing }));
+
             const lists = useSeededModels(List, {
                 documents,
                 setup: () => seedLists([{ name: 'Favorites', mediaUrls: [] }]),
@@ -84,6 +90,10 @@ export const Unlisted: Story = {
 
 export const Public: Story = {
     args: { state: 'public' },
+};
+
+export const SharingUnsupported: Story = {
+    args: { state: 'public', supportsSharing: false },
 };
 
 export const Updating: Story = {
