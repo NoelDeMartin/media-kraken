@@ -27,6 +27,8 @@ jobs:
             - run: vp run build:storybook
     a11y:
         runs-on: ubuntu-latest
+        env:
+            VITE_TMDB_API_KEY: stub
         steps:
             - uses: actions/checkout@v7
             - uses: voidzero-dev/setup-vp@v1.21.1
