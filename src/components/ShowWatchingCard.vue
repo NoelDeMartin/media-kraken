@@ -1,7 +1,5 @@
 <template>
-    <article
-        class="rounded-card relative isolate aspect-4/3 overflow-hidden border border-slate-200/80 shadow-sm dark:border-white/10"
-    >
+    <article class="rounded-card border-divider relative isolate aspect-4/3 overflow-hidden border shadow-sm">
         <MediaImage :url="show.backdropUrl || show.posterUrl" class="size-full" />
         <div
             class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-black/85 via-black/45 to-transparent"
@@ -14,7 +12,7 @@
         </RouterLink>
         <span
             v-if="hasNextEpisode"
-            class="pointer-events-none absolute top-2.5 right-2.5 flex items-center justify-center rounded-full bg-blue-200 text-xs font-semibold text-blue-700 shadow-sm"
+            class="bg-pending-200 text-pending-700 pointer-events-none absolute top-2.5 right-2.5 flex items-center justify-center rounded-full text-xs font-semibold shadow-sm"
             :class="{
                 'px-2.5 py-1': !hasPendingEpisodes,
                 'size-7': hasPendingEpisodes,
@@ -28,7 +26,7 @@
                     <RouterLink
                         :to="show.route"
                         :title="show.name"
-                        class="focus-visible:ring-focus block truncate text-sm leading-tight font-semibold tracking-tight text-white drop-shadow-xs hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black/60 focus-visible:outline-none"
+                        class="focus-visible:ring-focus block truncate text-sm leading-tight font-semibold tracking-tight text-white drop-shadow-xs hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-black/60 focus-visible:outline-hidden"
                     >
                         {{ show.name }}
                     </RouterLink>
@@ -41,12 +39,14 @@
                 v-if="hasPendingEpisodes"
                 variant="outline"
                 size="icon"
-                class="-mr-1 shrink-0 bg-black/25 text-white ring-white/45 backdrop-blur-xs transition-colors hover:bg-green-600 hover:text-white hover:ring-green-500"
+                class="hover:bg-watched-700 hover:ring-watched-600 -mr-1 shrink-0 bg-black/25 text-white ring-white/45 backdrop-blur-xs transition-colors hover:text-white"
                 :disabled="watchingEpisode"
-                @click="watchNextEpisode()"
+                @click="watchNextEpisode($event)"
             >
                 <i-material-symbols-check class="size-5" />
-                <span class="sr-only">{{ $t('shows.watchEpisode') }}</span>
+                <span class="sr-only">{{
+                    $t('shows.watchEpisodeName', { episode: `${show.name} ${nextEpisodeLabel}` })
+                }}</span>
             </Button>
             <span
                 v-else-if="hasNextEpisode"
@@ -59,9 +59,9 @@
 </template>
 
 <script setup lang="ts">
-import { translate, useLoading } from '@aerogel/core';
+import { getFocusedTarget, translate, useLoading } from '@aerogel/core';
 import { DAY_MILLISECONDS } from '@noeldemartin/utils';
-import { computed } from 'vue';
+import { computed, nextTick } from 'vue';
 
 import { useShowWatchProgress } from '@/lib/composables/useShowWatchProgress';
 import { NOW } from '@/lib/time';
@@ -86,20 +86,42 @@ const nextEpisodeLabel = computed(() =>
         : translate('shows.noUpcomingEpisodes'),
 );
 
-async function watchNextEpisode() {
+function holdFocusInTitle(event: MouseEvent): () => void {
+    const $button = getFocusedTarget(event);
+    const $title = $button?.closest('article')?.querySelector<HTMLElement>('h2 a');
+
+    $title?.focus();
+
+    return () => {
+        if ($title && document.activeElement === $title) {
+            $button?.focus();
+        }
+    };
+}
+
+async function watchNextEpisode(event: MouseEvent) {
     const episodeUrl = nextEpisode.value?.url;
 
     if (!episodeUrl) {
         return;
     }
 
-    await runWatchEpisode(async () => {
-        const seasons = await show.loadRelationIfUnloaded('seasons');
-        const season = seasons?.find(({ episodeUrls }) => episodeUrls.includes(episodeUrl));
-        const episodes = await season?.loadRelationIfUnloaded('episodes');
+    const restoreButtonFocus = holdFocusInTitle(event);
 
-        await episodes?.find(({ url }) => url === episodeUrl)?.watch();
-    });
+    try {
+        await runWatchEpisode(async () => {
+            const seasons = await show.loadRelationIfUnloaded('seasons');
+            const season = seasons?.find(({ episodeUrls }) => episodeUrls.includes(episodeUrl));
+            const episodes = await season?.loadRelationIfUnloaded('episodes');
+
+            await episodes?.find(({ url }) => url === episodeUrl)?.watch();
+        });
+    } finally {
+        await nextTick();
+
+        restoreButtonFocus();
+    }
+
     await EpisodesSync.completeShowIfFinished(show);
 }
 </script>

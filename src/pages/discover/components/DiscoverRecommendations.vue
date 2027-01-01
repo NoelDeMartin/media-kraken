@@ -39,7 +39,7 @@
                     :aria-label="$t('discover.recommendations.filterByCategory')"
                     class="order-2 w-full md:order-none md:w-48"
                 />
-                <RadioTabs
+                <SegmentedControl
                     v-model="mediaType"
                     :options="mediaTypeOptions"
                     :aria-label="$t('discover.recommendations.filter')"
@@ -49,14 +49,16 @@
         </div>
         <div ref="$contentRef" class="mt-4" :style="minHeight ? { minHeight: `${minHeight}px` } : undefined">
             <div v-if="loading && filteredRecommendations.length === 0" class="flex items-center justify-center py-16">
-                <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+                <LoadingIndicator />
             </div>
-            <EmptyState v-else-if="filteredRecommendations.length === 0" :title="$t('discover.recommendations.empty')">
-                {{ $t('discover.recommendations.emptyDescription') }}
-            </EmptyState>
             <VirtualMediaGrid v-else ref="$gridRef" by="id" :items="visibleRecommendations">
                 <template #default="{ item: recommendation }">
                     <DiscoverRecommendationCard :recommendation />
+                </template>
+                <template #empty>
+                    <EmptyState :title="$t('discover.recommendations.empty')">
+                        {{ $t('discover.recommendations.emptyDescription') }}
+                    </EmptyState>
                 </template>
             </VirtualMediaGrid>
             <ShowMoreButton v-if="hasMoreRecommendations" class="mt-6" @click="visibleRows++">

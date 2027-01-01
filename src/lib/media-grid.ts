@@ -1,3 +1,4 @@
+import { Browser, focusElement } from '@aerogel/core';
 import type { StyleValue } from 'vue';
 
 const MEDIA_GRID_ANIMATION_DURATION = 300;
@@ -11,6 +12,12 @@ function playAnimation(
     options: KeyframeEffectOptions,
     onFinish: () => void,
 ): void {
+    if (Browser.prefersReducedMotion) {
+        onFinish();
+
+        return;
+    }
+
     const animation = new Animation(
         new KeyframeEffect(element, keyframes, { duration: MEDIA_GRID_ANIMATION_DURATION, ...options }),
     );
@@ -21,6 +28,30 @@ function playAnimation(
 
 export function mediaGridStyle(itemWidth: string = MEDIA_GRID_DEFAULT_ITEM_WIDTH): StyleValue {
     return { '--media-grid-item-width': itemWidth };
+}
+
+export function moveFocusToNextGridItem(element: Element): void {
+    if (!element.contains(document.activeElement)) {
+        return;
+    }
+
+    const items = Array.from(element.parentElement?.children ?? []);
+    const index = items.indexOf(element);
+    const candidates = [...items.slice(index + 1), ...items.slice(0, index).reverse()];
+
+    const $nextItem = candidates
+        .find((item) => !item.hasAttribute('inert'))
+        ?.querySelector<HTMLElement>('a:not([tabindex="-1"]), button:not(:disabled)');
+
+    if ($nextItem) {
+        $nextItem.focus({ preventScroll: true });
+
+        return;
+    }
+
+    const $title = document.querySelector<HTMLElement>('main h1');
+
+    $title && focusElement($title, { preventScroll: true });
 }
 
 export function fadeInGridItem(element: Element, done: () => void): void {

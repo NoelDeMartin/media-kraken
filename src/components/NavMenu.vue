@@ -41,16 +41,16 @@
                                 : '0px',
                     }"
                 >
-                    <h2
+                    <span
                         :id="labelId"
                         :class="[
                             'flex h-(--item-height) items-center text-sm',
-                            open && 'translate-y-2 text-xs opacity-50',
+                            open && 'translate-y-2 text-xs opacity-70',
                             animate && 'transition-all duration-300 ease-in-out',
                         ]"
                     >
                         {{ label }}
-                    </h2>
+                    </span>
                     <span
                         ref="$labelMeasurementRef"
                         aria-hidden="true"

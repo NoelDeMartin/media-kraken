@@ -44,7 +44,7 @@
                     <Button
                         variant="ghost"
                         :title="$t('movies.advancedFilters.button')"
-                        :class="{ 'text-primary-500': hasAdvancedFilters }"
+                        :class="{ 'text-primary-accent': hasAdvancedFilters }"
                         class="relative px-1.5"
                         @click="updateAdvancedFilters()"
                     >
@@ -70,7 +70,7 @@
         </SectionTitle>
         <div ref="$quickFilterRowRef" class="mx-auto mt-2 w-full empty:hidden" :class="headerWidthClass" />
         <div v-if="loading && allMovies.length === 0" class="flex items-center justify-center py-16">
-            <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+            <LoadingIndicator />
         </div>
         <VirtualMediaGrid
             v-else-if="display === 'grid'"

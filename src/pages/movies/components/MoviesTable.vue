@@ -13,7 +13,7 @@
                 <MovieActionsMenu align="start" :movie="item.movie">
                     <Button variant="ghost" class="size-10" :title="$t('movies.openActionsMenu')">
                         <i-mdi-dots-vertical class="size-5" />
-                        <span class="sr-only">{{ $t('movies.openActionsMenu') }}</span>
+                        <span class="sr-only">{{ $t('movies.openActionsMenuFor', { movie: item.title }) }}</span>
                     </Button>
                 </MovieActionsMenu>
             </template>
@@ -26,7 +26,7 @@
                     </Link>
                     <Tooltip v-if="movie.notes" :text="movie.notes" markdown>
                         <button type="button" class="flex">
-                            <i-material-symbols-description-rounded aria-hidden="true" class="size-4 text-gray-400" />
+                            <i-material-symbols-description-rounded aria-hidden="true" class="text-muted-text size-4" />
                             <span class="sr-only">{{ $t('media.notes.hasNotes') }}</span>
                         </button>
                     </Tooltip>

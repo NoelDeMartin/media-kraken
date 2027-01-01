@@ -4,7 +4,7 @@
             <Markdown inline class="text-primary-text text-2xl font-medium" :lang-key="`stats.ranks.${rank}.title`" />
             <Markdown
                 inline
-                class="mt-1 leading-normal text-gray-600 dark:text-gray-400"
+                class="text-muted-text mt-1 leading-normal"
                 :lang-key="`stats.ranks.${rank}.description`"
             />
         </div>
@@ -12,7 +12,7 @@
             <Tooltip v-for="trait in traits" :key="trait.name" :text="trait.title">
                 <li
                     tabindex="0"
-                    class="bg-primary-100 text-primary-800 dark:bg-primary-500/15 dark:text-primary-200 focus-visible:ring-focus rounded-full px-3 py-1 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none"
+                    class="bg-primary-100 text-primary-800 dark:bg-primary-500/15 dark:text-primary-200 focus-visible:ring-focus rounded-full px-3 py-1 text-sm font-medium focus-visible:ring-2 focus-visible:outline-hidden"
                     :class="{ 'cursor-pointer': !Browser.supportsHover }"
                 >
                     {{ $t(`stats.traits.${trait.name}`) }}

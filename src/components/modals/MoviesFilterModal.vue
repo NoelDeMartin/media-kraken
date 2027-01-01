@@ -1,7 +1,7 @@
 <template>
     <Modal :title="$t('movies.advancedFilters.title')" fullscreen-on-mobile>
         <div v-if="!creditsReady" class="py-12">
-            <i-svg-spinners-3-dots-scale-middle class="text-primary h-8 w-full" />
+            <LoadingIndicator />
         </div>
         <Form v-else ref="$formRef" :form @submit="submit">
             <div class="space-y-4">
@@ -71,10 +71,8 @@
             </div>
         </Form>
         <template v-if="creditsReady" #footer>
-            <div
-                class="flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-4 dark:border-white/10"
-            >
-                <Button type="button" variant="ghost" class="text-gray-600 dark:text-gray-400" @click="form.reset()">
+            <div class="border-divider flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+                <Button type="button" variant="ghost" class="text-muted-text" @click="form.reset()">
                     {{ $t('movies.advancedFilters.clear') }}
                 </Button>
                 <div class="flex items-center gap-2">

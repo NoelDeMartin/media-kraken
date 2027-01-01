@@ -120,6 +120,7 @@ export const Guest: Story = {
 
 export const Loading: Story = {
     args: { state: 'loading' },
+    parameters: { loading: true },
 };
 
 export const ReadFailed: Story = {

@@ -1,7 +1,7 @@
 <template>
     <header
         v-if="showHeader"
-        class="max-w-screen-content px-edge relative isolate z-10 mx-auto flex w-full items-center justify-between gap-2"
+        class="max-w-screen-content px-edge relative isolate z-20 mx-auto flex w-full items-center justify-between gap-2"
         :class="$ui.mobile ? 'pt-2' : 'pt-8'"
     >
         <AppHeaderMobile v-if="$ui.mobile" />

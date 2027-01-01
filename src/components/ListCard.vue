@@ -1,11 +1,8 @@
 <template>
     <article
-        class="rounded-card bg-surface relative isolate flex flex-col overflow-hidden border border-slate-200 shadow-sm dark:border-white/10"
+        class="rounded-card bg-surface border-divider relative isolate flex flex-col overflow-hidden border shadow-sm"
     >
-        <div
-            class="grid aspect-2/1 grid-cols-4 gap-px bg-slate-100 max-sm:aspect-8/3 dark:bg-white/5"
-            aria-hidden="true"
-        >
+        <div class="bg-surface-muted grid aspect-2/1 grid-cols-4 gap-px max-sm:aspect-8/3" aria-hidden="true">
             <MediaImage
                 v-for="(media, index) of previews"
                 :key="media.url ?? index"
@@ -15,7 +12,7 @@
             <div
                 v-for="index of LIST_PREVIEWS - previews.length"
                 :key="`placeholder-${index}`"
-                class="size-full bg-slate-50 dark:bg-white/5"
+                class="bg-surface/50 size-full"
             />
         </div>
         <ListCardVisibilityBadge v-if="showVisibility && list.hasUrl()" :list />
@@ -24,7 +21,7 @@
                 <h2 class="text-primary-text truncate font-medium">
                     <RouterLink
                         :to="sharing ? list.shareRoute : list.route"
-                        class="group focus-visible:ring-focus focus-visible:ring-offset-background after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2"
+                        class="group focus-visible:ring-focus focus-visible:ring-offset-background after:absolute after:inset-0 focus-visible:outline-hidden focus-visible:after:ring-2"
                     >
                         {{ list.name }}
                         <span
@@ -33,7 +30,7 @@
                         />
                     </RouterLink>
                 </h2>
-                <p class="text-xs text-gray-500 dark:text-gray-400">
+                <p class="text-muted-text text-xs">
                     {{ $t('lists.itemsCount', { count: list.itemUrls.length }) }}
                 </p>
             </div>
@@ -47,7 +44,7 @@
                     },
                 }"
                 :title="ownerLabel"
-                class="focus-visible:ring-focus relative z-10 shrink-0 rounded-full transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:outline-none"
+                class="focus-visible:ring-focus relative z-10 shrink-0 rounded-full transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:outline-hidden"
             >
                 <SolidAvatar :user="owner" aria-hidden="true" class="size-8" />
                 <span class="sr-only">{{ ownerLabel }}</span>

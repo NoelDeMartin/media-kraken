@@ -8,7 +8,7 @@
                 v-if="totalCount !== undefined && selectedCount < totalCount"
                 variant="ghost"
                 size="small"
-                class="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                class="text-muted-text hover:text-primary-text"
                 @click="$emit('selectAll')"
             >
                 {{ $t('media.bulkEdit.selectAll', { count: totalCount }) }}
@@ -17,7 +17,7 @@
                 v-if="selectedCount > 0"
                 variant="ghost"
                 size="small"
-                class="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                class="text-muted-text hover:text-primary-text"
                 @click="$emit('clearSelection')"
             >
                 {{ $t('media.bulkEdit.clearSelection') }}
@@ -34,7 +34,7 @@
             <Button
                 size="icon"
                 variant="ghost"
-                class="hidden p-1.5 text-gray-500 hover:text-gray-900 sm:flex dark:text-gray-400 dark:hover:text-white"
+                class="text-muted-text hover:text-primary-text hidden p-1.5 sm:flex"
                 :title="$t('media.bulkEdit.done')"
                 @click="$emit('close')"
             >

@@ -1,5 +1,5 @@
 <template>
-    <div v-if="owner || (loaded && fallback)" class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+    <div v-if="owner || (loaded && fallback)" class="text-muted-text flex items-center gap-2 text-sm">
         <template v-if="owner">
             <RouterLink :to="profileRoute" tabindex="-1" aria-hidden="true" class="shrink-0">
                 <SolidAvatar :user="owner" class="size-6" />

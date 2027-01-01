@@ -2,14 +2,7 @@
     <div class="flex flex-wrap items-center justify-center gap-6">
         <div class="relative size-40 shrink-0">
             <svg viewBox="0 0 42 42" class="size-full -rotate-90" aria-hidden="true">
-                <circle
-                    cx="21"
-                    cy="21"
-                    :r="RADIUS"
-                    fill="none"
-                    class="stroke-gray-200 dark:stroke-white/10"
-                    stroke-width="6"
-                />
+                <circle cx="21" cy="21" :r="RADIUS" fill="none" class="stroke-divider" stroke-width="6" />
                 <circle
                     v-for="(segment, index) in segments"
                     :key="index"
@@ -30,7 +23,7 @@
                 <span class="text-primary-text text-2xl font-semibold tabular-nums">
                     {{ formatNumber(hovered === null ? total : (slices[hovered]?.value ?? 0)) }}
                 </span>
-                <span class="text-xs text-gray-600 dark:text-gray-400">
+                <span class="text-muted-text text-xs">
                     {{ hovered === null ? label : slices[hovered]?.label }}
                 </span>
             </div>
@@ -45,8 +38,10 @@
                 @mouseleave="hovered = null"
             >
                 <span class="size-4 shrink-0 rounded-full" :style="{ backgroundColor: slice.color }" />
-                <span class="text-gray-700 dark:text-gray-300">
-                    {{ slice.label }} ({{ formatPercentage(total ? slice.value / total : 0) }})
+                <span class="text-secondary-text">
+                    {{ slice.label }}: {{ formatNumber(slice.value) }} ({{
+                        formatPercentage(total ? slice.value / total : 0)
+                    }})
                 </span>
             </li>
         </ul>

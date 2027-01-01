@@ -33,7 +33,7 @@ const meta: Meta<StoryArgs> = {
                     size={args.size}
                     onUpdate:modelValue={(value: number | null) => (rating.value = value)}
                 />
-                <span class="text-sm text-gray-600">Saved rating: {rating.value ?? 'none'}</span>
+                <span class="text-muted-text text-sm">Saved rating: {rating.value ?? 'none'}</span>
             </div>
         );
     },

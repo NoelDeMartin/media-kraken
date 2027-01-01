@@ -37,7 +37,7 @@
                 :key="rating"
                 :value="rating"
                 :aria-label="$t('media.rating.rate', { rating: formatRatingAsStars(rating) })"
-                class="absolute inset-y-0 w-1/2 cursor-pointer focus-visible:outline-none"
+                class="absolute inset-y-0 w-1/2 cursor-pointer focus-visible:outline-hidden"
                 :class="rating === starsToRating(star) ? 'right-0' : 'left-0'"
                 @pointerenter="hoveredRating = rating"
                 @click="handleClick(rating, $event)"
@@ -92,10 +92,10 @@ function starIcon(star: number) {
 
 function starClass(star: number): string {
     if (displayedStars.value >= star - HALF_STAR) {
-        return 'text-amber-500';
+        return 'text-rating';
     }
 
-    return selectedRating.value === null ? 'text-gray-400 opacity-50' : 'text-gray-500 dark:text-gray-400';
+    return selectedRating.value === null ? 'text-gray-400 opacity-50' : 'text-muted-text';
 }
 
 function commit() {

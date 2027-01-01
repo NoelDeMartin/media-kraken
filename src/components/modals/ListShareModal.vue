@@ -1,7 +1,7 @@
 <template>
     <Modal :title="$t('lists.share.title')" wrapper-class="sm:max-w-lg">
         <template v-if="!shareableList">
-            <p class="text-sm text-gray-600 dark:text-gray-400">
+            <p class="text-muted-text text-sm">
                 {{ $solid.hasLoggedIn() ? $t('lists.share.disconnected') : $t('lists.share.guest') }}
             </p>
             <div class="mt-4 flex justify-end gap-2">
@@ -15,7 +15,7 @@
             <div
                 v-if="error"
                 role="alert"
-                class="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300"
+                class="bg-danger-50 text-danger-700 dark:bg-danger-950/50 dark:text-danger-300 rounded-md p-3 text-sm"
             >
                 <p>{{ $t(error.message) }}</p>
                 <div class="mt-3 flex flex-wrap gap-2">
@@ -28,8 +28,7 @@
                 </div>
             </div>
             <div v-if="!visibility && !error" class="py-8 text-center">
-                <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
-                <span class="sr-only">{{ $t('lists.share.loading') }}</span>
+                <LoadingIndicator :label="$t('lists.share.loading')" />
             </div>
             <RadioGroupRoot
                 v-if="visibility"
@@ -43,36 +42,36 @@
                     v-for="(icon, option) of LIST_VISIBILITY_ICONS"
                     :key="option"
                     :value="option"
-                    class="group focus-visible:outline-primary-500 data-[state=checked]:border-primary-500 data-[state=checked]:bg-primary-50 flex cursor-pointer items-start gap-3 rounded-md border border-gray-200 p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 not-data-[state=checked]:enabled:hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:not-data-[state=checked]:enabled:hover:bg-white/5"
+                    class="group data-[state=checked]:border-primary-500 data-[state=checked]:bg-primary-50 border-divider not-data-[state=checked]:enabled:hover:bg-hover flex cursor-pointer items-start gap-3 rounded-md border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     <component
                         :is="icon"
-                        class="group-data-[state=checked]:text-primary-600 mt-0.5 size-5 shrink-0 text-gray-500 dark:text-gray-400"
+                        class="group-data-[state=checked]:text-primary-accent text-muted-text mt-0.5 size-5 shrink-0"
                     />
                     <span class="min-w-0 flex-1">
                         <span class="text-primary-text block text-sm font-medium">
                             {{ $t(`lists.share.${option}`) }}
                         </span>
-                        <span class="block text-sm text-gray-500 dark:text-gray-400">
+                        <span class="text-muted-text block text-sm">
                             {{ $t(`lists.share.${option}Description`) }}
                         </span>
                     </span>
-                    <i-svg-spinners-90-ring-with-bg
-                        v-if="updating && pendingVisibility === option"
-                        class="text-primary-500 size-5 shrink-0 self-center"
-                    />
-                    <span v-else class="size-5 shrink-0 self-center">
-                        <RadioGroupIndicator as-child>
-                            <i-mdi-check class="text-primary-600 size-5" />
+                    <span class="text-primary-accent size-5 shrink-0 self-center">
+                        <template v-if="updating && pendingVisibility === option">
+                            <i-svg-spinners-90-ring-with-bg class="size-5 motion-reduce:hidden" />
+                            <i-mdi-loading class="size-5 motion-safe:hidden" />
+                        </template>
+                        <RadioGroupIndicator v-else as-child>
+                            <i-mdi-check class="size-5" />
                         </RadioGroupIndicator>
                     </span>
                 </RadioGroupItem>
             </RadioGroupRoot>
             <div
                 v-if="visibility && visibility !== 'private'"
-                class="flex items-center gap-2 rounded-md bg-gray-100 p-1 pl-3 dark:bg-white/10"
+                class="bg-surface-muted flex items-center gap-2 rounded-md p-1 pl-3"
             >
-                <span class="min-w-0 flex-1 truncate text-sm text-gray-700 dark:text-gray-300" :title="shareUrl">
+                <span class="text-secondary-text min-w-0 flex-1 truncate text-sm" :title="shareUrl">
                     {{ shareUrl }}
                 </span>
                 <div class="flex">

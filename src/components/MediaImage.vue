@@ -11,11 +11,11 @@
     <div v-else :class="renderedClasses">
         <i-mdi-image-remove
             v-if="loadFailed"
-            class="absolute top-1/2 left-1/2 block h-full w-[30%] max-w-20 -translate-x-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400"
+            class="text-muted-text absolute top-1/2 left-1/2 block h-full w-[30%] max-w-20 -translate-x-1/2 -translate-y-1/2"
         />
         <i-mdi-image
             v-else
-            class="absolute top-1/2 left-1/2 block h-full w-[30%] max-w-20 -translate-x-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400"
+            class="text-muted-text absolute top-1/2 left-1/2 block h-full w-[30%] max-w-20 -translate-x-1/2 -translate-y-1/2"
         />
     </div>
 </template>

@@ -25,6 +25,16 @@ jobs:
             - run: vp run type-check
             - run: vp test
             - run: vp run build:storybook
+    a11y:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: voidzero-dev/setup-vp@v1.21.1
+              with:
+                  node-version-file: '.node-version'
+                  cache: true
+            - run: vp exec playwright install --with-deps chromium
+            - run: vp run test:storybook
     e2e:
         runs-on: ubuntu-latest
         env:

@@ -107,7 +107,7 @@ test('Paginate movies table', async ({ page }) => {
     await see(page, 'Showing 1 to 10 of 11 movies');
     await expect(page).toHaveURL(/\/movies\?view=table$/);
 
-    await press(page, '2', { role: 'button' });
+    await press(page, '2', { role: 'button', exact: true });
     await see(page, 'Showing 11 to 11 of 11 movies');
     await expect(page).toHaveURL(/\/movies\?view=table&page=2$/);
 
@@ -126,7 +126,7 @@ test('Identify a movie', async ({ page }) => {
     await press(page, 'The Matrix');
     await press(page, 'Open actions menu');
     await press(page, 'Identify');
-    await press(page, 'Identify with The Matrix');
+    await press(page, 'Update with The Matrix');
     await see(page, 'The Matrix (1999)');
 });
 

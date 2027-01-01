@@ -16,7 +16,7 @@
                     <span class="sr-only">{{ open ? $t('app.nav.closeMenu') : $t('app.nav.menu') }}</span>
                     <span
                         v-if="!open && $errors.logs.length > 0"
-                        class="ring-background absolute top-1.5 right-1.5 size-2.5 rounded-full bg-red-500 ring-2"
+                        class="ring-background bg-danger-500 absolute top-1.5 right-1.5 size-2.5 rounded-full ring-2"
                     >
                         <span class="sr-only">{{ $t('app.nav.errorLogs') }}</span>
                     </span>
@@ -54,14 +54,11 @@
                     </Link>
                 </li>
                 <li>
-                    <h2 :id="collectionLabelId" :class="collectionHeadingClass">
+                    <span :id="collectionLabelId" :class="collectionHeadingClass">
                         <i-bi-collection class="size-5" />
                         {{ $t('app.nav.collection') }}
-                    </h2>
-                    <ul
-                        :aria-labelledby="collectionLabelId"
-                        class="ml-[1.125rem] border-l border-gray-300 dark:border-white/20"
-                    >
+                    </span>
+                    <ul :aria-labelledby="collectionLabelId" class="border-divider ml-[1.125rem] border-l">
                         <li v-for="section of collectionSections" :key="section.route">
                             <Link :route="section.route" :class="section.class" @click="open = false">
                                 {{ section.label }}
@@ -73,7 +70,7 @@
                     <button type="button" :class="errorLogsButtonClass" @click="openErrorLogs()">
                         <i-ion-warning class="size-5" />
                         {{ $t('app.nav.errorLogs') }}
-                        <span class="ml-auto min-w-5 rounded-full bg-red-500 px-1.5 text-center text-xs text-white">
+                        <span class="bg-danger-500 ml-auto min-w-5 rounded-full px-1.5 text-center text-xs text-white">
                             {{ $errors.logs.length }}
                         </span>
                     </button>
@@ -116,6 +113,11 @@ function openSearch() {
     open.value = true;
 }
 
+function setPageInert(inert: boolean) {
+    document.body.style.overflow = inert ? 'hidden' : '';
+    document.querySelectorAll<HTMLElement>('main, footer').forEach((element) => (element.inert = inert));
+}
+
 async function close({ refocusButton = true }: { refocusButton?: boolean } = {}) {
     if (!open.value) {
         return;
@@ -141,7 +143,7 @@ function openErrorLogs() {
 useEvent('search:open', openSearch);
 
 watch(open, (isOpen) => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+    setPageInert(isOpen);
 
     if (!isOpen) {
         autofocusSearch.value = false;
@@ -153,7 +155,7 @@ onUnmounted(() => {
         return;
     }
 
-    document.body.style.overflow = '';
+    setPageInert(false);
 });
 
 watch(

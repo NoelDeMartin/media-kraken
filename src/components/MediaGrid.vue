@@ -7,7 +7,7 @@
         :class="renderedClasses"
         :style="mediaGridStyle(itemWidth)"
         @enter="(el, done) => (animationsEnabled ? fadeInGridItem(el, done) : done())"
-        @before-leave="(el) => animationsEnabled && takeOutOfGridFlow(el)"
+        @before-leave="beforeLeave"
         @leave="(el, done) => (animationsEnabled ? flyOut(el, done) : done())"
     >
         <slot />
@@ -21,7 +21,14 @@ import { computed, useTemplateRef, type HTMLAttributes } from 'vue';
 
 import { useGridAnimations } from '@/lib/composables/useGridAnimations';
 import { useGridColumns } from '@/lib/composables/useGridColumns';
-import { fadeInGridItem, fadeOutGridItem, flyOutGridItem, MEDIA_GRID_CLASSES, mediaGridStyle } from '@/lib/media-grid';
+import {
+    fadeInGridItem,
+    fadeOutGridItem,
+    flyOutGridItem,
+    MEDIA_GRID_CLASSES,
+    mediaGridStyle,
+    moveFocusToNextGridItem,
+} from '@/lib/media-grid';
 
 const {
     class: rootClass = '',
@@ -39,6 +46,14 @@ const $grid = useTemplateRef<{ $el: HTMLElement }>('$gridRef');
 const renderedClasses = computed(() => classes('relative', MEDIA_GRID_CLASSES, rootClass));
 const { animationsEnabled } = useGridAnimations(() => animate);
 const { columns } = useGridColumns(() => $grid.value?.$el);
+
+function beforeLeave(element: Element) {
+    moveFocusToNextGridItem(element);
+
+    if (animationsEnabled.value) {
+        takeOutOfGridFlow(element);
+    }
+}
 
 function takeOutOfGridFlow(element: Element) {
     if (!isInstanceOf(element, HTMLElement)) {

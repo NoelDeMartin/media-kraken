@@ -1,3 +1,4 @@
+import { waitUntilStorySettled } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { screen, userEvent } from 'storybook/test';
 
@@ -21,7 +22,8 @@ function movieRoute(title: string) {
 }
 
 async function openActionsMenu(): Promise<void> {
-    await userEvent.click(await screen.findByRole('button', { name: 'Open actions menu' }, { timeout: 10000 }));
+    await waitUntilStorySettled();
+    await userEvent.click(screen.getByRole('button', { name: 'Open actions menu' }));
 }
 
 export const Watched: Story = {

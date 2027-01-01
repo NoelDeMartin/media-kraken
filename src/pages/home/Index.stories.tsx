@@ -1,6 +1,7 @@
 import { UI } from '@aerogel/core';
 import { LocalFirstFake } from '@aerogel/plugin-local-first';
 import { SolidFake } from '@aerogel/plugin-solid';
+import { waitUntilStorySettled } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { SyncStatuses } from 'soukai-bis';
 import { screen, userEvent } from 'storybook/test';
@@ -46,7 +47,9 @@ export const SynchronizingNewEpisodesSignedIn: Story = {
         };
     },
     async play() {
-        await userEvent.click(await screen.findByRole('button', { name: 'Open account' }, { timeout: 10000 }));
+        await screen.findByRole('button', { name: 'Open account' }, { timeout: 15000 });
+        await waitUntilStorySettled();
+        await userEvent.click(screen.getByRole('button', { name: 'Open account' }));
         await userEvent.click(await screen.findByText('Advanced options'));
     },
 };

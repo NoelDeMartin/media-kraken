@@ -1,7 +1,7 @@
 <template>
     <NotFound v-if="notFound" />
     <Page v-else-if="!profile" class="items-center justify-center">
-        <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+        <LoadingIndicator />
     </Page>
     <Page v-else>
         <header class="flex items-center gap-4">
@@ -12,7 +12,7 @@
                     :href="profile.webId"
                     target="_blank"
                     rel="noopener"
-                    class="truncate text-sm text-gray-500 hover:underline dark:text-gray-400"
+                    class="text-muted-text truncate text-sm hover:underline"
                 >
                     {{ profile.webId }}
                 </a>
@@ -41,7 +41,7 @@
             {{ $t('profile.lists') }}
         </h2>
         <div v-if="loadingLists && lists.length === 0" class="flex items-center justify-center py-16">
-            <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+            <LoadingIndicator />
         </div>
         <EmptyState v-else-if="lists.length === 0" :title="$t('profile.noLists')">
             {{ isSelf ? $t('profile.noListsSelfDescription') : $t('profile.noListsDescription') }}

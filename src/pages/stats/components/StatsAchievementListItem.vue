@@ -4,9 +4,9 @@
             class="rounded-card flex items-start gap-3 p-4"
             :tabindex="progress.details ? 0 : undefined"
             :class="[
-                progress.unlocked ? 'bg-surface shadow-sm' : 'bg-gray-200/50 dark:bg-white/5',
+                progress.unlocked ? 'bg-surface shadow-sm' : 'bg-surface-muted',
                 {
-                    'focus-visible:ring-focus focus-visible:ring-2 focus-visible:outline-none': progress.details,
+                    'focus-visible:ring-focus focus-visible:ring-2 focus-visible:outline-hidden': progress.details,
                     'cursor-pointer': progress.details && !Browser.supportsHover,
                 },
             ]"
@@ -16,20 +16,17 @@
                 :class="
                     progress.unlocked
                         ? 'bg-primary-100 text-primary-700'
-                        : 'bg-gray-300 text-gray-600 dark:bg-white/10 dark:text-gray-400'
+                        : 'text-muted-text bg-gray-300 dark:bg-white/10'
                 "
             >
                 <component :is="progress.revealed ? progress.achievement.icon : IconSecret" class="size-5" />
             </span>
             <div v-if="progress.revealed" class="min-w-0 flex-1">
-                <p
-                    class="font-semibold"
-                    :class="progress.unlocked ? 'text-primary-text' : 'text-gray-700 dark:text-gray-300'"
-                >
+                <p class="font-semibold" :class="progress.unlocked ? 'text-primary-text' : 'text-secondary-text'">
                     {{ $t(`stats.achievements.${progress.achievement.id}.title`) }}
                     <span v-if="!progress.unlocked" class="sr-only">({{ $t('stats.achievements.locked') }})</span>
                 </p>
-                <p class="text-sm text-gray-600 dark:text-gray-400">
+                <p class="text-muted-text text-sm">
                     {{
                         $t(
                             `stats.achievements.${progress.achievement.id}.${progress.unlocked ? 'completedDescription' : 'description'}`,
@@ -42,21 +39,21 @@
                 <div v-if="!progress.unlocked && progress.achievement.target > 1" class="mt-2 flex items-center gap-2">
                     <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-300 dark:bg-white/10">
                         <div
-                            class="h-full rounded-full bg-gray-600 dark:bg-gray-400"
+                            class="bg-muted-text h-full rounded-full"
                             :style="{ width: `${(progress.value / progress.achievement.target) * 100}%` }"
                         />
                     </div>
-                    <span class="text-xs text-gray-600 tabular-nums dark:text-gray-400">
+                    <span class="text-muted-text text-xs tabular-nums">
                         {{ formatNumber(progress.value) }} / {{ formatNumber(progress.achievement.target) }}
                     </span>
                 </div>
             </div>
             <div v-else class="min-w-0 flex-1">
-                <p class="font-semibold text-gray-700 dark:text-gray-300">
+                <p class="text-secondary-text font-semibold">
                     {{ $t('stats.achievements.secret.title', { number: progress.secretNumber }) }}
                     <span class="sr-only">({{ $t('stats.achievements.locked') }})</span>
                 </p>
-                <p class="text-sm text-gray-600 italic dark:text-gray-400">
+                <p class="text-muted-text text-sm italic">
                     {{ $t(`stats.achievements.${progress.achievement.id}.hint`) }}
                 </p>
             </div>

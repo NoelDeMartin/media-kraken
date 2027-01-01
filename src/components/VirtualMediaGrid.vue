@@ -36,7 +36,13 @@ import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch,
 
 import { useGridAnimations } from '@/lib/composables/useGridAnimations';
 import { useGridColumns } from '@/lib/composables/useGridColumns';
-import { fadeInGridItem, fadeOutGridItem, MEDIA_GRID_CLASSES, mediaGridStyle } from '@/lib/media-grid';
+import {
+    fadeInGridItem,
+    fadeOutGridItem,
+    MEDIA_GRID_CLASSES,
+    mediaGridStyle,
+    moveFocusToNextGridItem,
+} from '@/lib/media-grid';
 
 const RENDERED_VIEWPORTS_BEYOND_EDGES = 1;
 
@@ -188,6 +194,10 @@ function fadeIn(element: Element, done: () => void) {
 }
 
 function fadeOut(element: Element, done: () => void) {
+    if (animatesItemsChange) {
+        moveFocusToNextGridItem(element);
+    }
+
     if (!animatesItemsChange || !animate) {
         done();
 

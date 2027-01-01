@@ -1,14 +1,12 @@
 <template>
-    <article
-        class="group rounded-card bg-surface relative isolate aspect-2/3 border border-slate-200 shadow-sm dark:border-white/10"
-    >
+    <article class="group rounded-card bg-surface border-divider relative isolate aspect-2/3 border shadow-sm">
         <MediaImage :url="show.posterUrl" class="rounded-card size-full" />
         <ShowCardBadge class="absolute -top-1 -right-3.5 z-10" :show />
         <h2>
             <RouterLink
                 :to="show.route"
                 :title="show.name"
-                class="focus-visible:ring-focus focus-visible:ring-offset-background absolute inset-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                class="focus-visible:ring-focus focus-visible:ring-offset-background absolute inset-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden"
             >
                 <div
                     class="absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

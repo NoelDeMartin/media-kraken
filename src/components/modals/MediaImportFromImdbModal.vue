@@ -1,6 +1,6 @@
 <template>
     <Modal :title="$t('import.imdb.title')">
-        <p class="text-sm text-gray-600 dark:text-gray-400">
+        <p class="text-muted-text text-sm">
             {{ $t('import.imdb.description') }}
         </p>
         <Form :form @submit="submit">
@@ -21,8 +21,8 @@
                 </Button>
             </div>
         </Form>
-        <div class="mt-6 border-t border-slate-200 pt-4 dark:border-white/15">
-            <Markdown :text="$t('import.imdb.exportDescription')" class="text-sm text-gray-600 dark:text-gray-400" />
+        <div class="border-divider mt-6 border-t pt-4">
+            <Markdown :text="$t('import.imdb.exportDescription')" class="text-muted-text text-sm" />
             <FileUploadButton variant="secondary" class="mt-3" @upload="close({ file: $event })">
                 {{ $t('import.imdb.upload') }}
             </FileUploadButton>

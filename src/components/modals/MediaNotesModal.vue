@@ -1,5 +1,5 @@
 <template>
-    <Modal :title persistent>
+    <Modal :title :persistent="saving || hasUnsavedChanges">
         <Form :form @submit="submit()">
             <TextArea
                 name="notes"
@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { translate, useForm, useModal } from '@aerogel/core';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { z } from 'zod';
 
 import type { Media } from '@/lib/media';
@@ -32,6 +32,7 @@ const { close } = useModal();
 const saving = ref(false);
 const title = media.notes ? translate('media.notes.edit') : translate('media.notes.add');
 const form = useForm({ notes: z.string().nullable().default(media.notes) });
+const hasUnsavedChanges = computed(() => (form.notes || null) !== (media.notes || null));
 
 async function submit() {
     saving.value = true;

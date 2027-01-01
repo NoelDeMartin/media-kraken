@@ -6,7 +6,7 @@
         <li
             v-for="item of items"
             :key="item.model.url"
-            class="before:text-primary-600 flex items-center gap-3 px-2 py-2 [counter-increment:list-items] before:-ml-2 before:w-7 before:shrink-0 before:text-right before:text-lg before:font-semibold before:tabular-nums before:content-[counter(list-items)'.'/''] sm:gap-4 sm:px-3"
+            class="before:text-primary-700 dark:before:text-primary-accent flex items-center gap-3 px-2 py-2 [counter-increment:list-items] before:-ml-2 before:w-7 before:shrink-0 before:text-right before:text-lg before:font-semibold before:tabular-nums before:content-[counter(list-items)'.'/''] sm:gap-4 sm:px-3"
         >
             <ListItemPoster :url="item.posterUrl" :missing="!item.name" />
             <div v-if="item.name" class="min-w-0 flex-1">

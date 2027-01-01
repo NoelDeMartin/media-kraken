@@ -19,7 +19,7 @@
                     {{ $t('discover.manageFollows.add') }}
                 </Button>
             </Form>
-            <p v-if="error" class="mt-2 text-sm text-red-600 dark:text-red-400">
+            <p v-if="error" class="text-danger-600 dark:text-danger-400 mt-2 text-sm">
                 {{ error }}
             </p>
         </div>
@@ -28,7 +28,7 @@
             v-if="loadingFollowees || loadingProfiles || (loadingFriends && items.length === 0)"
             class="py-8 text-center"
         >
-            <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+            <LoadingIndicator />
         </div>
         <EmptyState v-else-if="items.length === 0" :title="$t('discover.manageFollows.empty')">
             <template v-if="suggestions.length > 0" #default>
@@ -53,7 +53,7 @@
             </template>
         </EmptyState>
         <template v-else>
-            <ul class="mt-2 divide-y divide-gray-200 dark:divide-white/10">
+            <ul class="divide-divider mt-2 divide-y">
                 <li v-for="item of items" :key="item.webId" class="flex items-center gap-3 py-2.5">
                     <RouterLink
                         :to="item.profileRoute"
@@ -65,7 +65,7 @@
                         <SolidAvatar v-if="item.profile" :user="item.profile" class="size-9" />
                         <div
                             v-else
-                            class="flex size-9 items-center justify-center rounded-full bg-gray-100 text-gray-400 dark:bg-white/10"
+                            class="bg-surface-muted flex size-9 items-center justify-center rounded-full text-gray-400"
                         >
                             <i-ph-user class="size-5" />
                         </div>
@@ -78,7 +78,7 @@
                         >
                             {{ item.name }}
                         </RouterLink>
-                        <span v-if="item.profile" class="block truncate text-xs text-gray-500 dark:text-gray-400">
+                        <span v-if="item.profile" class="text-muted-text block truncate text-xs">
                             {{ item.webId }}
                         </span>
                     </div>
@@ -95,7 +95,7 @@
                 </li>
             </ul>
             <section v-if="friendSuggestions.length > 0" class="mt-4">
-                <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                <h3 class="text-muted-text text-sm font-medium">
                     {{ $t('discover.manageFollows.suggestions') }}
                 </h3>
                 <div class="mt-2 flex flex-col gap-2">

@@ -1,5 +1,5 @@
 <template>
-    <Button ref="$triggerRef" @click="searching = true" variant="ghost" class="text-primary-text/50 gap-2 font-normal">
+    <Button ref="$triggerRef" @click="searching = true" variant="ghost" class="text-primary-text/70 gap-2 font-normal">
         <i-ph-magnifying-glass class="size-5" />
         <span>{{ $t('app.nav.search') }}</span>
     </Button>

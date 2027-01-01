@@ -1,3 +1,4 @@
+import { trackStoryLoading } from '@aerogel/storybook';
 import { arraySorted, DAY_MILLISECONDS, required } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 
@@ -142,7 +143,7 @@ async function seedShow(name: string, sample: SampleShow): Promise<ModelWithUrl<
     return show;
 }
 
-export async function seedSampleCollection(): Promise<SampleCollection> {
+async function createSampleCollection(): Promise<SampleCollection> {
     const movies = await Promise.all(Object.entries(MOVIES).map(([title, sample]) => seedMovie(title, sample)));
     const shows = [];
 
@@ -187,4 +188,8 @@ export async function sampleStatsSnapshot(collection: SampleCollection): Promise
     ]);
 
     return getStatsSnapshot(collection.movies, collection.shows);
+}
+
+export function seedSampleCollection(): Promise<SampleCollection> {
+    return trackStoryLoading(createSampleCollection());
 }

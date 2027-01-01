@@ -1,6 +1,6 @@
 <template>
     <Modal :title="$t('import.title')">
-        <p class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+        <p class="text-secondary-text text-sm leading-relaxed">
             {{ $t('import.description') }}
         </p>
         <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -8,11 +8,11 @@
                 v-for="(source, key) in sources"
                 :key
                 type="button"
-                class="flex aspect-square cursor-pointer flex-col items-center justify-center rounded-lg border border-slate-300 p-2 shadow-xs transition hover:bg-slate-100 dark:border-white/15 dark:hover:bg-white/5"
+                class="border-divider hover:bg-surface-muted flex aspect-square cursor-pointer flex-col items-center justify-center rounded-lg border p-2 shadow-xs transition"
                 @click="importFrom(key)"
             >
                 <component :is="source.icon" class="size-16" />
-                <span class="mt-2 font-semibold text-slate-700 dark:text-gray-300">
+                <span class="text-secondary-text mt-2 font-semibold">
                     {{ $t(`import.${key}.name`) }}
                 </span>
             </button>

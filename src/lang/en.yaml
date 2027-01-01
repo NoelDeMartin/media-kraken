@@ -84,6 +84,7 @@ movies:
     watchLater: 'Watch later'
     externalSites: 'External sites'
     openActionsMenu: 'Open actions menu'
+    openActionsMenuFor: 'Open actions menu for {movie}'
     added: 'Added **{movie}** to your collection.'
     itemsName: 'movies'
     quickFilter: 'Filter movies...'
@@ -162,6 +163,7 @@ shows:
     import: 'Import shows'
     watch: 'Watch'
     watchEpisode: 'Mark episode as watched'
+    watchEpisodeName: 'Mark episode as watched: {episode}'
     watchSeason: 'Mark season as watched'
     episodesSync:
         action: 'Synchronize new episodes'
@@ -190,6 +192,7 @@ shows:
     noUpcomingEpisodes: 'No new episodes'
     externalSites: 'External sites'
     openActionsMenu: 'Open actions menu'
+    openActionsMenuFor: 'Open actions menu for {show}'
     markAsWatching: 'Start watching'
     markAsCompleted: 'Complete'
     markAsDropped: 'Drop'
@@ -309,7 +312,7 @@ media:
         offline: "You're offline. Connect to the internet to identify this movie or show."
         noResults: 'No movies or shows found.'
         update: 'Update'
-        updateA11y: 'Identify with {name}'
+        updateA11y: 'Update with {name}'
     detach:
         action: 'Detach from source'
         title: 'Detach media'
@@ -915,6 +918,7 @@ ui:
     close: Close
     ok: OK
     openIn: 'Open in {domain}'
+    loading: 'Loading...'
     openActionsMenu: 'Open actions menu'
     share: 'Share'
 
@@ -928,3 +932,4 @@ pagination:
     summary: 'Showing {start} to {end} of {total} {items}'
     selectPage: 'Select all in this page'
     selectRow: 'Select row'
+    selectItem: 'Select {item}'

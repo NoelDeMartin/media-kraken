@@ -10,15 +10,12 @@
                 <span v-if="model.releaseYear" class="text-base font-medium"> ({{ model.releaseYear }}) </span>
             </HeadlessModalTitle>
             <div v-if="model.description" class="relative min-h-0 flex-1 overflow-auto">
-                <p
-                    class="overflow-auto text-sm leading-relaxed text-gray-700 sm:absolute sm:inset-0 dark:text-gray-300"
-                >
+                <p class="text-secondary-text overflow-auto text-sm leading-relaxed sm:absolute sm:inset-0">
                     {{ model.description }}
                 </p>
             </div>
             <div v-else-if="loadingDetails" class="flex flex-1 items-center justify-center">
-                <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-6 w-full" />
-                <span class="sr-only">{{ $t('ui.loading') }}</span>
+                <LoadingIndicator class="h-6" />
             </div>
             <ul :aria-label="$t('movies.externalSites')" class="ml-auto flex items-center gap-2">
                 <li v-for="url of externalUrls" :key="url">

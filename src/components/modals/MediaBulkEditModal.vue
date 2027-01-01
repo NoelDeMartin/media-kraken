@@ -5,7 +5,7 @@
             <p class="mt-4 text-sm" role="status">
                 {{ $t(`${type}.bulkEdit.statusChanges`, { count: changingMedia.length, total: media.length }) }}
             </p>
-            <p v-if="watchedMoviesResetCount > 0" class="mt-2 text-sm text-red-700 dark:text-red-400">
+            <p v-if="watchedMoviesResetCount > 0" class="text-danger-700 dark:text-danger-400 mt-2 text-sm">
                 {{ $t('movies.bulkEdit.resetWatchHistory', watchedMoviesResetCount) }}
             </p>
             <div class="mt-6 flex justify-end gap-2">

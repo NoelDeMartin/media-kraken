@@ -1,4 +1,4 @@
-import { ModalStory, modalStoryParameters } from '@aerogel/storybook';
+import { ModalStory, modalStoryParameters, waitUntilStorySettled } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { screen, userEvent } from 'storybook/test';
 
@@ -51,7 +51,8 @@ export const MoviesResetWatchHistory: Story = {
         titles: ['The Substance', 'The Tale of The Princess Kaguya', 'All That Jazz'],
     },
     play: async () => {
-        await userEvent.click(await screen.findByRole('combobox'));
+        await waitUntilStorySettled();
+        await userEvent.click(screen.getByRole('combobox'));
         await userEvent.click(await screen.findByRole('option', { name: 'Pending' }));
     },
 };

@@ -1,6 +1,7 @@
 import { LocalFirstFake } from '@aerogel/plugin-local-first';
 import { SolidFake } from '@aerogel/plugin-solid';
 import { preview, setup } from '@aerogel/storybook';
+import a11y from '@storybook/addon-a11y';
 import docs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/vue3-vite';
 import { SyncSetupStatuses, SyncStatuses } from 'soukai-bis';
@@ -21,7 +22,7 @@ setup(app);
 
 export default definePreview({
     ...preview,
-    addons: [docs()],
+    addons: [docs(), a11y()],
     tags: ['autodocs'],
     beforeEach: () => {
         MediaKraken.setState({ acknowledgedBeta: true });
@@ -39,6 +40,7 @@ export default definePreview({
         });
     },
     parameters: {
+        ...preview.parameters,
         options: {
             storySort: {
                 order: ['Foundations', 'Atoms', 'Molecules', 'Organisms', 'Modals', 'Pages'],

@@ -6,7 +6,7 @@
         <li
             v-for="item of displayItems"
             :key="item.model.url"
-            class="before:text-primary-600 flex items-center gap-3 px-2 py-2 [counter-increment:list-items] before:-ml-2 before:w-7 before:shrink-0 before:text-right before:text-lg before:font-semibold before:tabular-nums before:content-[counter(list-items)'.'/''] sm:gap-4 sm:px-3"
+            class="before:text-primary-700 dark:before:text-primary-accent flex items-center gap-3 px-2 py-2 [counter-increment:list-items] before:-ml-2 before:w-7 before:shrink-0 before:text-right before:text-lg before:font-semibold before:tabular-nums before:content-[counter(list-items)'.'/''] sm:gap-4 sm:px-3"
         >
             <RouterLink
                 v-if="item.resolvedMedia"
@@ -73,7 +73,7 @@
                     <i-mdi-plus class="size-4" />
                     {{ $t('lists.addToCollection') }}
                 </Button>
-                <span v-else-if="!loading" class="mt-1 block text-xs text-gray-500 sm:hidden dark:text-gray-400">
+                <span v-else-if="!loading" class="text-muted-text mt-1 block text-xs sm:hidden">
                     {{ $t('lists.missingFromCollection') }}
                 </span>
             </div>
@@ -98,10 +98,7 @@
                 <i-mdi-plus class="size-4" />
                 {{ $t('lists.addToCollection') }}
             </Button>
-            <span
-                v-else-if="!loading && item.media"
-                class="hidden shrink-0 text-sm text-gray-500 sm:inline dark:text-gray-400"
-            >
+            <span v-else-if="!loading && item.media" class="text-muted-text hidden shrink-0 text-sm sm:inline">
                 {{ $t('lists.missingFromCollection') }}
             </span>
         </li>

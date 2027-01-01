@@ -143,6 +143,7 @@ export const Loading: Story = {
         discovery.setState({ dismissedRecommendations: [] });
         spyOn(discovery, 'generateRecommendations').mockImplementation(() => new Promise(() => {}));
     },
+    parameters: { loading: true },
 };
 
 export const Empty: Story = {

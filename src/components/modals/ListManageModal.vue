@@ -1,10 +1,10 @@
 <template>
     <Modal :title="$t('lists.manage.title')" wrapper-class="sm:max-w-md">
         <div v-if="loading" class="py-8 text-center">
-            <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+            <LoadingIndicator />
         </div>
         <Form v-else @submit="submit()">
-            <p v-if="sortedLists.length === 0" class="py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+            <p v-if="sortedLists.length === 0" class="text-muted-text py-6 text-center text-sm">
                 {{ $t('lists.manage.empty') }}
             </p>
             <ul v-else>
@@ -18,7 +18,7 @@
                     >
                         {{ list.name }}
                     </Checkbox>
-                    <span class="shrink-0 text-right text-xs text-gray-500 dark:text-gray-400">
+                    <span class="text-muted-text shrink-0 text-right text-xs">
                         {{ $t('lists.itemsCount', { count: list.itemUrls.length }) }}
                     </span>
                 </li>

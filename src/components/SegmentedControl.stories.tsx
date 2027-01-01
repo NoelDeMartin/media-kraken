@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { ref } from 'vue';
 
-import RadioTabs from './RadioTabs.vue';
+import SegmentedControl from './SegmentedControl.vue';
 
 type Story = StoryObj<typeof meta>;
 
 const meta: Meta = {
-    title: 'Atoms/RadioTabs',
+    title: 'Atoms/SegmentedControl',
     render: () => {
         const value = ref('all');
         const options = [
@@ -16,7 +16,7 @@ const meta: Meta = {
         ];
 
         return () => (
-            <RadioTabs
+            <SegmentedControl
                 modelValue={value.value}
                 options={options}
                 onUpdate:modelValue={(newValue: string) => (value.value = newValue)}

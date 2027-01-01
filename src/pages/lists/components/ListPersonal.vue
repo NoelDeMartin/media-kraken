@@ -24,7 +24,7 @@
             v-if="list.description"
             :text="list.description"
             truncate
-            class="mt-2 max-w-none wrap-break-word text-gray-700 dark:text-gray-300"
+            class="text-secondary-text mt-2 max-w-none wrap-break-word"
         />
         <ListPersonalItems
             class="mt-4"

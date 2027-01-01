@@ -1,10 +1,7 @@
 <template>
     <Modal :title="$t('quickStart.title')">
         <Form :form @submit="seed()">
-            <Markdown
-                class="text-sm leading-relaxed text-gray-700 dark:text-gray-300"
-                :text="$t('quickStart.description')"
-            />
+            <Markdown class="text-secondary-text text-sm leading-relaxed" :text="$t('quickStart.description')" />
             <div class="mt-4 flex flex-col gap-2">
                 <Checkbox name="movies" :label="$t('quickStart.movies')" />
                 <Checkbox name="shows" :label="$t('quickStart.shows')" />

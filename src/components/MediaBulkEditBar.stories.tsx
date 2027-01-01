@@ -20,7 +20,7 @@ const meta: Meta<StoryArgs> = {
         totalCount: 18,
     },
     render: (args) => (
-        <div class="rounded-md border border-gray-200 p-4 dark:border-white/10">
+        <div class="border-divider rounded-md border p-4">
             <MediaBulkEditBar selectedCount={args.selectedCount} totalCount={args.totalCount}>
                 {{
                     default: ({ disabled }: { disabled: boolean }) => (

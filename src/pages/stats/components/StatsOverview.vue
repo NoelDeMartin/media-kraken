@@ -44,16 +44,16 @@ import { MOVIE_WATCHING_STATUSES } from '@/models/WatchAction';
 import type { MovieWatchingStatus } from '@/models/WatchAction';
 
 const MOVIE_STATUS_COLORS: Record<MovieWatchingStatus, string> = {
-    watched: 'var(--color-green-500)',
-    dropped: 'var(--color-gray-500)',
-    pending: 'var(--color-blue-500)',
+    watched: 'var(--color-watched-500)',
+    dropped: 'var(--color-muted-text)',
+    pending: 'var(--color-pending-500)',
 };
 
 const SHOW_STATUS_COLORS: Record<ShowWatchingStatus, string> = {
-    watching: 'var(--color-blue-600)',
-    completed: 'var(--color-green-500)',
-    dropped: 'var(--color-gray-500)',
-    pending: 'var(--color-blue-300)',
+    watching: 'var(--color-pending-600)',
+    completed: 'var(--color-watched-500)',
+    dropped: 'var(--color-muted-text)',
+    pending: 'var(--color-pending-300)',
 };
 
 const { snapshot } = defineProps<{ snapshot: StatsSnapshot }>();

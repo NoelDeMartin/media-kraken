@@ -14,8 +14,8 @@
                 {
                     icon: IconTelevision,
                     label: $episodesSync.running ? $t('shows.episodesSync.running') : $t('shows.episodesSync.action'),
-                    class: canSyncEpisodes ? undefined : 'pointer-events-none opacity-50',
-                    click: () => canSyncEpisodes && $episodesSync.sync({ force: true }),
+                    disabled: !canSyncEpisodes,
+                    click: () => $episodesSync.sync({ force: true }),
                 },
                 {
                     icon: IconSync,
@@ -50,7 +50,7 @@
                     <Button
                         variant="ghost"
                         :title="$t('shows.advancedFilters.button')"
-                        :class="{ 'text-primary-500': hasAdvancedFilters }"
+                        :class="{ 'text-primary-accent': hasAdvancedFilters }"
                         class="relative px-1.5"
                         @click="updateAdvancedFilters()"
                     >
@@ -76,7 +76,7 @@
         </SectionTitle>
         <div ref="$quickFilterRowRef" class="mx-auto mt-2 w-full empty:hidden" :class="headerWidthClass" />
         <div v-if="loading && allShows.length === 0" class="flex items-center justify-center py-16">
-            <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+            <LoadingIndicator />
         </div>
         <VirtualMediaGrid
             v-else-if="display === 'grid'"

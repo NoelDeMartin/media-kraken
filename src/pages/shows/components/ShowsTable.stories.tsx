@@ -44,7 +44,7 @@ const meta: Meta<StoryArgs> = {
                         onUpdate:page={(value: number) => (page.value = value)}
                         onUpdate:selected={(value: string[]) => (selected.value = value)}
                     >
-                        {{ empty: () => <p class="py-8 text-center text-gray-600">No results</p> }}
+                        {{ empty: () => <p class="text-muted-text py-8 text-center">No results</p> }}
                     </ShowsTable>
                 );
         },

@@ -3,12 +3,12 @@
         :key="finished ? 'result' : 'progress'"
         :open
         type="background"
-        :duration="finished ? 5000 : Infinity"
+        :duration="finished ? undefined : Infinity"
         class="bg-surface text-primary-text order-last mb-0! flex w-96 max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl p-3 shadow-lg ring-1 ring-black/10 not-last:mt-4 dark:ring-white/10"
         @update:open="$event || close()"
     >
         <template v-if="sync">
-            <i-ph-television-simple class="size-6 shrink-0 text-green-600 dark:text-green-400" aria-hidden="true" />
+            <i-ph-television-simple class="text-success-600 dark:text-success-400 size-6 shrink-0" aria-hidden="true" />
             <div class="min-w-0 flex-1 text-sm">
                 <p class="font-medium">{{ message }}</p>
                 <p v-if="!finished && sync.total > 0" class="text-primary-text/70 text-xs tabular-nums">
@@ -18,7 +18,7 @@
                     v-if="sync.status === 'running'"
                     :progress="sync.completed / Math.max(sync.total, 1)"
                     class="h-1.5"
-                    filled-class="bg-green-600 dark:bg-green-400"
+                    filled-class="bg-success-600 dark:bg-success-400"
                 />
             </div>
             <div v-if="!finished" class="flex">

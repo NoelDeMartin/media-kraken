@@ -63,7 +63,7 @@ test('Discover lists from followed users', async ({ page }) => {
     await see(page, 'Lists by people you follow');
     await see(page, "You're not following anyone yet");
     await see(page, 'Bob Marley');
-    await page.getByRole('button', { name: 'Follow', exact: true }).click();
+    await press(page, 'Follow', { role: 'button', exact: true });
     await expect(page.getByText("You're not following anyone yet")).toHaveCount(0);
     await see(page, 'Favorites');
     await expect(page.getByText('1 item')).toBeVisible();

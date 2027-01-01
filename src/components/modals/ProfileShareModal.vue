@@ -4,7 +4,7 @@
             <template #action>
                 <Button
                     variant="ghost"
-                    class="py-2 hover:bg-gray-200 dark:hover:bg-white/10"
+                    class="py-2 hover:bg-gray-300 dark:hover:bg-white/10"
                     :title="$t('profile.edit.action')"
                     @click="$solid.editProfile()"
                 >
@@ -13,11 +13,11 @@
                 </Button>
             </template>
         </ProfileCard>
-        <p :class="{ 'mt-4': profile }" class="text-sm text-gray-600 dark:text-gray-400">
+        <p :class="{ 'mt-4': profile }" class="text-muted-text text-sm">
             {{ $t('profile.share.description') }}
         </p>
-        <div class="mt-3 flex items-center gap-2 rounded-md bg-gray-100 p-1 pl-3 dark:bg-white/10">
-            <span class="min-w-0 flex-1 truncate text-sm text-gray-700 dark:text-gray-300" :title="shareUrl">
+        <div class="bg-surface-muted mt-3 flex items-center gap-2 rounded-md p-1 pl-3">
+            <span class="text-secondary-text min-w-0 flex-1 truncate text-sm" :title="shareUrl">
                 {{ shareUrl }}
             </span>
             <div class="flex">

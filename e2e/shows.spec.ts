@@ -122,7 +122,7 @@ test('Identify a show', async ({ page }) => {
     await press(page, 'Breaking Bad');
     await press(page, 'Open actions menu');
     await press(page, 'Identify');
-    await press(page, 'Identify with Breaking Bad');
+    await press(page, 'Update with Breaking Bad');
     await see(page, 'Breaking Bad (2008)');
     await see(page, 'Vince Gilligan');
 });

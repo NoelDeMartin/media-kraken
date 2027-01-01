@@ -3,9 +3,9 @@
         :class="[
             'flex items-center gap-1',
             {
-                'text-green-700 dark:text-green-400': value === 'watched',
-                'text-blue-700 dark:text-blue-400': value === 'pending',
-                'text-gray-700 dark:text-gray-300': value === 'dropped',
+                'text-watched-700 dark:text-watched-400': value === 'watched',
+                'text-pending-700 dark:text-pending-400': value === 'pending',
+                'text-secondary-text': value === 'dropped',
             },
         ]"
     >

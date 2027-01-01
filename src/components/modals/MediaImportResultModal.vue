@@ -2,21 +2,21 @@
     <Modal :title="$t('import.result.title')">
         <ul class="mt-2 flex flex-col gap-3">
             <li v-for="section in addedSections" :key="section.titleKey" class="flex flex-col">
-                <div class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
+                <div class="text-secondary-text flex items-center gap-2 text-sm">
                     <component :is="section.icon" class="size-5 shrink-0" :class="section.iconClass" />
                     <Markdown :text="$t(section.titleKey, { count: section.items.length })" inline />
                 </div>
                 <button
                     type="button"
-                    class="ml-7 cursor-pointer text-left text-xs text-blue-600 hover:underline dark:text-blue-400"
+                    class="text-info-700 dark:text-info-400 ml-7 cursor-pointer text-left text-xs hover:underline"
                     @click="inspectAdded(section.detailsTitleKey, section.items)"
                 >
                     {{ $t('import.result.viewDetails') }}
                 </button>
             </li>
             <li v-if="result.episodesWatched.length > 0" class="flex flex-col">
-                <div class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                    <i-material-symbols-check class="size-5 shrink-0 text-green-600 dark:text-green-400" />
+                <div class="text-secondary-text flex items-center gap-2 text-sm">
+                    <i-material-symbols-check class="text-success-600 dark:text-success-400 size-5 shrink-0" />
                     <Markdown
                         :text="$t('import.result.episodesWatchedAdded', { count: result.episodesWatched.length })"
                         inline
@@ -24,59 +24,59 @@
                 </div>
                 <button
                     type="button"
-                    class="ml-7 cursor-pointer text-left text-xs text-blue-600 hover:underline dark:text-blue-400"
+                    class="text-info-700 dark:text-info-400 ml-7 cursor-pointer text-left text-xs hover:underline"
                     @click="inspectEpisodesWatched"
                 >
                     {{ $t('import.result.viewDetails') }}
                 </button>
             </li>
             <li v-if="result.ignored.length > 0" class="flex flex-col">
-                <div class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                    <i-mdi-information-outline class="size-5 shrink-0 text-blue-600 dark:text-blue-400" />
+                <div class="text-secondary-text flex items-center gap-2 text-sm">
+                    <i-mdi-information-outline class="text-info-600 dark:text-info-400 size-5 shrink-0" />
                     <Markdown :text="$t('import.result.ignored', { count: result.ignored.length })" inline />
                 </div>
                 <button
                     type="button"
-                    class="ml-7 cursor-pointer text-left text-xs text-blue-600 hover:underline dark:text-blue-400"
+                    class="text-info-700 dark:text-info-400 ml-7 cursor-pointer text-left text-xs hover:underline"
                     @click="inspectIgnored"
                 >
                     {{ $t('import.result.viewDetails') }}
                 </button>
             </li>
             <li v-if="result.unprocessed.length > 0" class="flex flex-col">
-                <div class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                    <i-mdi-information-outline class="size-5 shrink-0 text-blue-600 dark:text-blue-400" />
+                <div class="text-secondary-text flex items-center gap-2 text-sm">
+                    <i-mdi-information-outline class="text-info-600 dark:text-info-400 size-5 shrink-0" />
                     <Markdown :text="$t('import.result.unprocessed', { count: result.unprocessed.length })" inline />
                 </div>
                 <button
                     type="button"
-                    class="ml-7 cursor-pointer text-left text-xs text-blue-600 hover:underline dark:text-blue-400"
+                    class="text-info-700 dark:text-info-400 ml-7 cursor-pointer text-left text-xs hover:underline"
                     @click="inspectUnprocessed"
                 >
                     {{ $t('import.result.viewDetails') }}
                 </button>
             </li>
             <li v-if="result.invalid.length > 0" class="flex flex-col">
-                <div class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                    <i-mdi-alert-circle-outline class="size-5 shrink-0 text-red-600 dark:text-red-400" />
+                <div class="text-secondary-text flex items-center gap-2 text-sm">
+                    <i-mdi-alert-circle-outline class="text-danger-600 dark:text-danger-400 size-5 shrink-0" />
                     <Markdown :text="$t('import.result.invalid', { count: result.invalid.length })" inline />
                 </div>
                 <button
                     type="button"
-                    class="ml-7 cursor-pointer text-left text-xs text-blue-600 hover:underline dark:text-blue-400"
+                    class="text-info-700 dark:text-info-400 ml-7 cursor-pointer text-left text-xs hover:underline"
                     @click="inspectInvalid"
                 >
                     {{ $t('import.result.viewDetails') }}
                 </button>
             </li>
             <li v-if="result.failed.length > 0" class="flex flex-col">
-                <div class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                    <i-mdi-alert-circle-outline class="size-5 shrink-0 text-red-600 dark:text-red-400" />
+                <div class="text-secondary-text flex items-center gap-2 text-sm">
+                    <i-mdi-alert-circle-outline class="text-danger-600 dark:text-danger-400 size-5 shrink-0" />
                     <Markdown :text="$t('import.result.failed', { count: result.failed.length })" inline />
                 </div>
                 <button
                     type="button"
-                    class="ml-7 cursor-pointer text-left text-xs text-blue-600 hover:underline dark:text-blue-400"
+                    class="text-info-700 dark:text-info-400 ml-7 cursor-pointer text-left text-xs hover:underline"
                     @click="inspectFailed"
                 >
                     {{ $t('import.result.viewDetails') }}
@@ -119,49 +119,49 @@ const addedSections = computed(() => {
             titleKey: 'import.result.watchedAdded',
             detailsTitleKey: 'import.result.details.watchedTitle',
             icon: IconCheck,
-            iconClass: 'text-green-600 dark:text-green-400',
+            iconClass: 'text-success-600 dark:text-success-400',
         },
         {
             items: movies.filter((movie) => movie.watchingStatus === 'pending'),
             titleKey: 'import.result.pendingAdded',
             detailsTitleKey: 'import.result.details.pendingTitle',
             icon: IconClockOutline,
-            iconClass: 'text-blue-600 dark:text-blue-400',
+            iconClass: 'text-info-600 dark:text-info-400',
         },
         {
             items: movies.filter((movie) => movie.watchingStatus === 'dropped'),
             titleKey: 'import.result.droppedAdded',
             detailsTitleKey: 'import.result.details.droppedTitle',
             icon: IconArchiveFill,
-            iconClass: 'text-gray-600 dark:text-gray-400',
+            iconClass: 'text-muted-text',
         },
         {
             items: shows.filter((show) => show.watchingStatus === 'watching'),
             titleKey: 'import.result.showsWatchingAdded',
             detailsTitleKey: 'import.result.details.showsWatchingTitle',
             icon: IconPlayCircleOutline,
-            iconClass: 'text-blue-600 dark:text-blue-400',
+            iconClass: 'text-info-600 dark:text-info-400',
         },
         {
             items: shows.filter((show) => show.watchingStatus === 'completed'),
             titleKey: 'import.result.showsCompletedAdded',
             detailsTitleKey: 'import.result.details.showsCompletedTitle',
             icon: IconCheck,
-            iconClass: 'text-green-600 dark:text-green-400',
+            iconClass: 'text-success-600 dark:text-success-400',
         },
         {
             items: shows.filter((show) => show.watchingStatus === 'pending'),
             titleKey: 'import.result.showsPendingAdded',
             detailsTitleKey: 'import.result.details.showsPendingTitle',
             icon: IconClockOutline,
-            iconClass: 'text-blue-600 dark:text-blue-400',
+            iconClass: 'text-info-600 dark:text-info-400',
         },
         {
             items: shows.filter((show) => show.watchingStatus === 'dropped'),
             titleKey: 'import.result.showsDroppedAdded',
             detailsTitleKey: 'import.result.details.showsDroppedTitle',
             icon: IconArchiveFill,
-            iconClass: 'text-gray-600 dark:text-gray-400',
+            iconClass: 'text-muted-text',
         },
     ].filter((section) => section.items.length > 0);
 });

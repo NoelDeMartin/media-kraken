@@ -9,7 +9,7 @@
             aria-hidden="true"
         >
             <div
-                class="rounded-card relative aspect-2/3 w-full overflow-hidden border border-slate-200 bg-gray-200 shadow-sm dark:border-white/10 dark:bg-white/10"
+                class="rounded-card border-divider bg-surface-muted relative aspect-2/3 w-full overflow-hidden border shadow-sm"
             >
                 <img
                     v-if="person.imageUrl && !loadFailed"
@@ -40,7 +40,7 @@
         >
             {{ person.name }}
         </MaybeLink>
-        <p v-if="characters?.length" class="-mt-1 text-xs leading-tight text-gray-600 dark:text-gray-400">
+        <p v-if="characters?.length" class="text-muted-text -mt-1 text-xs leading-tight">
             {{ characters.join(' / ') }}
         </p>
     </div>

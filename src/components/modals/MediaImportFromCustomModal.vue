@@ -6,66 +6,49 @@
     >
         <Markdown :text="$t('import.custom.description')" />
         <Details :label="$t('import.custom.formatDetails')" content-class="p-0" class="mt-2" @toggle="onDetailsToggle">
-            <Markdown :text="$t('import.custom.csv.intro')" class="mt-3 text-sm text-slate-600 dark:text-gray-400" />
-            <div
-                role="tablist"
-                class="mt-3 inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 dark:border-white/10 dark:bg-white/5"
-            >
-                <button
-                    v-for="tab in tabs"
-                    :key="tab"
-                    type="button"
-                    role="tab"
-                    :aria-selected="activeTab === tab"
-                    class="cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition"
-                    :class="
-                        activeTab === tab
-                            ? 'bg-white text-slate-900 shadow-xs dark:bg-white/15 dark:text-white'
-                            : 'text-slate-600 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white'
-                    "
-                    @click="activeTab = tab"
-                >
-                    {{ $t(`import.custom.csv.tabs.${tab}`) }}
-                </button>
-            </div>
-            <Markdown
-                v-if="activeTab === 'episode'"
-                :text="$t('import.custom.csv.episodeNote')"
-                class="mt-3 text-sm text-slate-600 dark:text-gray-400"
+            <Markdown :text="$t('import.custom.csv.intro')" class="text-muted-text mt-3 text-sm" />
+            <SegmentedControl
+                v-model="mediaType"
+                :options="mediaTypeOptions"
+                :aria-label="$t('import.custom.formatDetails')"
+                class="mt-3 w-full sm:w-fit"
             />
-            <div class="mt-3 overflow-x-auto rounded-lg border border-slate-200 dark:border-white/10">
+            <Markdown
+                v-if="mediaType === 'episode'"
+                :text="$t('import.custom.csv.episodeNote')"
+                class="text-muted-text mt-3 text-sm"
+            />
+            <div class="border-divider mt-3 overflow-x-auto rounded-lg border">
                 <table class="w-full border-collapse text-sm">
-                    <thead class="bg-slate-50 dark:bg-white/5">
+                    <thead class="bg-surface-muted">
                         <tr>
                             <th
-                                class="border-r border-slate-200 px-3 py-2.5 text-left font-semibold text-slate-700 sm:px-4 sm:whitespace-nowrap dark:border-white/10 dark:text-gray-300"
+                                class="border-divider text-secondary-text border-r px-3 py-2.5 text-left font-semibold sm:px-4 sm:whitespace-nowrap"
                             >
                                 {{ $t('import.custom.csv.column') }}
                             </th>
                             <th
-                                class="border-r border-slate-200 px-3 py-2.5 text-left font-semibold text-slate-700 sm:w-56 sm:px-4 dark:border-white/10 dark:text-gray-300"
+                                class="border-divider text-secondary-text border-r px-3 py-2.5 text-left font-semibold sm:w-56 sm:px-4"
                             >
                                 {{ $t('import.custom.csv.format') }}
                             </th>
-                            <th class="px-3 py-2.5 text-left font-semibold text-slate-700 sm:px-4 dark:text-gray-300">
+                            <th class="text-secondary-text px-3 py-2.5 text-left font-semibold sm:px-4">
                                 {{ $t('import.custom.csv.description') }}
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-white/10">
-                        <tr v-for="column in columnsByType[activeTab]" :key="column">
+                    <tbody class="divide-divider divide-y">
+                        <tr v-for="column in columnsByType[mediaType]" :key="column">
                             <td
-                                class="border-r border-slate-200 px-3 py-2.5 font-medium text-slate-700 sm:px-4 sm:whitespace-nowrap dark:border-white/10 dark:text-gray-300"
+                                class="border-divider text-secondary-text border-r px-3 py-2.5 font-medium sm:px-4 sm:whitespace-nowrap"
                             >
                                 {{ $t(`import.custom.csv.columns.${column}`) }}
                             </td>
-                            <td
-                                class="border-r border-slate-200 px-3 py-2.5 font-medium text-slate-700 sm:px-4 dark:border-white/10 dark:text-gray-300"
-                            >
-                                {{ $t(`import.custom.csv.${activeTab}.${column}Format`) }}
+                            <td class="border-divider text-secondary-text border-r px-3 py-2.5 font-medium sm:px-4">
+                                {{ $t(`import.custom.csv.${mediaType}.${column}Format`) }}
                             </td>
-                            <td class="px-3 py-2.5 text-slate-600 sm:px-4 dark:text-gray-400">
-                                <Markdown :text="$t(`import.custom.csv.${activeTab}.${column}Description`)" inline />
+                            <td class="text-muted-text px-3 py-2.5 sm:px-4">
+                                <Markdown :text="$t(`import.custom.csv.${mediaType}.${column}Description`)" inline />
                             </td>
                         </tr>
                     </tbody>
@@ -78,7 +61,7 @@
             <span>{{ $t('import.custom.aiInstructionsCopy') }}</span>
         </Button>
         <template #footer>
-            <div class="flex justify-end gap-2 border-t border-slate-200 pt-4 dark:border-white/15">
+            <div class="border-divider flex justify-end gap-2 border-t pt-4">
                 <Button variant="secondary" @click="close()">
                     {{ $t('ui.cancel') }}
                 </Button>
@@ -92,7 +75,7 @@
 
 <script setup lang="ts">
 import { copyToClipboard, translate, UI, useModal } from '@aerogel/core';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import type { ExternalMediaType } from '@/lib/parsers/MediaParser';
 
@@ -102,8 +85,12 @@ defineEmits<{ close: [Result] }>();
 
 const { close } = useModal<Result>();
 
-const tabs: ExternalMediaType[] = ['movie', 'show', 'episode'];
-const activeTab = ref<ExternalMediaType>('movie');
+const mediaType = ref<ExternalMediaType>('movie');
+const mediaTypeOptions = computed(() => [
+    { value: 'movie' as const, label: translate('import.custom.csv.tabs.movie') },
+    { value: 'show' as const, label: translate('import.custom.csv.tabs.show') },
+    { value: 'episode' as const, label: translate('import.custom.csv.tabs.episode') },
+]);
 const detailsOpen = ref(false);
 
 const columnsByType: Record<ExternalMediaType, string[]> = {

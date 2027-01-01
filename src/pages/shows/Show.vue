@@ -18,7 +18,7 @@
                         </Button>
                     </ShowActionsMenu>
                 </div>
-                <div class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-gray-600 dark:text-gray-400">
+                <div class="text-muted-text mt-1 flex flex-wrap items-center gap-x-2 text-sm">
                     <ShowWatchingStatus :value="show.watchingStatus" class="lowercase">
                         <ShowPendingEpisodesCount
                             v-if="show.watchingStatus === 'watching'"
@@ -43,7 +43,7 @@
                         />
                     </template>
                 </div>
-                <p v-if="show.description" class="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">
+                <p v-if="show.description" class="text-secondary-text mt-4 leading-relaxed">
                     {{ show.description }}
                 </p>
                 <div class="min-h-6 flex-1" />
@@ -58,13 +58,13 @@
                             <dt class="text-primary-text font-medium">
                                 {{ $t('shows.details.createdBy') }}
                             </dt>
-                            <dd class="text-gray-700 dark:text-gray-300">
+                            <dd class="text-secondary-text">
                                 <template v-for="(creator, index) in show.creators" :key="creator.url">
                                     <MaybeLink
                                         :href="creator.tmdbUrl"
                                         target="_blank"
                                         rel="noopener"
-                                        class="focus-visible:ring-focus rounded focus-visible:ring-2 focus-visible:outline-none"
+                                        class="focus-visible:ring-focus rounded focus-visible:ring-2 focus-visible:outline-hidden"
                                         :class="creator.tmdbUrl ? 'hover:underline' : ''"
                                     >
                                         {{ creator.name }}
@@ -75,7 +75,7 @@
                         </template>
                         <template v-for="detail in details" :key="detail.label">
                             <dt class="text-primary-text font-medium">{{ detail.label }}</dt>
-                            <dd class="text-gray-700 dark:text-gray-300">{{ detail.value }}</dd>
+                            <dd class="text-secondary-text">{{ detail.value }}</dd>
                         </template>
                     </dl>
                     <ul :aria-label="$t('shows.externalSites')" class="ml-auto flex items-center gap-2">
@@ -88,7 +88,7 @@
         </article>
         <section v-if="show.notes" class="mt-10" aria-labelledby="notes">
             <SectionTitle id="notes">{{ $t('media.notes.title') }}</SectionTitle>
-            <Markdown :text="show.notes" class="mt-4 max-w-none wrap-break-word text-gray-700 dark:text-gray-300" />
+            <Markdown :text="show.notes" class="text-secondary-text mt-4 max-w-none wrap-break-word" />
         </section>
         <section v-if="cast.length" class="mt-10" aria-labelledby="cast">
             <SectionTitle id="cast">{{ $t('shows.details.topCast') }}</SectionTitle>
@@ -100,7 +100,7 @@
         </section>
         <section v-if="seasons && !ignoresSeasons(show.watchingStatus)" class="mt-10" aria-labelledby="seasons">
             <SectionTitle id="seasons" :menu="seasonsMenuOptions">{{ $t('shows.seasons') }}</SectionTitle>
-            <p v-if="seasons.length === 0" class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+            <p v-if="seasons.length === 0" class="text-muted-text mt-4 text-sm">
                 {{ $t('shows.noSeasons') }}
             </p>
             <div v-else class="mt-6 flex flex-col gap-8">

@@ -1,3 +1,4 @@
+import { waitUntilStorySettled } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { screen, userEvent } from 'storybook/test';
 
@@ -38,7 +39,9 @@ export const EmptyCollection: Story = {
 export const ActionsMenu: Story = {
     ...Grid,
     async play() {
-        await userEvent.click(await screen.findByRole('button', { name: 'Open actions menu' }, { timeout: 10000 }));
+        await screen.findByRole('button', { name: 'Open actions menu' }, { timeout: 15000 });
+        await waitUntilStorySettled();
+        await userEvent.click(screen.getByRole('button', { name: 'Open actions menu' }));
     },
 };
 

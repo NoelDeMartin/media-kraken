@@ -26,5 +26,5 @@ const {
 
 const renderedClass = computed(() => classes('rounded-card flex flex-col bg-surface p-6 shadow-sm', className));
 const titleTag = computed(() => `h${titleLevel}`);
-const renderedTitleClasses = computed(() => classes('mb-1 text-sm text-gray-600 dark:text-gray-400', titleClass));
+const renderedTitleClasses = computed(() => classes('mb-1 text-sm text-muted-text', titleClass));
 </script>

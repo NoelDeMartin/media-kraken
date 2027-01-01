@@ -1,13 +1,11 @@
 <template>
-    <article
-        class="rounded-card bg-surface relative isolate aspect-2/3 border border-slate-200 shadow-sm dark:border-white/10"
-    >
+    <article class="rounded-card bg-surface border-divider relative isolate aspect-2/3 border shadow-sm">
         <MediaImage :url="movie.posterUrl" class="rounded-card size-full" />
         <h2 class="peer">
             <RouterLink
                 :to="movie.route"
                 :title="movie.title"
-                class="group focus-visible:ring-focus focus-visible:ring-offset-background absolute inset-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                class="group focus-visible:ring-focus focus-visible:ring-offset-background absolute inset-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden"
             >
                 <div
                     class="absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -16,7 +16,7 @@ export const AllStatuses: Story = {
     render: () => (
         <div class="flex gap-6">
             {(Object.keys(MOVIE_WATCHING_STATUSES) as MovieWatchingStatus[]).map((status) => (
-                <div key={status} class="flex flex-col items-center gap-1 text-xs text-gray-600">
+                <div key={status} class="text-muted-text flex flex-col items-center gap-1 text-xs">
                     <MovieCardBadge
                         movie={
                             {

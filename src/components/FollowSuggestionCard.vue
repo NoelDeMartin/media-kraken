@@ -1,13 +1,10 @@
 <template>
     <div
-        class="bg-surface flex w-full min-w-0 items-center gap-3 rounded-lg border border-gray-300 px-3 py-2.5 text-left dark:border-white/10"
+        class="bg-surface border-divider flex w-full min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left"
     >
         <RouterLink :to="profileRoute" tabindex="-1" aria-hidden="true" class="shrink-0" @click="$emit('open')">
             <SolidAvatar v-if="profile" :user="profile" class="size-10" />
-            <div
-                v-else
-                class="flex size-10 items-center justify-center rounded-full bg-gray-200 text-gray-400 dark:bg-white/10"
-            >
+            <div v-else class="bg-surface-muted flex size-10 items-center justify-center rounded-full text-gray-400">
                 <i-ph-user class="size-5" />
             </div>
         </RouterLink>
@@ -19,7 +16,7 @@
             >
                 {{ profile ? userDisplayName(profile) : webId }}
             </RouterLink>
-            <span v-if="profile" class="block truncate text-xs text-gray-500 dark:text-gray-400">
+            <span v-if="profile" class="text-muted-text block truncate text-xs">
                 {{ webId }}
             </span>
         </div>

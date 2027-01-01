@@ -1,15 +1,15 @@
 <template>
     <Modal :title="$t('media.synchronizeAll')" wrapper-class="sm:max-w-md">
         <div v-if="loading" class="py-8 text-center">
-            <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+            <LoadingIndicator />
         </div>
         <Form v-else :form @submit="submit()">
-            <p class="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+            <p class="text-secondary-text text-sm leading-relaxed">
                 {{ summary }}
             </p>
             <div v-if="media.length > 0" class="mt-4">
                 <Checkbox name="force" :label="$t('media.synchronizeModal.force')" />
-                <p class="mt-1 pl-6 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
+                <p class="text-muted-text mt-1 pl-6 text-xs leading-relaxed">
                     {{ $t(`media.synchronizeModal.forceDescription.${type}`, { total: media.length }) }}
                 </p>
             </div>

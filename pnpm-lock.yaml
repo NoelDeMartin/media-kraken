@@ -189,6 +189,15 @@ settings:
 
 catalogs:
   default:
+    '@playwright/test':
+      specifier: ^1.60.0
+      version: 1.66.1
+    '@vitest/browser-playwright':
+      specifier: 5.1.2
+      version: 5.1.2
+    playwright:
+      specifier: ^1.60.0
+      version: 1.66.1
     vite:
       specifier: npm:@voidzero-dev/vite-plus-core@8.4.4001
       version: 8.4.4001
@@ -212,22 +221,22 @@ importers:
     dependencies:
       '@aerogel/core':
         specifier: next
-        version: 0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+        version: 0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       '@aerogel/plugin-i18n':
         specifier: next
-        version: 0.1.2-next.01421273aff966476f59e059adcb926de2229f78(@aerogel/core@0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+        version: 0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(@aerogel/core@0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       '@aerogel/plugin-local-first':
         specifier: next
-        version: 0.1.2-next.01421273aff966476f59e059adcb926de2229f78(87b35dd3bbd28ee4cdb7a504b653f788)
+        version: 0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(49bcc2095c0e996e8e66ca72b2c23574)
       '@aerogel/plugin-routing':
         specifier: next
-        version: 0.1.2-next.476d36fae17a6a62b7255792ac368ada4b7a1ed2(89b1f3d07420cf1ec0f66e6ae21cf1d6)
+        version: 0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(83be9ba8318db4729ccfc5b6a4ad8a8d)
       '@aerogel/plugin-solid':
         specifier: next
-        version: 0.1.2-next.39ff6396ddb7393b04e2dabd63049f5c5935db9b(5f074598202d3f621454b952ae312410)
+        version: 0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(5e280baccccd6d44b4e6261935ad9cb5)
       '@aerogel/reactivity':
         specifier: next
-        version: 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+        version: 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/solid-utils':
         specifier: next
         version: 0.6.1-next.f577b698a009ab40bce67ec2384ee26fa5bec55d(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
@@ -245,10 +254,10 @@ importers:
         version: 5.7.2
       reka-ui:
         specifier: ^2.11.0
-        version: 2.13.1(vue@3.5.48(typescript@6.0.3))
+        version: 2.13.2(vue@3.5.48(typescript@6.0.3))
       soukai-bis:
         specifier: next
-        version: 0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+        version: 0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       tailwindcss:
         specifier: ^4.1.1
         version: 4.3.5
@@ -270,13 +279,13 @@ importers:
         version: 0.1.2-next.59cd928a7a24d81b34dacbe13308b64d7394cb71(@types/node@26.6.12)(supports-color@11.0.0)(vue@3.5.48(typescript@6.0.3))
       '@aerogel/playwright':
         specifier: next
-        version: 0.1.2-next.9098004f75ccda8b68aa54fa2dd8ac68d808e65d(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(@playwright/test@1.66.1)(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
+        version: 0.1.2-next.d3773057223f7f57ac27308fc1378f4fc293d9a8(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(@playwright/test@1.66.1)(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@aerogel/storybook':
         specifier: next
-        version: 0.1.2-next.bf073aa1a8ff8f5b9a0e9344451c9b4d4becfb9e(13a7a013935a1932b59481c9da65dfec)
+        version: 0.1.2-next.6233918b213b1b55874c5e67c800221168504758(8835e6b2696fba93ad6f05af2f2f32b3)
       '@aerogel/vite':
         specifier: next
-        version: 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
+        version: 0.1.2-next.6233918b213b1b55874c5e67c800221168504758(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
       '@iconify/json':
         specifier: 2.2.522
         version: 2.2.522
@@ -288,19 +297,25 @@ importers:
         version: 0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/vite-plus-config':
         specifier: next
-        version: 0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+        version: 0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       '@playwright/test':
-        specifier: ^1.60.0
+        specifier: 'catalog:'
         version: 1.66.1
       '@solid/community-server':
         specifier: 7.1.6
-        version: 7.1.6(encoding@0.1.14)(supports-color@11.0.0)
+        version: 7.1.6(encoding@0.1.15)(supports-color@11.0.0)
+      '@storybook/addon-a11y':
+        specifier: ^10.6.0
+        version: 10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))
       '@storybook/addon-docs':
-        specifier: ^10.5.7
-        version: 10.6.11(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))
+        specifier: ^10.6.0
+        version: 10.6.11(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))
+      '@storybook/addon-vitest':
+        specifier: ^10.6.0
+        version: 10.6.11(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(vitest@5.1.2)
       '@storybook/vue3-vite':
-        specifier: ^10.5.4
-        version: 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
+        specifier: ^10.6.0
+        version: 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       '@total-typescript/ts-reset':
         specifier: ^0.4.2
         version: 0.4.2
@@ -313,18 +328,24 @@ importers:
       '@types/papaparse':
         specifier: ^5.5.2
         version: 5.5.3
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(playwright@1.66.1)(vitest@5.1.2)
       '@vue/tsconfig':
         specifier: ^0.9.1
         version: 0.9.1(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       concurrently:
         specifier: ^10.0.3
         version: 10.1.0
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
       start-server-and-test:
         specifier: ^3.0.8
-        version: 3.0.13(supports-color@11.0.0)
+        version: 3.0.14(supports-color@11.0.0)
       storybook:
-        specifier: ^10.5.4
-        version: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+        specifier: ^10.6.0
+        version: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       typescript:
         specifier: ~6.0.2
         version: 6.0.3
@@ -336,10 +357,10 @@ importers:
         version: 0.0.0-next.425c2029eda7f1d1c4d001f624a149a76771d111(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       vite-plus:
         specifier: 'catalog:'
-        version: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
+        version: 1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       vue-component-type-helpers:
         specifier: ^3.4.1
         version: 3.4.5
@@ -356,8 +377,8 @@ packages:
     resolution: {integrity: sha512-3bgUyY1m3uC7Q7nbNEOj6zfpgyUrBhoVTODpAMBLU24FddsjUUu68odVeGcu5kSOAKEytrxyWZOKZiLv1Gf0yw==}
     hasBin: true
 
-  '@aerogel/core@0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055':
-    resolution: {integrity: sha512-O48RPby1fW2+g4iVdWleE2sGZSUGJhK5ay4K8nhFUlkXpVHNOk2RTLHuHuRqMCkSiDeea7oZL1BomrYspayv+Q==}
+  '@aerogel/core@0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1':
+    resolution: {integrity: sha512-uBUUL9LSD0nPt7XlLY2xzpKnbNfLYEl4LEcPRaJOprz3dr6AxJwt4VI1TY2DlGCaq4t2FU/IEpnSP/qE9aVvBA==}
     peerDependencies:
       '@tailwindcss/forms': ^0.5.10
       '@tailwindcss/typography': ^0.5.16
@@ -370,20 +391,20 @@ packages:
       soukai-bis:
         optional: true
 
-  '@aerogel/playwright@0.1.2-next.9098004f75ccda8b68aa54fa2dd8ac68d808e65d':
-    resolution: {integrity: sha512-W62T0S+4sll8B1QbYLXXYaQDNqM9Me0aZGRLn656frU7f9Z6cbWnW+ETv7SZbelVD2fNu+PHrhMzobbd9xktdg==}
+  '@aerogel/playwright@0.1.2-next.d3773057223f7f57ac27308fc1378f4fc293d9a8':
+    resolution: {integrity: sha512-53OJVVgnG/ODZ+TJxp/LL860kDwnfl5bCUZz+vtFRIKUwVC48hL+azaulY5XunvY0aRhxBnmi5RjVkVToqDrQw==}
     peerDependencies:
       '@playwright/test': ^1.60.0
       soukai-bis: '*'
 
-  '@aerogel/plugin-i18n@0.1.2-next.01421273aff966476f59e059adcb926de2229f78':
-    resolution: {integrity: sha512-seOGFZOYbHUnG9hBCMouhluJUsuTQ9JJIeIE/pm8U7BVL5mUmGCqt4PJfPn/6sGKPa2MV8WFggCPQJHMXaM1Uw==}
+  '@aerogel/plugin-i18n@0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545':
+    resolution: {integrity: sha512-1gJqAz9YWeZzqLwFGggKFQD/Ueq7r9R6eoI9OKMjvPaYceT9V3otIJzyTnbcnAuhiQvY7gC4A6VkSnY+pyRJhg==}
     peerDependencies:
       '@aerogel/core': '*'
       vue-i18n: ^11.1.2
 
-  '@aerogel/plugin-local-first@0.1.2-next.01421273aff966476f59e059adcb926de2229f78':
-    resolution: {integrity: sha512-UiKaTHfYwlj2loWGhicMxJ97IrdbVATIL02BtFxU0smPn5VNyhenmjJJJG1APp0SxBVTr/5obuKxAaUgbozB9A==}
+  '@aerogel/plugin-local-first@0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545':
+    resolution: {integrity: sha512-xRFG6glr4EkUUdINuRICK9S1M6SFmsMEbbo72hXBuXocvpOQSOPFlEKjPdKf+ozmJFiAXsgoT9cc4NdEwStn8g==}
     peerDependencies:
       '@aerogel/core': '*'
       '@aerogel/plugin-solid': '*'
@@ -391,8 +412,8 @@ packages:
       soukai-bis: '*'
       vue: ^3.5.0
 
-  '@aerogel/plugin-routing@0.1.2-next.476d36fae17a6a62b7255792ac368ada4b7a1ed2':
-    resolution: {integrity: sha512-98/9xE6/7KZHCmV2CaZ80S/IfVjCPlX/oO+hU8cPvVUYNaUSBDRmsy+seAwp7HhKIh51f/mwdIUeljYvJoIJVw==}
+  '@aerogel/plugin-routing@0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545':
+    resolution: {integrity: sha512-JF6tGXYBwMLR4HjyXxpWGNPynW2W6jEXf390vhtwzDjW/UTqihnaIRIE2lAt69cCNPhl6ln2RuJTWz27IwmdGg==}
     peerDependencies:
       '@aerogel/core': '*'
       '@aerogel/plugin-solid': '*'
@@ -402,8 +423,8 @@ packages:
       vue: ^3.5.0
       vue-router: ^4.5.0
 
-  '@aerogel/plugin-solid@0.1.2-next.39ff6396ddb7393b04e2dabd63049f5c5935db9b':
-    resolution: {integrity: sha512-ZDutZG9/4v/ddUFpKEM1ZAz0UBpauCRFlNIQkfHJMQw4MZ12YTDa985JQMuqhubHnXknnGuilzJIPMusCeTvOw==}
+  '@aerogel/plugin-solid@0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545':
+    resolution: {integrity: sha512-krhdg7IlmnH/7k5YVQjg8AImAyjFB5cuk8IKVfVqA9K4PyeDYWN6rpL0sL5oQi4fC7/W7Lg+UKkhG9gZqSMNfQ==}
     peerDependencies:
       '@aerogel/core': '*'
       '@aerogel/reactivity': '*'
@@ -429,19 +450,29 @@ packages:
       vite-plus:
         optional: true
 
-  '@aerogel/storybook@0.1.2-next.bf073aa1a8ff8f5b9a0e9344451c9b4d4becfb9e':
-    resolution: {integrity: sha512-pld33ceo6ZBkM6a+xslB4JB32dDA+w/Bn9LVha+U7a0KYBZ9ehcXfvxf9oSowAiETPWb8h9O2wTHCiTJPK4oFQ==}
+  '@aerogel/storybook@0.1.2-next.6233918b213b1b55874c5e67c800221168504758':
+    resolution: {integrity: sha512-nDpXXr9gOn9qGeE8VrU8Bj9z3InDs2sbA9ZtMQB+hbJ5zlUlLhL/SEJIDVPWf8/ilu3Tooifq7W7WrbMd5eH7Q==}
     peerDependencies:
       '@aerogel/core': '*'
       '@aerogel/plugin-solid': '*'
       '@aerogel/reactivity': '*'
       '@noeldemartin/solid-utils': next
+      '@storybook/addon-vitest': ^10.0.0
       '@storybook/vue3-vite': ^10.0.0
+      '@vitest/browser-playwright': '*'
       soukai-bis: next
+      vitest: 5.1.2
       vue: ^3.5.0
+    peerDependenciesMeta:
+      '@storybook/addon-vitest':
+        optional: true
+      '@vitest/browser-playwright':
+        optional: true
+      vitest:
+        optional: true
 
-  '@aerogel/vite@0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939':
-    resolution: {integrity: sha512-GG+3rq5v4qtrnQd4b99zz1QLN52WTyaAhRpsQ+iULS8GDWYTZc1Pdjc6rauxPwSvkr+1ALDGJKGS4UTZ/cdCrw==}
+  '@aerogel/vite@0.1.2-next.6233918b213b1b55874c5e67c800221168504758':
+    resolution: {integrity: sha512-T8YWV2WV+Ir8vFjqcMa2UMPHMtl6gFG38wuvea8jh05H56FdRQ+YWbPXINFoSBkyosmrFSUYOKLjPQWap6fJOw==}
     peerDependencies:
       vite: '*'
 
@@ -2082,8 +2113,8 @@ packages:
   '@kwsites/promise-deferred@1.1.1':
     resolution: {integrity: sha512-GaHYm+c0O9MjZRu0ongGBRbinu8gVAMd2UZjji6jVmqKtZluZnptXGWhz1E8j8D2HJ3f/yMxKAUC0b+57wncIw==}
 
-  '@mdx-js/react@3.1.1':
-    resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
+  '@mdx-js/react@3.2.0':
+    resolution: {integrity: sha512-7mP3h6GRUI4l8sReo3j/f/tqtaBxasXo8XdkbJwC5hgCLaNUMEaYfq6B8TA/4w4ZLSpWIsyBL95wXqMmnNerQw==}
     peerDependencies:
       '@types/react': '>=16'
       react: '>=16'
@@ -2909,6 +2940,11 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
+  '@storybook/addon-a11y@10.6.11':
+    resolution: {integrity: sha512-DhuN14qaGj5Q68LiS25wwqK6HpXf5Ffe4rwJGrgPRFDEnFkI+mUTVYeY61W/OiEDz3UH8n264BZdW1VGAZu/2w==}
+    peerDependencies:
+      storybook: ^10.6.11
+
   '@storybook/addon-docs@10.6.11':
     resolution: {integrity: sha512-R7SakntNG6l19uH9CcSUPioM+FXZiQ1VThqp4k1kuaxEjYV8o2+jqVN/sdciITiTGF6gz8mq3o0KGx7RZW02Uw==}
     peerDependencies:
@@ -2916,6 +2952,21 @@ packages:
       storybook: ^10.6.11
     peerDependenciesMeta:
       '@types/react':
+        optional: true
+
+  '@storybook/addon-vitest@10.6.11':
+    resolution: {integrity: sha512-fM1rZjR5CLF+yLDGH9aq3DEkficlcYKnhQJk85P2r/4RZTt8d3styvY4K8akJkuv0yRBwT6DsW7/kzJN6aHjdw==}
+    peerDependencies:
+      '@vitest/browser': ^4.0.0 || ^5.0.0
+      '@vitest/browser-playwright': ^4.0.0 || ^5.0.0
+      storybook: ^10.6.11
+      vitest: 5.1.2
+    peerDependenciesMeta:
+      '@vitest/browser':
+        optional: true
+      '@vitest/browser-playwright':
+        optional: true
+      vitest:
         optional: true
 
   '@storybook/builder-vite@10.6.11':
@@ -3076,11 +3127,11 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tanstack/virtual-core@3.22.3':
-    resolution: {integrity: sha512-Xi9ArHnCkaOvHJPKZ88Lh+l2qxRVx9ehFQzIR81qx9+apyUDT/4HnxMqf1Q0w5bgSzvqpTVppJ6A6ey2+sODgQ==}
+  '@tanstack/virtual-core@3.22.5':
+    resolution: {integrity: sha512-S29PH98XNywoUuA0nTIu17KFoxWEfz6LqerMTIoSW8UPzWlgZcIixgUd1EgaOpVXOrL3epcOSX75TplSlMal+w==}
 
-  '@tanstack/vue-virtual@3.14.5':
-    resolution: {integrity: sha512-mZ/ToR0/s5LhpSl6gzugGHO+7JY0Fenx65U6Jf7h3wC4wuDMvTSTI7hS7X7ZKv6ih4U2cMGpBVq18gDzXeKgaQ==}
+  '@tanstack/vue-virtual@3.14.7':
+    resolution: {integrity: sha512-7clJi4D/YK6zdyP7UVGBWsi+DfULsS7S4rLPWBP4UJHqfBcyf445EKf7ItGVjW+zJpPw8X5zuVgNJUyI3tWCiA==}
     peerDependencies:
       vue: ^2.7.0 || ^3.0.0
 
@@ -3420,6 +3471,12 @@ packages:
     peerDependencies:
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
       vue: ^3.2.25 || ^3.6.0-rc.15
+
+  '@vitest/browser-playwright@5.1.2':
+    resolution: {integrity: sha512-fwkxsv+FGONg0liOTRJ0zEvxf0phquLCshOM3Ufg3o/zAvb/5bN3GPT0Y/pcx6V3+skbDF7FZu++yaOChFQIjA==}
+    peerDependencies:
+      playwright: '*'
+      vitest: 5.1.2
 
   '@vitest/browser-preview@5.1.2':
     resolution: {integrity: sha512-yWYlm5Km1n/0k/NBy9tYO+XP6gqEIGzgcozaQUb2VI5CXFQVFVkmUNbXTgYeDHTn1Wmpry7WGuFJP55ZrvjymA==}
@@ -3859,6 +3916,10 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
+    engines: {node: '>=4'}
+
   axios@1.23.0:
     resolution: {integrity: sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==}
 
@@ -4271,8 +4332,8 @@ packages:
     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
     engines: {node: '>= 4'}
 
-  dompurify@3.5.2:
-    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
+  dompurify@3.5.3:
+    resolution: {integrity: sha512-9BxfUHwd3IaEyVPtuPJtby9zT4rMmVY3KRJ3AloWZvEa2l1poVqHB+fknyv8ySOWDfNFXays4eEzqNP2/uesxQ==}
 
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
@@ -4289,8 +4350,8 @@ packages:
     engines: {node: '>=0.10.0'}
     hasBin: true
 
-  electron-to-chromium@1.5.516:
-    resolution: {integrity: sha512-qcVQGedSRCTGwKH73iaJeqt8zolKv69/exvw/V3bQrXvsMdlHtN39bQyXd9VbiqnItnpdrpB4Bod6+YSJHIRXg==}
+  electron-to-chromium@1.5.517:
+    resolution: {integrity: sha512-xLabu7/GolFWpERFLb/RNIVTAsOEmMfWHcCwFnv0I5yqs9O5FMpMxrmSiceqan+qmqLP9JxM9BLVB0TCzVGAqw==}
 
   elliptic@6.6.1:
     resolution: {integrity: sha512-RaddvvMatK2LJHqFJ+YA4WysVN5Ita9E35botqIYspQ4TkRAlCicdzKOjlyv/1Za5RyTNn7di//eEV0uTAfe3g==}
@@ -4308,8 +4369,8 @@ packages:
     resolution: {integrity: sha512-ImAQpWtQZKdkUxvj9CMNzB8M4IGg0DkRTZzmOHqgVFrf71JDmUacbt+iKljfIpD2yHcxI+HR76d8bwvdvtSvGA==}
     engines: {node: '>= 0.8'}
 
-  encoding@0.1.14:
-    resolution: {integrity: sha512-pqH+jIxIhwX5U4w+Tnu3jjowTo5QTACbqef2C5Cw2RhApr7COQqgnai53u8VbtqjWRcSoAcTf7uZ62dO5kC8Iw==}
+  encoding@0.1.15:
+    resolution: {integrity: sha512-p6tBRe/MBVobrUKPp6re2SWxGCZyeZSsRG3maVzn+UyWVrEJs3daqLK1IHXtWDdulwmt/xKmItksuqbLDri9ig==}
     engines: {node: '>=20.0.0'}
 
   end-of-stream@1.4.5:
@@ -4755,10 +4816,6 @@ packages:
   human-signals@2.1.0:
     resolution: {integrity: sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==}
     engines: {node: '>=10.17.0'}
-
-  iconv-lite@0.7.3:
-    resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
-    engines: {node: '>=0.10.0'}
 
   iconv-lite@0.7.4:
     resolution: {integrity: sha512-JIWRI772uq3lLY2dGXobofJrNapseScFiTWtnDpC4PP+QnoFjP6AFx0xgTofV5NWnK8U3ZxapTj7HV6jOumurA==}
@@ -5406,8 +5463,8 @@ packages:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  node-releases@2.0.71:
-    resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
+  node-releases@2.0.72:
+    resolution: {integrity: sha512-DfKVDIpTT6idibqkOHHrgDpjY30KNm2NDr1i4pTFwDxkhS4C+9ydkx0IAV9WVMYc5kBtCsNTgTc2BXPcdRELDw==}
     engines: {node: '>=18'}
 
   node-rsa@0.4.2:
@@ -5875,8 +5932,8 @@ packages:
     resolution: {integrity: sha512-OP1rehDc1Ax1syIKcdPhl7ghmqwDIQ3TD8sTgE6ukKG+K1Z2Nj4twtKQmVwNiqjaLrk9rQTNSoK1iMSssxJ9CA==}
     hasBin: true
 
-  reka-ui@2.13.1:
-    resolution: {integrity: sha512-jxo7iKQEtTOEkEubRCZBD/Zq/gXbkyJ7ttZPKeVc5fpCYoSWfcbvvmuHz0nogrCHwKgH6XDvF5nEleioXh8XCw==}
+  reka-ui@2.13.2:
+    resolution: {integrity: sha512-N6VKmnIGcuJ3jZdg7KSeTNXh9VTicHrYAawRDJzCv2JI9mAAKVh2huWtXKey1/4wWKzITrwyHrU2LnkJOVrPFQ==}
     peerDependencies:
       '@nuxt/kit': '>=3.0.0'
       '@nuxt/schema': '>=3.0.0'
@@ -6058,8 +6115,8 @@ packages:
     engines: {node: '>=10.0.0'}
     hasBin: true
 
-  soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928:
-    resolution: {integrity: sha512-BXfMELnZinvg3GrbG/m73Lp9NUu5o8YEKJM1SIrcoAhBfy6OQFfIwM6v2l/Rck4wTfpgZD8Mjb5AB6CXTS5iQg==}
+  soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372:
+    resolution: {integrity: sha512-deBJcmQeGvK+LowF8IboM2AIOY4Y0qaXlzQkrDVtiRNIxzff0X2tJbGkCnBy1p1TnYE8gnUXmx6Fh8e0j/Y3Sg==}
     peerDependencies:
       '@noeldemartin/testing': '*'
       fake-indexeddb: '>=6.0.0'
@@ -6122,8 +6179,8 @@ packages:
   standard-http-error@2.0.1:
     resolution: {integrity: sha512-DX/xPIoyXQTuY6BMZK4Utyi4l3A4vFoafsfqrU6/dO4Oe/59c7PyqPd2IQj9m+ZieDg2K3RL9xOYJsabcD9IUA==}
 
-  start-server-and-test@3.0.13:
-    resolution: {integrity: sha512-Zlgm0u/S+J9XOPljvr2M/cOWCG4BasrNLnBBr/rCK/EWmmTF2c5+P4CCALQNwwmJHovvgsS8aGlmze2ybYUn3g==}
+  start-server-and-test@3.0.14:
+    resolution: {integrity: sha512-O6zDpg8S/5Gsi7LgbML7U6N9BgbVJibuSGTSN6IGV0Y0iN2CzIa+yGAfgOJfWTrpjd+pkeecuac70BppUxMluA==}
     engines: {node: ^22 || >=24}
     hasBin: true
 
@@ -6933,7 +6990,7 @@ snapshots:
       - supports-color
       - vue
 
-  '@aerogel/core@0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)':
+  '@aerogel/core@0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)':
     dependencies:
       '@noeldemartin/testing': 0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
@@ -6942,21 +6999,21 @@ snapshots:
       '@tailwindcss/typography': 0.5.20(tailwindcss@4.3.5)
       class-variance-authority: 0.7.1
       clsx: 2.1.1
-      dompurify: 3.5.2
+      dompurify: 3.5.3
       eruda: 3.4.3
       eruda-indexeddb: 0.1.1(eruda@3.4.3)
       fake-indexeddb: 6.2.9
       marked: 15.0.12
       pinia: 2.3.1(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
-      reka-ui: 2.13.1(vue@3.5.48(typescript@6.0.3))
+      reka-ui: 2.13.2(vue@3.5.48(typescript@6.0.3))
       tailwind-merge: 3.7.3
       tailwindcss: 4.3.5
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
       vue: 3.5.48(typescript@6.0.3)
       vue-component-type-helpers: 2.2.12
       zod: 4.6.7
     optionalDependencies:
-      soukai-bis: 0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      soukai-bis: 0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
     transitivePeerDependencies:
       - '@nuxt/kit'
       - '@nuxt/schema'
@@ -6965,64 +7022,64 @@ snapshots:
       - typescript
       - vitest
 
-  '@aerogel/playwright@0.1.2-next.9098004f75ccda8b68aa54fa2dd8ac68d808e65d(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(@playwright/test@1.66.1)(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))':
+  '@aerogel/playwright@0.1.2-next.d3773057223f7f57ac27308fc1378f4fc293d9a8(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(@playwright/test@1.66.1)(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@noeldemartin/solid-utils': 0.6.1-next.f577b698a009ab40bce67ec2384ee26fa5bec55d(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
       '@playwright/test': 1.66.1
       playwright-solid: 0.0.0-next.e37435bb4a1544fc63951156c60a05d41d6dd89b(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
-      soukai-bis: 0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      soukai-bis: 0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
     transitivePeerDependencies:
       - '@noeldemartin/testing'
       - vitest
       - vue
 
-  '@aerogel/plugin-i18n@0.1.2-next.01421273aff966476f59e059adcb926de2229f78(@aerogel/core@0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
+  '@aerogel/plugin-i18n@0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(@aerogel/core@0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@aerogel/core': 0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/core': 0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
       vue-i18n: 11.7.3(vue@3.5.48(typescript@6.0.3))
     transitivePeerDependencies:
       - vue
 
-  '@aerogel/plugin-local-first@0.1.2-next.01421273aff966476f59e059adcb926de2229f78(87b35dd3bbd28ee4cdb7a504b653f788)':
+  '@aerogel/plugin-local-first@0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(49bcc2095c0e996e8e66ca72b2c23574)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.39ff6396ddb7393b04e2dabd63049f5c5935db9b(5f074598202d3f621454b952ae312410)
-      '@aerogel/reactivity': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      '@aerogel/core': 0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(5e280baccccd6d44b4e6261935ad9cb5)
+      '@aerogel/reactivity': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/solid-utils': 0.6.1-next.f577b698a009ab40bce67ec2384ee26fa5bec55d(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
       idb: 8.0.4
-      soukai-bis: 0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      soukai-bis: 0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       vue: 3.5.48(typescript@6.0.3)
     transitivePeerDependencies:
       - '@noeldemartin/testing'
       - vitest
 
-  '@aerogel/plugin-routing@0.1.2-next.476d36fae17a6a62b7255792ac368ada4b7a1ed2(89b1f3d07420cf1ec0f66e6ae21cf1d6)':
+  '@aerogel/plugin-routing@0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(83be9ba8318db4729ccfc5b6a4ad8a8d)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.39ff6396ddb7393b04e2dabd63049f5c5935db9b(5f074598202d3f621454b952ae312410)
-      '@aerogel/reactivity': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
-      '@aerogel/vite': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
+      '@aerogel/core': 0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(5e280baccccd6d44b4e6261935ad9cb5)
+      '@aerogel/reactivity': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      '@aerogel/vite': 0.1.2-next.6233918b213b1b55874c5e67c800221168504758(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
-      soukai-bis: 0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      soukai-bis: 0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       vue: 3.5.48(typescript@6.0.3)
       vue-router: 4.6.5(vue@3.5.48(typescript@6.0.3))
 
-  '@aerogel/plugin-solid@0.1.2-next.39ff6396ddb7393b04e2dabd63049f5c5935db9b(5f074598202d3f621454b952ae312410)':
+  '@aerogel/plugin-solid@0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(5e280baccccd6d44b4e6261935ad9cb5)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      '@aerogel/reactivity': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
-      '@aerogel/vite': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
+      '@aerogel/core': 0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/reactivity': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      '@aerogel/vite': 0.1.2-next.6233918b213b1b55874c5e67c800221168504758(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)
       '@inrupt/solid-client-authn-browser': 5.0.3
       '@noeldemartin/solid-utils': 0.6.1-next.f577b698a009ab40bce67ec2384ee26fa5bec55d(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
       '@uvdsl/solid-oidc-client-browser': 0.2.3
       fake-indexeddb: 6.2.9
-      solid-auth-client: 2.4.1(encoding@0.1.14)
-      soukai-bis: 0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
+      solid-auth-client: 2.4.1(encoding@0.1.15)
+      soukai-bis: 0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
       vue: 3.5.48(typescript@6.0.3)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -7030,28 +7087,32 @@ snapshots:
       - encoding
       - vitest
 
-  '@aerogel/reactivity@0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))':
+  '@aerogel/reactivity@0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
-      soukai-bis: 0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      soukai-bis: 0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       vue: 3.5.48(typescript@6.0.3)
     optionalDependencies:
       '@noeldemartin/testing': 0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       fake-indexeddb: 6.2.9
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
 
-  '@aerogel/storybook@0.1.2-next.bf073aa1a8ff8f5b9a0e9344451c9b4d4becfb9e(13a7a013935a1932b59481c9da65dfec)':
+  '@aerogel/storybook@0.1.2-next.6233918b213b1b55874c5e67c800221168504758(8835e6b2696fba93ad6f05af2f2f32b3)':
     dependencies:
-      '@aerogel/core': 0.1.2-next.d9c53066d6968639692e4b106eece25dc1855055(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
-      '@aerogel/plugin-solid': 0.1.2-next.39ff6396ddb7393b04e2dabd63049f5c5935db9b(5f074598202d3f621454b952ae312410)
-      '@aerogel/reactivity': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      '@aerogel/core': 0.1.2-next.d6e1a3eea87c2a274276d3bad3c9087c30370eb1(@tailwindcss/forms@0.5.11(tailwindcss@4.3.5))(@tailwindcss/typography@0.5.20(tailwindcss@4.3.5))(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(tailwindcss@4.3.5)(typescript@6.0.3)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@aerogel/plugin-solid': 0.1.2-next.6b2a56cdd907082dd0df9f245ce8d901b7432545(5e280baccccd6d44b4e6261935ad9cb5)
+      '@aerogel/reactivity': 0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/solid-utils': 0.6.1-next.f577b698a009ab40bce67ec2384ee26fa5bec55d(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
-      '@storybook/vue3-vite': 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
-      soukai-bis: 0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
+      '@storybook/vue3-vite': 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
+      soukai-bis: 0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7)
       vue: 3.5.48(typescript@6.0.3)
+    optionalDependencies:
+      '@storybook/addon-vitest': 10.6.11(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(vitest@5.1.2)
+      '@vitest/browser-playwright': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(playwright@1.66.1)(vitest@5.1.2)
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
 
-  '@aerogel/vite@0.1.2-next.e64834444e2124d27a658a2aa7f29b92d91fc939(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)':
+  '@aerogel/vite@0.1.2-next.6233918b213b1b55874c5e67c800221168504758(@babel/parser@7.29.21)(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(@vue/compiler-sfc@3.5.48)(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))(workbox-window@7.4.1)':
     dependencies:
       '@intlify/unplugin-vue-i18n': 6.0.8(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))(rollup@4.71.1)(supports-color@11.0.0)(typescript@6.0.3)(vue-i18n@11.7.3(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
@@ -7824,11 +7885,11 @@ snapshots:
       '@comunica/core': 2.10.0
       readable-stream: 4.8.0
 
-  '@comunica/actor-abstract-path@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-abstract-path@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -7839,44 +7900,44 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-context-preprocess-source-to-destination@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-context-preprocess-source-to-destination@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-context-preprocess': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-dereference-fallback@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-dereference-fallback@2.10.0(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-dereference': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-dereference-file@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-dereference-file@2.10.0(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-dereference': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-dereference-http@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-dereference-http@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-dereference': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference': 2.10.0(encoding@0.1.15)
       '@comunica/bus-http': 2.10.2
       '@comunica/core': 2.10.0
-      cross-fetch: 4.1.0(encoding@0.1.14)
+      cross-fetch: 4.1.0(encoding@0.1.15)
       relative-to-absolute-iri: 1.0.9
       stream-to-string: 1.2.1
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-dereference-rdf-parse@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-dereference-rdf-parse@2.10.0(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-dereference': 2.10.0(encoding@0.1.14)
-      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference': 2.10.0(encoding@0.1.15)
+      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.15)
       '@comunica/bus-rdf-parse': 2.10.0
     transitivePeerDependencies:
       - encoding
@@ -7889,49 +7950,49 @@ snapshots:
       hash.js: 1.1.7
       rdf-string: 1.6.3
 
-  '@comunica/actor-http-fetch@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-http-fetch@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-http': 2.10.2
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/mediatortype-time': 2.10.0
       abort-controller: 3.0.0
-      cross-fetch: 4.1.0(encoding@0.1.14)
+      cross-fetch: 4.1.0(encoding@0.1.15)
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-http-proxy@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-http-proxy@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-http': 2.10.2
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/mediatortype-time': 2.10.0
       '@comunica/types': 2.10.0
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-http-wayback@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-http-wayback@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-http': 2.10.2
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
-      cross-fetch: 4.1.0(encoding@0.1.14)
+      cross-fetch: 4.1.0(encoding@0.1.15)
       stream-to-string: 1.2.1
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-init-query@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-init-query@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-http-proxy': 2.10.2(encoding@0.1.14)
+      '@comunica/actor-http-proxy': 2.10.2(encoding@0.1.15)
       '@comunica/bus-context-preprocess': 2.10.0
       '@comunica/bus-http-invalidate': 2.10.0
       '@comunica/bus-init': 2.10.0
       '@comunica/bus-optimize-query-operation': 2.10.0
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/bus-query-parse': 2.10.0
       '@comunica/bus-query-result-serialize': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/logger-pretty': 2.10.0
-      '@comunica/runner': 2.10.0(encoding@0.1.14)
+      '@comunica/runner': 2.10.0(encoding@0.1.15)
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
       '@types/yargs': 17.0.35
@@ -7965,27 +8026,27 @@ snapshots:
       '@comunica/core': 2.10.0
       sparqlalgebrajs: 4.3.8
 
-  '@comunica/actor-query-operation-ask@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-ask@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-bgp-join@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-bgp-join@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-construct@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-construct@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -7996,10 +8057,10 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-describe-subject@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-describe-subject@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-query-operation-union': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-query-operation-union': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       asynciterator: 3.12.3
@@ -8008,20 +8069,20 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-distinct-hash@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-distinct-hash@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-hash-bindings': 2.10.0
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-extend@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-extend@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/expression-evaluator': 2.10.0
       '@comunica/types': 2.10.0
@@ -8029,10 +8090,10 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-filter-sparqlee@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-filter-sparqlee@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/expression-evaluator': 2.10.0
       '@comunica/types': 2.10.0
@@ -8040,9 +8101,9 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-from-quad@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-from-quad@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -8050,11 +8111,11 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-group@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-group@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
       '@comunica/bus-hash-bindings': 2.10.0
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/expression-evaluator': 2.10.0
       '@comunica/types': 2.10.0
@@ -8065,20 +8126,20 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-join@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-join@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-leftjoin@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-leftjoin@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/expression-evaluator': 2.10.0
       '@comunica/types': 2.10.0
@@ -8086,20 +8147,20 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-minus@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-minus@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-nop@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-nop@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
@@ -8108,9 +8169,9 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-orderby-sparqlee@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-orderby-sparqlee@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/expression-evaluator': 2.10.0
       '@comunica/types': 2.10.0
@@ -8119,70 +8180,70 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-path-alt@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-path-alt@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-union': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-union': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/types': 2.10.0
       asynciterator: 3.12.3
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-path-inv@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-path-inv@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-path-link@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-path-link@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-path-nps@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-path-nps@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-path-one-or-more@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-path-one-or-more@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.15)
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/types': 2.10.0
       asynciterator: 3.12.3
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-path-seq@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-path-seq@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-path-zero-or-more@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-path-zero-or-more@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.15)
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/types': 2.10.0
       asynciterator: 3.12.3
       rdf-string: 1.6.3
@@ -8190,11 +8251,11 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-path-zero-or-one@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-path-zero-or-one@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-abstract-path': 2.10.1(encoding@0.1.15)
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
       asynciterator: 3.12.3
@@ -8202,9 +8263,9 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-project@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-project@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/data-factory': 2.7.0
       '@comunica/types': 2.10.0
@@ -8214,12 +8275,12 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-quadpattern@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-quadpattern@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -8231,10 +8292,10 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-reduced-hash@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-reduced-hash@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-hash-bindings': 2.10.0
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       lru-cache: 10.4.3
@@ -8242,11 +8303,11 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-service@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-service@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
@@ -8255,39 +8316,39 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-slice@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-slice@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-sparql-endpoint@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-query-operation-sparql-endpoint@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
       '@comunica/bus-http': 2.10.2
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/mediatortype-httprequests': 2.10.0
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
       asynciterator: 3.12.3
-      fetch-sparql-endpoint: 4.2.1(encoding@0.1.14)
+      fetch-sparql-endpoint: 4.2.1(encoding@0.1.15)
       rdf-data-factory: 1.1.3
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-union@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-union@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
@@ -8298,9 +8359,9 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-add-rewrite@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-add-rewrite@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       rdf-data-factory: 1.1.3
@@ -8308,10 +8369,10 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-clear@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-clear@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -8320,40 +8381,40 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-compositeupdate@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-compositeupdate@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-copy-rewrite@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-copy-rewrite@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-create@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-create@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-deleteinsert@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-deleteinsert@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-query-operation-construct': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-query-operation-construct': 2.10.1(encoding@0.1.15)
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -8362,10 +8423,10 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-drop@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-drop@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -8374,11 +8435,11 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-load@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-load@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       rdf-data-factory: 1.1.3
@@ -8386,19 +8447,19 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-update-move-rewrite@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-update-move-rewrite@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-operation-values@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-query-operation-values@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
@@ -8408,12 +8469,12 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-query-parse-graphql@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-query-parse-graphql@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-query-parse': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
-      graphql-to-sparql: 3.0.1(encoding@0.1.14)
+      graphql-to-sparql: 3.0.1(encoding@0.1.15)
     transitivePeerDependencies:
       - encoding
 
@@ -8499,10 +8560,10 @@ snapshots:
       rdf-terms: 1.11.0
       readable-stream: 4.8.0
 
-  '@comunica/actor-query-result-serialize-tree@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-query-result-serialize-tree@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-query-result-serialize': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       readable-stream: 4.8.0
@@ -8515,21 +8576,21 @@ snapshots:
       '@comunica/bus-rdf-join-entries-sort': 2.10.0
       '@comunica/core': 2.10.0
 
-  '@comunica/actor-rdf-join-inner-hash@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-inner-hash@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
       asyncjoin: 1.2.5
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-inner-multi-bind@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-inner-multi-bind@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/bus-rdf-join-entries-sort': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
       asynciterator: 3.12.3
@@ -8537,9 +8598,9 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-inner-multi-empty@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-inner-multi-empty@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
@@ -8547,10 +8608,10 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-inner-multi-smallest@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-inner-multi-smallest@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/bus-rdf-join-entries-sort': 2.10.0
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
@@ -8558,45 +8619,45 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-inner-nestedloop@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-inner-nestedloop@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
       asyncjoin: 1.2.5
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-inner-none@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-inner-none@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/metadata': 2.10.0
       asynciterator: 3.12.3
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-inner-single@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-inner-single@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-inner-symmetrichash@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-inner-symmetrichash@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
       asyncjoin: 1.2.5
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-minus-hash-undef@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-minus-hash-undef@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -8604,31 +8665,31 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-minus-hash@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-minus-hash@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-optional-bind@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-optional-bind@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-rdf-join-inner-multi-bind': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/actor-rdf-join-inner-multi-bind': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-join-optional-nestedloop@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-join-optional-nestedloop@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
       asyncjoin: 1.2.5
@@ -8732,11 +8793,11 @@ snapshots:
       '@comunica/core': 2.10.0
       rdfa-streaming-parser: 2.0.1
 
-  '@comunica/actor-rdf-parse-html-script@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-rdf-parse-html-script@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-rdf-parse': 2.10.0
       '@comunica/bus-rdf-parse-html': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -8755,15 +8816,15 @@ snapshots:
       htmlparser2: 9.1.0
       readable-stream: 4.8.0
 
-  '@comunica/actor-rdf-parse-jsonld@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-rdf-parse-jsonld@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-http': 2.10.2
       '@comunica/bus-rdf-parse': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
-      jsonld-context-parser: 2.4.0(encoding@0.1.14)
-      jsonld-streaming-parser: 3.4.0(encoding@0.1.14)
+      jsonld-context-parser: 2.4.0(encoding@0.1.15)
+      jsonld-streaming-parser: 3.4.0(encoding@0.1.15)
       stream-to-string: 1.2.1
     transitivePeerDependencies:
       - encoding
@@ -8807,22 +8868,22 @@ snapshots:
       '@comunica/bus-rdf-resolve-hypermedia-links-queue': 2.10.0
       '@comunica/core': 2.10.0
 
-  '@comunica/actor-rdf-resolve-hypermedia-none@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-rdf-resolve-hypermedia-none@2.10.0(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-rdf-resolve-quad-pattern-rdfjs-source': 2.10.0(encoding@0.1.14)
-      '@comunica/bus-rdf-resolve-hypermedia': 2.10.0(encoding@0.1.14)
+      '@comunica/actor-rdf-resolve-quad-pattern-rdfjs-source': 2.10.0(encoding@0.1.15)
+      '@comunica/bus-rdf-resolve-hypermedia': 2.10.0(encoding@0.1.15)
       rdf-store-stream: 2.0.1
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-resolve-hypermedia-qpf@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-rdf-resolve-hypermedia-qpf@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/actor-rdf-metadata-extract-hydra-controls': 2.10.0
-      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.15)
       '@comunica/bus-rdf-metadata': 2.10.0
       '@comunica/bus-rdf-metadata-extract': 2.10.0
-      '@comunica/bus-rdf-resolve-hypermedia': 2.10.0(encoding@0.1.14)
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-resolve-hypermedia': 2.10.0(encoding@0.1.15)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
       asynciterator: 3.12.3
@@ -8832,16 +8893,16 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-resolve-hypermedia-sparql@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-rdf-resolve-hypermedia-sparql@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
       '@comunica/bus-http': 2.10.2
-      '@comunica/bus-rdf-resolve-hypermedia': 2.10.0(encoding@0.1.14)
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-resolve-hypermedia': 2.10.0(encoding@0.1.15)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
       asynciterator: 3.12.3
-      fetch-sparql-endpoint: 4.2.1(encoding@0.1.14)
+      fetch-sparql-endpoint: 4.2.1(encoding@0.1.15)
       lru-cache: 10.4.3
       rdf-data-factory: 1.1.3
       rdf-terms: 1.11.0
@@ -8849,12 +8910,12 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-resolve-quad-pattern-federated@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-resolve-quad-pattern-federated@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/bus-rdf-metadata-accumulate': 2.10.0
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/data-factory': 2.7.0
       '@comunica/metadata': 2.10.0
@@ -8867,19 +8928,19 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-resolve-quad-pattern-hypermedia@2.10.1(encoding@0.1.14)':
+  '@comunica/actor-rdf-resolve-quad-pattern-hypermedia@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.15)
       '@comunica/bus-http-invalidate': 2.10.0
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/bus-rdf-metadata': 2.10.0
       '@comunica/bus-rdf-metadata-accumulate': 2.10.0
       '@comunica/bus-rdf-metadata-extract': 2.10.0
-      '@comunica/bus-rdf-resolve-hypermedia': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-resolve-hypermedia': 2.10.0(encoding@0.1.15)
       '@comunica/bus-rdf-resolve-hypermedia-links': 2.10.0
       '@comunica/bus-rdf-resolve-hypermedia-links-queue': 2.10.0
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
@@ -8893,9 +8954,9 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-resolve-quad-pattern-rdfjs-source@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-rdf-resolve-quad-pattern-rdfjs-source@2.10.0(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/metadata': 2.10.0
       '@comunica/types': 2.10.0
@@ -8906,11 +8967,11 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-resolve-quad-pattern-string-source@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-rdf-resolve-quad-pattern-string-source@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-rdf-parse': 2.10.0
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -8920,11 +8981,11 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-serialize-jsonld@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-rdf-serialize-jsonld@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-rdf-serialize': 2.10.0
       '@comunica/types': 2.10.0
-      jsonld-streaming-serializer: 2.1.0(encoding@0.1.14)
+      jsonld-streaming-serializer: 2.1.0(encoding@0.1.15)
     transitivePeerDependencies:
       - encoding
 
@@ -8934,77 +8995,77 @@ snapshots:
       '@comunica/types': 2.10.0
       n3: 1.26.0
 
-  '@comunica/actor-rdf-serialize-shaclc@2.10.0(encoding@0.1.14)':
+  '@comunica/actor-rdf-serialize-shaclc@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-rdf-serialize': 2.10.0
       '@comunica/types': 2.10.0
       arrayify-stream: 2.0.1
       readable-stream: 4.8.0
-      shaclc-write: 1.6.3(encoding@0.1.14)
+      shaclc-write: 1.6.3(encoding@0.1.15)
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-update-hypermedia-patch-sparql-update@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-rdf-update-hypermedia-patch-sparql-update@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-http': 2.10.2
-      '@comunica/bus-rdf-update-hypermedia': 2.10.2(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-rdf-update-hypermedia': 2.10.2(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
       asynciterator: 3.12.3
-      cross-fetch: 4.1.0(encoding@0.1.14)
+      cross-fetch: 4.1.0(encoding@0.1.15)
       rdf-string-ttl: 1.3.2
       readable-stream: 4.8.0
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-update-hypermedia-put-ldp@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-rdf-update-hypermedia-put-ldp@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-http': 2.10.2
       '@comunica/bus-rdf-serialize': 2.10.0
-      '@comunica/bus-rdf-update-hypermedia': 2.10.2(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-rdf-update-hypermedia': 2.10.2(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
       asynciterator: 3.12.3
-      cross-fetch: 4.1.0(encoding@0.1.14)
+      cross-fetch: 4.1.0(encoding@0.1.15)
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-update-hypermedia-sparql@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-rdf-update-hypermedia-sparql@2.10.2(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-http': 2.10.2
-      '@comunica/bus-rdf-update-hypermedia': 2.10.2(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-rdf-update-hypermedia': 2.10.2(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
       asynciterator: 3.12.3
-      fetch-sparql-endpoint: 4.2.1(encoding@0.1.14)
+      fetch-sparql-endpoint: 4.2.1(encoding@0.1.15)
       rdf-string-ttl: 1.3.2
       stream-to-string: 1.2.1
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-update-quads-hypermedia@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-rdf-update-quads-hypermedia@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.15)
       '@comunica/bus-http-invalidate': 2.10.0
       '@comunica/bus-rdf-metadata': 2.10.0
       '@comunica/bus-rdf-metadata-extract': 2.10.0
-      '@comunica/bus-rdf-update-hypermedia': 2.10.2(encoding@0.1.14)
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-rdf-update-hypermedia': 2.10.2(encoding@0.1.15)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       lru-cache: 10.4.3
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/actor-rdf-update-quads-rdfjs-store@2.10.2(encoding@0.1.14)':
+  '@comunica/actor-rdf-update-quads-rdfjs-store@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -9026,20 +9087,20 @@ snapshots:
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
 
-  '@comunica/bus-dereference-rdf@2.10.0(encoding@0.1.14)':
+  '@comunica/bus-dereference-rdf@2.10.0(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-dereference': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference': 2.10.0(encoding@0.1.15)
       '@comunica/bus-rdf-parse': 2.10.0
       '@comunica/core': 2.10.0
       '@rdfjs/types': 1.1.2
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/bus-dereference@2.10.0(encoding@0.1.14)':
+  '@comunica/bus-dereference@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/actor-abstract-mediatyped': 2.10.0
       '@comunica/actor-abstract-parse': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       readable-stream: 4.8.0
@@ -9074,10 +9135,10 @@ snapshots:
       '@comunica/types': 2.10.0
       sparqlalgebrajs: 4.3.8
 
-  '@comunica/bus-query-operation@2.10.1(encoding@0.1.14)':
+  '@comunica/bus-query-operation@2.10.1(encoding@0.1.15)':
     dependencies:
       '@comunica/bindings-factory': 2.10.1
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/data-factory': 2.7.0
       '@comunica/types': 2.10.0
@@ -9112,11 +9173,11 @@ snapshots:
       '@comunica/mediatortype-accuracy': 2.10.0
       '@comunica/types': 2.10.0
 
-  '@comunica/bus-rdf-join@2.10.1(encoding@0.1.14)':
+  '@comunica/bus-rdf-join@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/bus-rdf-join-selectivity': 2.10.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/metadata': 2.10.0
@@ -9165,17 +9226,17 @@ snapshots:
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
 
-  '@comunica/bus-rdf-resolve-hypermedia@2.10.0(encoding@0.1.14)':
+  '@comunica/bus-rdf-resolve-hypermedia@2.10.0(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-resolve-quad-pattern': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@rdfjs/types': 1.1.2
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/bus-rdf-resolve-quad-pattern@2.10.0(encoding@0.1.14)':
+  '@comunica/bus-rdf-resolve-quad-pattern@2.10.0(encoding@0.1.15)':
     dependencies:
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -9190,18 +9251,18 @@ snapshots:
       '@comunica/core': 2.10.0
       '@rdfjs/types': 1.1.2
 
-  '@comunica/bus-rdf-update-hypermedia@2.10.2(encoding@0.1.14)':
+  '@comunica/bus-rdf-update-hypermedia@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.14)
+      '@comunica/bus-rdf-update-quads': 2.10.2(encoding@0.1.15)
       '@comunica/core': 2.10.0
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/bus-rdf-update-quads@2.10.2(encoding@0.1.14)':
+  '@comunica/bus-rdf-update-quads@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-rdf-resolve-quad-pattern-federated': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-rdf-resolve-quad-pattern-federated': 2.10.1(encoding@0.1.15)
       '@comunica/bus-http': 2.10.2
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
@@ -9212,12 +9273,12 @@ snapshots:
 
   '@comunica/config-query-sparql@2.7.0': {}
 
-  '@comunica/context-entries@2.10.0(encoding@0.1.14)':
+  '@comunica/context-entries@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/core': 2.10.0
       '@comunica/types': 2.10.0
       '@rdfjs/types': 1.1.2
-      jsonld-context-parser: 2.4.0(encoding@0.1.14)
+      jsonld-context-parser: 2.4.0(encoding@0.1.15)
       sparqlalgebrajs: 4.3.8
     transitivePeerDependencies:
       - encoding
@@ -9269,10 +9330,10 @@ snapshots:
     dependencies:
       '@comunica/core': 2.10.0
 
-  '@comunica/mediator-join-coefficients-fixed@2.10.1(encoding@0.1.14)':
+  '@comunica/mediator-join-coefficients-fixed@2.10.1(encoding@0.1.15)':
     dependencies:
-      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.14)
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-rdf-join': 2.10.1(encoding@0.1.15)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/mediatortype-join-coefficients': 2.10.0
       '@comunica/types': 2.10.0
@@ -9308,60 +9369,60 @@ snapshots:
     dependencies:
       '@comunica/types': 2.10.0
 
-  '@comunica/query-sparql@2.10.2(encoding@0.1.14)':
+  '@comunica/query-sparql@2.10.2(encoding@0.1.15)':
     dependencies:
-      '@comunica/actor-context-preprocess-source-to-destination': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-dereference-fallback': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-dereference-http': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-dereference-rdf-parse': 2.10.0(encoding@0.1.14)
+      '@comunica/actor-context-preprocess-source-to-destination': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-dereference-fallback': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-dereference-http': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-dereference-rdf-parse': 2.10.0(encoding@0.1.15)
       '@comunica/actor-hash-bindings-sha1': 2.10.0
-      '@comunica/actor-http-fetch': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-http-proxy': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-http-wayback': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-init-query': 2.10.2(encoding@0.1.14)
+      '@comunica/actor-http-fetch': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-http-proxy': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-http-wayback': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-init-query': 2.10.2(encoding@0.1.15)
       '@comunica/actor-optimize-query-operation-bgp-to-join': 2.10.0
       '@comunica/actor-optimize-query-operation-join-bgp': 2.10.0
       '@comunica/actor-optimize-query-operation-join-connected': 2.10.0
-      '@comunica/actor-query-operation-ask': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-bgp-join': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-construct': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-describe-subject': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-distinct-hash': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-extend': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-filter-sparqlee': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-from-quad': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-group': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-join': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-leftjoin': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-minus': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-nop': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-orderby-sparqlee': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-path-alt': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-path-inv': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-path-link': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-path-nps': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-path-one-or-more': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-path-seq': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-path-zero-or-more': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-path-zero-or-one': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-project': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-quadpattern': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-reduced-hash': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-service': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-slice': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-sparql-endpoint': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-query-operation-union': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-add-rewrite': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-clear': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-compositeupdate': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-copy-rewrite': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-create': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-deleteinsert': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-drop': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-load': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-query-operation-update-move-rewrite': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-operation-values': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-query-parse-graphql': 2.10.0(encoding@0.1.14)
+      '@comunica/actor-query-operation-ask': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-bgp-join': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-construct': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-describe-subject': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-distinct-hash': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-extend': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-filter-sparqlee': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-from-quad': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-group': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-join': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-leftjoin': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-minus': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-nop': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-orderby-sparqlee': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-path-alt': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-path-inv': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-path-link': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-path-nps': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-path-one-or-more': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-path-seq': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-path-zero-or-more': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-path-zero-or-one': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-project': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-quadpattern': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-reduced-hash': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-service': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-slice': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-sparql-endpoint': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-query-operation-union': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-add-rewrite': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-clear': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-compositeupdate': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-copy-rewrite': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-create': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-deleteinsert': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-drop': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-load': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-query-operation-update-move-rewrite': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-operation-values': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-query-parse-graphql': 2.10.0(encoding@0.1.15)
       '@comunica/actor-query-parse-sparql': 2.10.0
       '@comunica/actor-query-result-serialize-json': 2.10.0
       '@comunica/actor-query-result-serialize-rdf': 2.10.0
@@ -9372,20 +9433,20 @@ snapshots:
       '@comunica/actor-query-result-serialize-sparql-xml': 2.10.0
       '@comunica/actor-query-result-serialize-stats': 2.10.2
       '@comunica/actor-query-result-serialize-table': 2.10.0
-      '@comunica/actor-query-result-serialize-tree': 2.10.0(encoding@0.1.14)
+      '@comunica/actor-query-result-serialize-tree': 2.10.0(encoding@0.1.15)
       '@comunica/actor-rdf-join-entries-sort-cardinality': 2.10.0
-      '@comunica/actor-rdf-join-inner-hash': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-inner-multi-bind': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-inner-multi-empty': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-inner-multi-smallest': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-inner-nestedloop': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-inner-none': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-inner-single': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-inner-symmetrichash': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-minus-hash': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-minus-hash-undef': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-optional-bind': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-join-optional-nestedloop': 2.10.1(encoding@0.1.14)
+      '@comunica/actor-rdf-join-inner-hash': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-inner-multi-bind': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-inner-multi-empty': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-inner-multi-smallest': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-inner-nestedloop': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-inner-none': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-inner-single': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-inner-symmetrichash': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-minus-hash': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-minus-hash-undef': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-optional-bind': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-join-optional-nestedloop': 2.10.1(encoding@0.1.15)
       '@comunica/actor-rdf-join-selectivity-variable-counting': 2.10.0
       '@comunica/actor-rdf-metadata-accumulate-cancontainundefs': 2.10.0
       '@comunica/actor-rdf-metadata-accumulate-cardinality': 2.10.0
@@ -9404,61 +9465,61 @@ snapshots:
       '@comunica/actor-rdf-parse-html': 2.10.0
       '@comunica/actor-rdf-parse-html-microdata': 2.10.0
       '@comunica/actor-rdf-parse-html-rdfa': 2.10.0
-      '@comunica/actor-rdf-parse-html-script': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-rdf-parse-jsonld': 2.10.2(encoding@0.1.14)
+      '@comunica/actor-rdf-parse-html-script': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-rdf-parse-jsonld': 2.10.2(encoding@0.1.15)
       '@comunica/actor-rdf-parse-n3': 2.10.0
       '@comunica/actor-rdf-parse-rdfxml': 2.10.0
       '@comunica/actor-rdf-parse-shaclc': 2.10.0
       '@comunica/actor-rdf-parse-xml-rdfa': 2.10.0
       '@comunica/actor-rdf-resolve-hypermedia-links-next': 2.10.0
       '@comunica/actor-rdf-resolve-hypermedia-links-queue-fifo': 2.10.0
-      '@comunica/actor-rdf-resolve-hypermedia-none': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-rdf-resolve-hypermedia-qpf': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-rdf-resolve-hypermedia-sparql': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-rdf-resolve-quad-pattern-federated': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-resolve-quad-pattern-hypermedia': 2.10.1(encoding@0.1.14)
-      '@comunica/actor-rdf-resolve-quad-pattern-rdfjs-source': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-rdf-resolve-quad-pattern-string-source': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-rdf-serialize-jsonld': 2.10.0(encoding@0.1.14)
+      '@comunica/actor-rdf-resolve-hypermedia-none': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-rdf-resolve-hypermedia-qpf': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-rdf-resolve-hypermedia-sparql': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-rdf-resolve-quad-pattern-federated': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-resolve-quad-pattern-hypermedia': 2.10.1(encoding@0.1.15)
+      '@comunica/actor-rdf-resolve-quad-pattern-rdfjs-source': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-rdf-resolve-quad-pattern-string-source': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-rdf-serialize-jsonld': 2.10.0(encoding@0.1.15)
       '@comunica/actor-rdf-serialize-n3': 2.10.0
-      '@comunica/actor-rdf-serialize-shaclc': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-rdf-update-hypermedia-patch-sparql-update': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-rdf-update-hypermedia-put-ldp': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-rdf-update-hypermedia-sparql': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-rdf-update-quads-hypermedia': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-rdf-update-quads-rdfjs-store': 2.10.2(encoding@0.1.14)
+      '@comunica/actor-rdf-serialize-shaclc': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-rdf-update-hypermedia-patch-sparql-update': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-rdf-update-hypermedia-put-ldp': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-rdf-update-hypermedia-sparql': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-rdf-update-quads-hypermedia': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-rdf-update-quads-rdfjs-store': 2.10.2(encoding@0.1.15)
       '@comunica/bus-http-invalidate': 2.10.0
-      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.14)
+      '@comunica/bus-query-operation': 2.10.1(encoding@0.1.15)
       '@comunica/config-query-sparql': 2.7.0
       '@comunica/core': 2.10.0
       '@comunica/logger-void': 2.10.0
       '@comunica/mediator-all': 2.10.0
       '@comunica/mediator-combine-pipeline': 2.10.0
       '@comunica/mediator-combine-union': 2.10.0
-      '@comunica/mediator-join-coefficients-fixed': 2.10.1(encoding@0.1.14)
+      '@comunica/mediator-join-coefficients-fixed': 2.10.1(encoding@0.1.15)
       '@comunica/mediator-number': 2.10.0
       '@comunica/mediator-race': 2.10.0
-      '@comunica/runner': 2.10.0(encoding@0.1.14)
-      '@comunica/runner-cli': 2.10.0(encoding@0.1.14)
+      '@comunica/runner': 2.10.0(encoding@0.1.15)
+      '@comunica/runner-cli': 2.10.0(encoding@0.1.15)
       '@comunica/types': 2.10.0
       process: 0.11.10
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/runner-cli@2.10.0(encoding@0.1.14)':
+  '@comunica/runner-cli@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/core': 2.10.0
-      '@comunica/runner': 2.10.0(encoding@0.1.14)
+      '@comunica/runner': 2.10.0(encoding@0.1.15)
       '@comunica/types': 2.10.0
       process: 0.11.10
     transitivePeerDependencies:
       - encoding
 
-  '@comunica/runner@2.10.0(encoding@0.1.14)':
+  '@comunica/runner@2.10.0(encoding@0.1.15)':
     dependencies:
       '@comunica/bus-init': 2.10.0
       '@comunica/core': 2.10.0
-      componentsjs: 5.5.1(encoding@0.1.14)
+      componentsjs: 5.5.1(encoding@0.1.15)
       process: 0.11.10
     transitivePeerDependencies:
       - encoding
@@ -9906,9 +9967,9 @@ snapshots:
 
   '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
-  '@jeswr/prefixcc@1.2.1(encoding@0.1.14)':
+  '@jeswr/prefixcc@1.2.1(encoding@0.1.15)':
     dependencies:
-      cross-fetch: 3.2.0(encoding@0.1.14)
+      cross-fetch: 3.2.0(encoding@0.1.15)
     optionalDependencies:
       fsevents: 2.3.3
     transitivePeerDependencies:
@@ -9967,7 +10028,7 @@ snapshots:
 
   '@kwsites/promise-deferred@1.1.1': {}
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1)':
+  '@mdx-js/react@3.2.0(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.4
@@ -10012,7 +10073,7 @@ snapshots:
       rdf-canonize: 5.0.0
     optionalDependencies:
       '@noeldemartin/testing': 0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
     transitivePeerDependencies:
       - vue
 
@@ -10020,7 +10081,7 @@ snapshots:
     dependencies:
       '@noeldemartin/faker': 7.6.0
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
     transitivePeerDependencies:
       - vue
 
@@ -10030,9 +10091,9 @@ snapshots:
     optionalDependencies:
       vue: 3.5.48(typescript@6.0.3)
 
-  '@noeldemartin/vite-plus-config@0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))':
+  '@noeldemartin/vite-plus-config@0.0.0-next.a63f291ececfa309f6162e2d737528daeb2941b2(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))':
     dependencies:
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
 
   '@noeldemartin/vue-modals@0.1.1-next.202b16d6f8d11653ad51f600c12b7a1fbcc1465f(vue@3.5.48(typescript@6.0.3))':
     dependencies:
@@ -10465,23 +10526,23 @@ snapshots:
 
   '@solid/access-control-policy@0.1.3': {}
 
-  '@solid/access-token-verifier@2.1.2(encoding@0.1.14)':
+  '@solid/access-token-verifier@2.1.2(encoding@0.1.15)':
     dependencies:
       jose: 5.10.0
       lru-cache: 6.0.0
       n3: 1.26.0
-      node-fetch: 2.7.0(encoding@0.1.14)
+      node-fetch: 2.7.0(encoding@0.1.15)
       ts-guards: 0.5.1
     transitivePeerDependencies:
       - encoding
 
-  '@solid/community-server@7.1.6(encoding@0.1.14)(supports-color@11.0.0)':
+  '@solid/community-server@7.1.6(encoding@0.1.15)(supports-color@11.0.0)':
     dependencies:
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
-      '@comunica/query-sparql': 2.10.2(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
+      '@comunica/query-sparql': 2.10.2(encoding@0.1.15)
       '@rdfjs/types': 1.1.2
       '@solid/access-control-policy': 0.1.3
-      '@solid/access-token-verifier': 2.1.2(encoding@0.1.14)
+      '@solid/access-token-verifier': 2.1.2(encoding@0.1.15)
       '@types/async-lock': 1.4.2
       '@types/bcryptjs': 2.4.6
       '@types/cookie': 0.5.4
@@ -10507,20 +10568,20 @@ snapshots:
       arrayify-stream: 2.0.1
       async-lock: 1.6.0
       bcryptjs: 2.4.3
-      componentsjs: 5.5.1(encoding@0.1.14)
+      componentsjs: 5.5.1(encoding@0.1.15)
       cookie: 0.7.2
       cors: 2.8.6
-      cross-fetch: 4.1.0(encoding@0.1.14)
+      cross-fetch: 4.1.0(encoding@0.1.15)
       ejs: 3.1.10
       end-of-stream: 1.4.5
       escape-string-regexp: 4.0.0
-      fetch-sparql-endpoint: 4.2.1(encoding@0.1.14)
+      fetch-sparql-endpoint: 4.2.1(encoding@0.1.15)
       fs-extra: 11.4.1
       handlebars: 4.7.10
       ioredis: 5.11.1(supports-color@11.0.0)
       iso8601-duration: 2.2.0
       jose: 4.15.9
-      jsonld-context-parser: 2.4.0(encoding@0.1.14)
+      jsonld-context-parser: 2.4.0(encoding@0.1.15)
       lodash.orderby: 4.18.0
       marked: 9.1.6
       mime-types: 2.1.35
@@ -10530,9 +10591,9 @@ snapshots:
       proper-lockfile: 4.1.2
       pump: 3.0.4
       punycode: 2.3.1
-      rdf-dereference: 2.2.0(encoding@0.1.14)
-      rdf-parse: 2.3.3(encoding@0.1.14)
-      rdf-serialize: 2.2.3(encoding@0.1.14)
+      rdf-dereference: 2.2.0(encoding@0.1.15)
+      rdf-parse: 2.3.3(encoding@0.1.15)
+      rdf-serialize: 2.2.3(encoding@0.1.15)
       rdf-string: 1.6.3
       rdf-terms: 1.11.0
       rdf-validate-shacl: 0.4.5(supports-color@11.0.0)
@@ -10558,13 +10619,13 @@ snapshots:
       base64url: 3.0.1
       text-encoding: 0.6.4
 
-  '@solid/oidc-rp@0.8.0(encoding@0.1.14)':
+  '@solid/oidc-rp@0.8.0(encoding@0.1.15)':
     dependencies:
       '@solid/jose': 0.1.8
       '@trust/json-document': 0.1.4
       '@trust/webcrypto': 0.9.2
       base64url: 3.0.1
-      node-fetch: 2.7.0(encoding@0.1.14)
+      node-fetch: 2.7.0(encoding@0.1.15)
       standard-http-error: 2.0.1
       text-encoding: 0.6.4
       whatwg-url: 6.5.0
@@ -10573,14 +10634,20 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-docs@10.6.11(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))':
+  '@storybook/addon-a11y@10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))':
     dependencies:
-      '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
+      '@storybook/global': 5.0.0
+      axe-core: 4.14.1
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+
+  '@storybook/addon-docs@10.6.11(@types/react@19.3.4)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))':
+    dependencies:
+      '@mdx-js/react': 3.2.0(@types/react@19.3.4)(react@19.3.1)
       '@storybook/icons': 2.2.0(react@19.3.1)
-      '@storybook/react-dom-shim': 10.6.11(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))
+      '@storybook/react-dom-shim': 10.6.11(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       ts-dedent: 2.3.0
       unplugin: 2.3.11
     optionalDependencies:
@@ -10588,9 +10655,21 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react-dom'
 
-  '@storybook/builder-vite@10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))':
+  '@storybook/addon-vitest@10.6.11(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(vitest@5.1.2)':
     dependencies:
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      '@storybook/global': 5.0.0
+      '@storybook/icons': 2.2.0(react@19.3.1)
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+    optionalDependencies:
+      '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)
+      '@vitest/browser-playwright': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(playwright@1.66.1)(vitest@5.1.2)
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+    transitivePeerDependencies:
+      - react
+
+  '@storybook/builder-vite@10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))':
+    dependencies:
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       ts-dedent: 2.3.0
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)'
 
@@ -10600,32 +10679,32 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/react-dom-shim@10.6.11(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))':
+  '@storybook/react-dom-shim@10.6.11(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@storybook/vue3-vite@10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))':
+  '@storybook/vue3-vite@10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@storybook/builder-vite': 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))
-      '@storybook/vue3': 10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
+      '@storybook/builder-vite': 10.6.11(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))
+      '@storybook/vue3': 10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       magic-string: 1.5.4
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)'
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
       - vue
 
-  '@storybook/vue3@10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))':
+  '@storybook/vue3@10.6.11(storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)))(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@storybook/global': 5.0.0
       '@vue/compiler-dom': 3.5.48
       '@vue/language-core': 3.4.5
-      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      storybook: 10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       type-fest: 5.10.0
       vue: 3.5.48(typescript@6.0.3)
       vue-component-meta: 3.4.5(typescript@6.0.3)
@@ -10718,11 +10797,11 @@ snapshots:
       tailwindcss: 4.3.5
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)'
 
-  '@tanstack/virtual-core@3.22.3': {}
+  '@tanstack/virtual-core@3.22.5': {}
 
-  '@tanstack/vue-virtual@3.14.5(vue@3.5.48(typescript@6.0.3))':
+  '@tanstack/vue-virtual@3.14.7(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@tanstack/virtual-core': 3.22.3
+      '@tanstack/virtual-core': 3.22.5
       vue: 3.5.48(typescript@6.0.3)
 
   '@testing-library/dom@10.4.2':
@@ -11094,12 +11173,25 @@ snapshots:
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)'
       vue: 3.5.48(typescript@6.0.3)
 
+  '@vitest/browser-playwright@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(playwright@1.66.1)(vitest@5.1.2)':
+    dependencies:
+      '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)
+      '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      playwright: 1.66.1
+      tinyrainbow: 3.2.1
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+    transitivePeerDependencies:
+      - bufferutil
+      - msw
+      - utf-8-validate
+      - vite
+
   '@vitest/browser-preview@5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.15(@testing-library/dom@10.4.2)
       '@vitest/browser': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
     transitivePeerDependencies:
       - bufferutil
       - msw
@@ -11116,7 +11208,7 @@ snapshots:
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
@@ -11170,7 +11262,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
 
   '@vitest/utils@3.2.4':
     dependencies:
@@ -11527,6 +11619,8 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
+  axe-core@4.14.1: {}
+
   axios@1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@11.0.0))
@@ -11600,8 +11694,8 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.516
-      node-releases: 2.0.71
+      electron-to-chromium: 1.5.517
+      node-releases: 2.0.72
       update-browserslist-db: 1.4.1(browserslist@4.30.0)
 
   buffer-from@1.1.2: {}
@@ -11759,17 +11853,17 @@ snapshots:
 
   common-tags@1.8.2: {}
 
-  componentsjs@5.5.1(encoding@0.1.14):
+  componentsjs@5.5.1(encoding@0.1.15):
     dependencies:
       '@rdfjs/types': 1.1.2
       '@types/minimist': 1.2.5
       '@types/node': 18.19.130
       '@types/semver': 7.8.0
-      jsonld-context-parser: 2.4.0(encoding@0.1.14)
+      jsonld-context-parser: 2.4.0(encoding@0.1.15)
       minimist: 1.2.8
       rdf-data-factory: 1.1.3
-      rdf-object: 1.14.0(encoding@0.1.14)
-      rdf-parse: 2.3.3(encoding@0.1.14)
+      rdf-object: 1.14.0(encoding@0.1.15)
+      rdf-parse: 2.3.3(encoding@0.1.15)
       rdf-quad: 1.5.0
       rdf-string: 1.6.3
       rdf-terms: 1.11.0
@@ -11820,15 +11914,15 @@ snapshots:
       object-assign: 4.1.1
       vary: 1.1.2
 
-  cross-fetch@3.2.0(encoding@0.1.14):
+  cross-fetch@3.2.0(encoding@0.1.15):
     dependencies:
-      node-fetch: 2.7.0(encoding@0.1.14)
+      node-fetch: 2.7.0(encoding@0.1.15)
     transitivePeerDependencies:
       - encoding
 
-  cross-fetch@4.1.0(encoding@0.1.14):
+  cross-fetch@4.1.0(encoding@0.1.15):
     dependencies:
-      node-fetch: 2.7.0(encoding@0.1.14)
+      node-fetch: 2.7.0(encoding@0.1.15)
     transitivePeerDependencies:
       - encoding
 
@@ -11943,7 +12037,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
 
-  dompurify@3.5.2:
+  dompurify@3.5.3:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -11965,7 +12059,7 @@ snapshots:
     dependencies:
       jake: 10.9.4
 
-  electron-to-chromium@1.5.516: {}
+  electron-to-chromium@1.5.517: {}
 
   elliptic@6.6.1:
     dependencies:
@@ -11985,9 +12079,9 @@ snapshots:
 
   encodeurl@1.0.4: {}
 
-  encoding@0.1.14:
+  encoding@0.1.15:
     dependencies:
-      iconv-lite: 0.7.3
+      iconv-lite: 0.7.4
 
   end-of-stream@1.4.5:
     dependencies:
@@ -12277,14 +12371,14 @@ snapshots:
       node-domexception: 1.0.0
       web-streams-polyfill: 3.3.3
 
-  fetch-sparql-endpoint@4.2.1(encoding@0.1.14):
+  fetch-sparql-endpoint@4.2.1(encoding@0.1.15):
     dependencies:
       '@rdfjs/types': 1.1.2
       '@smessie/readable-web-to-node-stream': 3.0.3
       '@types/readable-stream': 2.3.15
       '@types/sparqljs': 3.1.12
       abort-controller: 3.0.0
-      cross-fetch: 3.2.0(encoding@0.1.14)
+      cross-fetch: 3.2.0(encoding@0.1.15)
       is-stream: 2.0.1
       minimist: 1.2.8
       n3: 1.26.0
@@ -12465,11 +12559,11 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  graphql-to-sparql@3.0.1(encoding@0.1.14):
+  graphql-to-sparql@3.0.1(encoding@0.1.15):
     dependencies:
       '@rdfjs/types': 1.1.2
       graphql: 15.12.0
-      jsonld-context-parser: 2.4.0(encoding@0.1.14)
+      jsonld-context-parser: 2.4.0(encoding@0.1.15)
       minimist: 1.2.8
       rdf-data-factory: 1.1.3
       sparqlalgebrajs: 4.3.8
@@ -12584,10 +12678,6 @@ snapshots:
       - supports-color
 
   human-signals@2.1.0: {}
-
-  iconv-lite@0.7.3:
-    dependencies:
-      safer-buffer: 2.1.2
 
   iconv-lite@0.7.4:
     dependencies:
@@ -12848,17 +12938,17 @@ snapshots:
     optionalDependencies:
       graceful-fs: 4.2.12
 
-  jsonld-context-parser@2.4.0(encoding@0.1.14):
+  jsonld-context-parser@2.4.0(encoding@0.1.15):
     dependencies:
       '@types/http-link-header': 1.0.7
       '@types/node': 18.19.130
-      cross-fetch: 3.2.0(encoding@0.1.14)
+      cross-fetch: 3.2.0(encoding@0.1.15)
       http-link-header: 1.1.4
       relative-to-absolute-iri: 1.0.9
     transitivePeerDependencies:
       - encoding
 
-  jsonld-streaming-parser@3.4.0(encoding@0.1.14):
+  jsonld-streaming-parser@3.4.0(encoding@0.1.15):
     dependencies:
       '@bergos/jsonparse': 1.4.2
       '@rdfjs/types': 1.1.2
@@ -12867,18 +12957,18 @@ snapshots:
       buffer: 6.0.3
       canonicalize: 1.0.8
       http-link-header: 1.1.4
-      jsonld-context-parser: 2.4.0(encoding@0.1.14)
+      jsonld-context-parser: 2.4.0(encoding@0.1.15)
       rdf-data-factory: 1.1.3
       readable-stream: 4.8.0
     transitivePeerDependencies:
       - encoding
 
-  jsonld-streaming-serializer@2.1.0(encoding@0.1.14):
+  jsonld-streaming-serializer@2.1.0(encoding@0.1.15):
     dependencies:
       '@rdfjs/types': 1.1.2
       '@types/readable-stream': 2.3.15
       buffer: 6.0.3
-      jsonld-context-parser: 2.4.0(encoding@0.1.14)
+      jsonld-context-parser: 2.4.0(encoding@0.1.15)
       readable-stream: 4.8.0
     transitivePeerDependencies:
       - encoding
@@ -13181,14 +13271,14 @@ snapshots:
 
   node-fetch@1.7.3:
     dependencies:
-      encoding: 0.1.14
+      encoding: 0.1.15
       is-stream: 1.1.0
 
-  node-fetch@2.7.0(encoding@0.1.14):
+  node-fetch@2.7.0(encoding@0.1.15):
     dependencies:
       whatwg-url: 5.0.0
     optionalDependencies:
-      encoding: 0.1.14
+      encoding: 0.1.15
 
   node-fetch@3.3.2:
     dependencies:
@@ -13196,7 +13286,7 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
-  node-releases@2.0.71: {}
+  node-releases@2.0.72: {}
 
   node-rsa@0.4.2:
     dependencies:
@@ -13345,7 +13435,7 @@ snapshots:
       '@oxc-resolver/binding-win32-arm64-msvc': 11.21.2
       '@oxc-resolver/binding-win32-x64-msvc': 11.21.2
 
-  oxfmt@0.83.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)):
+  oxfmt@0.83.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -13368,9 +13458,9 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.83.0
       '@oxfmt/binding-win32-ia32-msvc': 0.83.0
       '@oxfmt/binding-win32-x64-msvc': 0.83.0
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
 
-  oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)):
+  oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.98.0
       '@oxlint/binding-android-arm64': 1.98.0
@@ -13391,7 +13481,7 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.98.0
       '@oxlint/binding-win32-ia32-msvc': 1.98.0
       '@oxlint/binding-win32-x64-msvc': 1.98.0
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
 
   p-cancelable@3.0.0: {}
 
@@ -13627,31 +13717,31 @@ snapshots:
     dependencies:
       '@rdfjs/types': 2.0.1
 
-  rdf-dereference@2.2.0(encoding@0.1.14):
+  rdf-dereference@2.2.0(encoding@0.1.15):
     dependencies:
-      '@comunica/actor-dereference-fallback': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-dereference-file': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-dereference-http': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-dereference-rdf-parse': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-http-fetch': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-http-proxy': 2.10.2(encoding@0.1.14)
+      '@comunica/actor-dereference-fallback': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-dereference-file': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-dereference-http': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-dereference-rdf-parse': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-http-fetch': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-http-proxy': 2.10.2(encoding@0.1.15)
       '@comunica/actor-rdf-parse-html': 2.10.0
       '@comunica/actor-rdf-parse-html-microdata': 2.10.0
       '@comunica/actor-rdf-parse-html-rdfa': 2.10.0
-      '@comunica/actor-rdf-parse-html-script': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-rdf-parse-jsonld': 2.10.2(encoding@0.1.14)
+      '@comunica/actor-rdf-parse-html-script': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-rdf-parse-jsonld': 2.10.2(encoding@0.1.15)
       '@comunica/actor-rdf-parse-n3': 2.10.0
       '@comunica/actor-rdf-parse-rdfxml': 2.10.0
       '@comunica/actor-rdf-parse-shaclc': 2.10.0
       '@comunica/actor-rdf-parse-xml-rdfa': 2.10.0
-      '@comunica/bus-dereference': 2.10.0(encoding@0.1.14)
-      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.14)
+      '@comunica/bus-dereference': 2.10.0(encoding@0.1.15)
+      '@comunica/bus-dereference-rdf': 2.10.0(encoding@0.1.15)
       '@comunica/bus-http': 2.10.2
       '@comunica/bus-init': 2.10.0
       '@comunica/bus-rdf-parse': 2.10.0
       '@comunica/bus-rdf-parse-html': 2.10.0
       '@comunica/config-query-sparql': 2.7.0
-      '@comunica/context-entries': 2.10.0(encoding@0.1.14)
+      '@comunica/context-entries': 2.10.0(encoding@0.1.15)
       '@comunica/core': 2.10.0
       '@comunica/mediator-combine-pipeline': 2.10.0
       '@comunica/mediator-combine-union': 2.10.0
@@ -13676,25 +13766,25 @@ snapshots:
       '@rdfjs/types': 1.1.2
       rdf-data-factory: 1.1.3
 
-  rdf-object@1.14.0(encoding@0.1.14):
+  rdf-object@1.14.0(encoding@0.1.15):
     dependencies:
       '@rdfjs/types': 1.1.2
-      jsonld-context-parser: 2.4.0(encoding@0.1.14)
+      jsonld-context-parser: 2.4.0(encoding@0.1.15)
       rdf-data-factory: 1.1.3
       rdf-string: 1.6.3
       streamify-array: 1.0.1
     transitivePeerDependencies:
       - encoding
 
-  rdf-parse@2.3.3(encoding@0.1.14):
+  rdf-parse@2.3.3(encoding@0.1.15):
     dependencies:
-      '@comunica/actor-http-fetch': 2.10.2(encoding@0.1.14)
-      '@comunica/actor-http-proxy': 2.10.2(encoding@0.1.14)
+      '@comunica/actor-http-fetch': 2.10.2(encoding@0.1.15)
+      '@comunica/actor-http-proxy': 2.10.2(encoding@0.1.15)
       '@comunica/actor-rdf-parse-html': 2.10.0
       '@comunica/actor-rdf-parse-html-microdata': 2.10.0
       '@comunica/actor-rdf-parse-html-rdfa': 2.10.0
-      '@comunica/actor-rdf-parse-html-script': 2.10.0(encoding@0.1.14)
-      '@comunica/actor-rdf-parse-jsonld': 2.10.2(encoding@0.1.14)
+      '@comunica/actor-rdf-parse-html-script': 2.10.0(encoding@0.1.15)
+      '@comunica/actor-rdf-parse-jsonld': 2.10.2(encoding@0.1.15)
       '@comunica/actor-rdf-parse-n3': 2.10.0
       '@comunica/actor-rdf-parse-rdfxml': 2.10.0
       '@comunica/actor-rdf-parse-shaclc': 2.10.0
@@ -13721,11 +13811,11 @@ snapshots:
       rdf-literal: 1.3.2
       rdf-string: 1.6.3
 
-  rdf-serialize@2.2.3(encoding@0.1.14):
+  rdf-serialize@2.2.3(encoding@0.1.15):
     dependencies:
-      '@comunica/actor-rdf-serialize-jsonld': 2.10.0(encoding@0.1.14)
+      '@comunica/actor-rdf-serialize-jsonld': 2.10.0(encoding@0.1.15)
       '@comunica/actor-rdf-serialize-n3': 2.10.0
-      '@comunica/actor-rdf-serialize-shaclc': 2.10.0(encoding@0.1.14)
+      '@comunica/actor-rdf-serialize-shaclc': 2.10.0(encoding@0.1.15)
       '@comunica/bus-init': 2.10.0
       '@comunica/bus-rdf-serialize': 2.10.0
       '@comunica/config-query-sparql': 2.7.0
@@ -13907,12 +13997,12 @@ snapshots:
     dependencies:
       jsesc: 3.1.0
 
-  reka-ui@2.13.1(vue@3.5.48(typescript@6.0.3)):
+  reka-ui@2.13.2(vue@3.5.48(typescript@6.0.3)):
     dependencies:
       '@floating-ui/vue': 2.0.2(vue@3.5.48(typescript@6.0.3))
       '@internationalized/date': 3.12.4
       '@internationalized/number': 3.6.10
-      '@tanstack/vue-virtual': 3.14.5(vue@3.5.48(typescript@6.0.3))
+      '@tanstack/vue-virtual': 3.14.7(vue@3.5.48(typescript@6.0.3))
       '@vueuse/core': 14.4.0(vue@3.5.48(typescript@6.0.3))
       '@vueuse/shared': 14.4.0(vue@3.5.48(typescript@6.0.3))
       aria-hidden: 1.2.6
@@ -14051,9 +14141,9 @@ snapshots:
       '@rdfjs/types': 2.0.1
       n3: 1.26.0
 
-  shaclc-write@1.6.3(encoding@0.1.14):
+  shaclc-write@1.6.3(encoding@0.1.15):
     dependencies:
-      '@jeswr/prefixcc': 1.2.1(encoding@0.1.14)
+      '@jeswr/prefixcc': 1.2.1(encoding@0.1.15)
       n3: 2.13.12
       rdf-string-ttl: 2.0.1
     transitivePeerDependencies:
@@ -14150,17 +14240,17 @@ snapshots:
 
   smob@1.6.2: {}
 
-  solid-auth-client@2.4.1(encoding@0.1.14):
+  solid-auth-client@2.4.1(encoding@0.1.15):
     dependencies:
       '@babel/runtime': 7.29.20
-      '@solid/oidc-rp': 0.8.0(encoding@0.1.14)
+      '@solid/oidc-rp': 0.8.0(encoding@0.1.15)
       auth-header: 1.0.0
       commander: 2.20.3
       isomorphic-fetch: 2.2.1
     transitivePeerDependencies:
       - encoding
 
-  soukai-bis@0.0.0-next.f1a0c17e69f2b2bc513b53d104ae1b9c982c3928(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7):
+  soukai-bis@0.0.0-next.0db9850d32bb809e9e4f63d94297606e5e586372(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(fake-indexeddb@6.2.9)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))(zod@4.6.7):
     dependencies:
       '@noeldemartin/solid-utils': 0.6.1-next.f577b698a009ab40bce67ec2384ee26fa5bec55d(@noeldemartin/testing@0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3)))(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       '@noeldemartin/utils': 0.8.0-next.7dcedabb4d4bc715ce9cc4603d6b5aeb929be916(vue@3.5.48(typescript@6.0.3))
@@ -14170,7 +14260,7 @@ snapshots:
     optionalDependencies:
       '@noeldemartin/testing': 0.0.0-next.c6c2d92cd45ae9e2e721dcd499d5c5d9c460a748(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       fake-indexeddb: 6.2.9
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
     transitivePeerDependencies:
       - vue
 
@@ -14236,7 +14326,7 @@ snapshots:
     dependencies:
       standard-error: 1.1.0
 
-  start-server-and-test@3.0.13(supports-color@11.0.0):
+  start-server-and-test@3.0.14(supports-color@11.0.0):
     dependencies:
       arg: 5.0.2
       check-more-types: 2.24.0
@@ -14259,7 +14349,7 @@ snapshots:
       es-errors: 1.3.0
       internal-slot: 1.1.0
 
-  storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)):
+  storybook@10.6.11(@types/react@19.3.4)(react@19.3.1)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
@@ -14280,7 +14370,7 @@ snapshots:
       ws: 8.23.4
     optionalDependencies:
       '@types/react': 19.3.4
-      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
+      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
     transitivePeerDependencies:
       - bufferutil
       - react
@@ -14665,7 +14755,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1):
+  vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1):
     dependencies:
       '@oxc-project/runtime': 0.163.0
       '@oxc-project/types': 0.163.0
@@ -14677,12 +14767,13 @@ snapshots:
       '@vitest/snapshot': 5.1.2
       '@vitest/spy': 5.1.2
       '@vitest/utils': 5.1.2
-      oxfmt: 0.83.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
-      oxlint: 1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      oxfmt: 0.83.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      oxlint: 1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
       tsrs: 7.1.0-rc.5
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)'
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
     optionalDependencies:
+      '@vitest/browser-playwright': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(playwright@1.66.1)(vitest@5.1.2)
       '@voidzero-dev/vite-plus-darwin-arm64': 1.11.1
       '@voidzero-dev/vite-plus-darwin-x64': 1.11.1
       '@voidzero-dev/vite-plus-linux-arm64-gnu': 1.11.1
@@ -14728,7 +14819,7 @@ snapshots:
       - vue-tsc
       - yaml
 
-  vitest@5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))
@@ -14746,6 +14837,7 @@ snapshots:
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.12
+      '@vitest/browser-playwright': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(playwright@1.66.1)(vitest@5.1.2)
       '@vitest/browser-preview': 5.1.2(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(@vue/language-core@3.4.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1))(vitest@5.1.2)
       '@vitest/ui': 5.1.2(vitest@5.1.2)
     transitivePeerDependencies:

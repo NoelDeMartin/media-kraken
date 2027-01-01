@@ -100,6 +100,7 @@ export const Primary: Story = {};
 
 export const Loading: Story = {
     args: { state: 'loading' },
+    parameters: { loading: true },
 };
 
 export const Empty: Story = {

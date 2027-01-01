@@ -3,7 +3,7 @@
         <p class="text-primary-text text-lg font-semibold">
             {{ title }}
         </p>
-        <p v-if="$slots.default" class="mt-1 max-w-md text-balance text-gray-600 dark:text-gray-400">
+        <p v-if="$slots.default" class="text-muted-text mt-1 max-w-md text-balance">
             <slot />
         </p>
         <div v-if="$slots.actions" class="mt-6 flex max-w-full flex-wrap justify-center gap-3">

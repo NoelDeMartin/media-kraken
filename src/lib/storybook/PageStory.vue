@@ -4,7 +4,7 @@
         <RouterView />
     </template>
     <div v-else class="flex flex-1 items-center justify-center py-16">
-        <i-svg-spinners-3-dots-scale-middle class="text-primary-500 h-8 w-full" />
+        <LoadingIndicator />
     </div>
 </template>
 
