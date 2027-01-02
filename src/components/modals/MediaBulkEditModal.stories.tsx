@@ -2,7 +2,7 @@ import { ModalStory, modalStoryParameters, waitUntilStorySettled } from '@aeroge
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { screen, userEvent } from 'storybook/test';
 
-import { sampleMovie, sampleShow } from '@/lib/storybook/collection';
+import { sampleMovie, sampleShow, waitUntilSampleCollectionSeeded } from '@/lib/storybook/collection';
 import { useSampleCollection } from '@/lib/storybook/composables/useSampleCollection';
 
 import MediaBulkEditModal from './MediaBulkEditModal.vue';
@@ -51,6 +51,7 @@ export const MoviesResetWatchHistory: Story = {
         titles: ['The Substance', 'The Tale of The Princess Kaguya', 'All That Jazz'],
     },
     play: async () => {
+        await waitUntilSampleCollectionSeeded();
         await waitUntilStorySettled();
         await userEvent.click(screen.getByRole('combobox'));
         await userEvent.click(await screen.findByRole('option', { name: 'Pending' }));

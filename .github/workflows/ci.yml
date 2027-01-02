@@ -35,7 +35,7 @@ jobs:
               with:
                   node-version-file: '.node-version'
                   cache: true
-            - run: vp exec playwright install --with-deps chromium
+            - run: vp exec playwright install --only-shell chromium
             - run: vp run test:storybook
     e2e:
         runs-on: ubuntu-latest
@@ -50,7 +50,7 @@ jobs:
               with:
                   node-version-file: '.node-version'
                   cache: true
-            - run: vpx playwright install --with-deps ${{ matrix.browser }}
+            - run: vpx playwright install --with-deps --only-shell ${{ matrix.browser }}
             - run: vp run e2e:test:${{ matrix.browser }}
             - name: Upload Playwright artifacts
               uses: actions/upload-artifact@v7

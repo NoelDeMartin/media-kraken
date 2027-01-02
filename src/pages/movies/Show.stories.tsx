@@ -2,7 +2,7 @@ import { waitUntilStorySettled } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { screen, userEvent } from 'storybook/test';
 
-import { sampleMovie, type SampleCollection } from '@/lib/storybook/collection';
+import { sampleMovie, type SampleCollection, waitUntilSampleCollectionSeeded } from '@/lib/storybook/collection';
 import PageStory from '@/lib/storybook/PageStory.vue';
 import Movie from '@/models/Movie';
 
@@ -22,6 +22,7 @@ function movieRoute(title: string) {
 }
 
 async function openActionsMenu(): Promise<void> {
+    await waitUntilSampleCollectionSeeded();
     await waitUntilStorySettled();
     await userEvent.click(screen.getByRole('button', { name: 'Open actions menu' }));
 }

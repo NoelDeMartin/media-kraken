@@ -1,5 +1,5 @@
 import { trackStoryLoading } from '@aerogel/storybook';
-import { arraySorted, DAY_MILLISECONDS, required } from '@noeldemartin/utils';
+import { arraySorted, DAY_MILLISECONDS, required, toError } from '@noeldemartin/utils';
 import type { ModelWithUrl } from 'soukai-bis';
 
 import movieFixtures from '@/lib/fixtures/tmdb/movies.json';
@@ -12,30 +12,6 @@ import type { ShowWatchingStatus } from '@/models/ShowWatching';
 import type { MovieWatchingStatus } from '@/models/WatchAction';
 import Catalog from '@/services/Catalog';
 import type { TMDBMovie, TMDBShow } from '@/services/TMDB';
-
-export interface SampleCollection {
-    movies: ModelWithUrl<Movie>[];
-    shows: ModelWithUrl<Show>[];
-    lists: ModelWithUrl<List>[];
-}
-
-export const EMPTY_COLLECTION: SampleCollection = { movies: [], shows: [], lists: [] };
-
-interface SampleMovie {
-    status?: Exclude<MovieWatchingStatus, 'pending'>;
-    date?: string;
-    rewatches?: string[];
-    rating?: number;
-    notes?: string;
-}
-
-interface SampleShow {
-    status: ShowWatchingStatus;
-    watchedEpisodes?: number;
-    upcomingEpisode?: boolean;
-    rating?: number;
-    notes?: string;
-}
 
 const MOVIES: Record<string, SampleMovie> = {
     'The Substance': {
@@ -99,6 +75,24 @@ const LISTS: { name: string; description?: string; media: string[] }[] = [
     { name: 'Halloween marathon', media: ['Alien', 'The Shining', 'Onibaba', 'The Substance'] },
     { name: 'Movie night with friends', media: [] },
 ];
+
+let pendingSeed: Promise<SampleCollection> | null = null;
+
+interface SampleMovie {
+    status?: Exclude<MovieWatchingStatus, 'pending'>;
+    date?: string;
+    rewatches?: string[];
+    rating?: number;
+    notes?: string;
+}
+
+interface SampleShow {
+    status: ShowWatchingStatus;
+    watchedEpisodes?: number;
+    upcomingEpisode?: boolean;
+    rating?: number;
+    notes?: string;
+}
 
 function fixture<T extends { title?: string; name?: string }>(fixtures: T[], name: string): T {
     return required(fixtures.find((media) => (media.title ?? media.name) === name));
@@ -169,6 +163,14 @@ async function createSampleCollection(): Promise<SampleCollection> {
     return { movies, shows, lists };
 }
 
+export const EMPTY_COLLECTION: SampleCollection = { movies: [], shows: [], lists: [] };
+
+export interface SampleCollection {
+    movies: ModelWithUrl<Movie>[];
+    shows: ModelWithUrl<Show>[];
+    lists: ModelWithUrl<List>[];
+}
+
 export function sampleMovie(collection: SampleCollection, title: string): ModelWithUrl<Movie> {
     return required(collection.movies.find((movie) => movie.title === title));
 }
@@ -191,5 +193,17 @@ export async function sampleStatsSnapshot(collection: SampleCollection): Promise
 }
 
 export function seedSampleCollection(): Promise<SampleCollection> {
-    return trackStoryLoading(createSampleCollection());
+    pendingSeed = trackStoryLoading(createSampleCollection()).catch((error) => {
+        throw new Error(`Sample collection could not be seeded: ${toError(error).message}`, { cause: error });
+    });
+
+    return pendingSeed;
+}
+
+export function resetSampleCollection(): void {
+    pendingSeed = null;
+}
+
+export async function waitUntilSampleCollectionSeeded(): Promise<void> {
+    await pendingSeed;
 }

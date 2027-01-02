@@ -6,6 +6,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { SyncStatuses } from 'soukai-bis';
 import { screen, userEvent } from 'storybook/test';
 
+import { waitUntilSampleCollectionSeeded } from '@/lib/storybook/collection';
 import { fakeEpisodesSync, fakeEpisodesSyncToast } from '@/lib/storybook/episodesSync';
 import PageStory from '@/lib/storybook/PageStory.vue';
 import Movie from '@/models/Movie';
@@ -47,6 +48,7 @@ export const SynchronizingNewEpisodesSignedIn: Story = {
         };
     },
     async play() {
+        await waitUntilSampleCollectionSeeded();
         await screen.findByRole('button', { name: 'Open account' }, { timeout: 15000 });
         await waitUntilStorySettled();
         await userEvent.click(screen.getByRole('button', { name: 'Open account' }));

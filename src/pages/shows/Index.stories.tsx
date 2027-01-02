@@ -2,6 +2,7 @@ import { waitUntilStorySettled } from '@aerogel/storybook';
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { screen, userEvent } from 'storybook/test';
 
+import { waitUntilSampleCollectionSeeded } from '@/lib/storybook/collection';
 import { fakeEpisodesSyncToast } from '@/lib/storybook/episodesSync';
 import PageStory from '@/lib/storybook/PageStory.vue';
 
@@ -39,6 +40,7 @@ export const EmptyCollection: Story = {
 export const ActionsMenu: Story = {
     ...Grid,
     async play() {
+        await waitUntilSampleCollectionSeeded();
         await screen.findByRole('button', { name: 'Open actions menu' }, { timeout: 15000 });
         await waitUntilStorySettled();
         await userEvent.click(screen.getByRole('button', { name: 'Open actions menu' }));
