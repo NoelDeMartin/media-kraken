@@ -51,16 +51,28 @@ export class EpisodesSyncService extends Service {
             return;
         }
 
-        await this.job?.cancel();
-
         const { force = false } = options;
-        const shows = await this.getOutdatedShows();
 
-        if (this.job || (shows.length === 0 && !force)) {
-            return;
+        if (force) {
+            this.startProgress();
         }
 
-        await this.runJob(shows);
+        try {
+            await this.job?.cancel();
+
+            const shows = await this.getOutdatedShows();
+            const interrupted = this.progress?.status === 'paused' || (force && !this.running);
+
+            if (this.job || interrupted || (shows.length === 0 && !force)) {
+                return;
+            }
+
+            await this.runJob(shows);
+        } catch (error) {
+            this.dismiss();
+
+            throw error;
+        }
     }
 
     public async pause(): Promise<void> {
@@ -390,13 +402,18 @@ export class EpisodesSyncService extends Service {
             if (synchronizedAllShows || !this.job.cancelled) {
                 this.finish();
             }
-        } catch (error) {
-            this.dismiss();
-
-            throw error;
         } finally {
             this.job = null;
         }
+    }
+
+    private startProgress(): void {
+        this.progress =
+            this.progress?.status === 'paused'
+                ? { ...this.progress, status: 'running' }
+                : { status: 'running', completed: 0, total: 0, updated: 0 };
+
+        this.showToast();
     }
 
     private showToast(): void {
@@ -410,7 +427,7 @@ export class EpisodesSyncService extends Service {
     }
 
     private trackSynchronizedShow(result: SynchronizeShowResult): void {
-        if (!this.progress) {
+        if (!this.progress?.total) {
             return;
         }
 

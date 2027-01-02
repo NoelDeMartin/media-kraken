@@ -332,6 +332,107 @@ describe('EpisodesSync', () => {
         expect(EpisodesSync.progress).toEqual({ status: 'completed', completed: 2, total: 2, updated: 2 });
     });
 
+    it('Reacts immediately while waiting for paused shows', async () => {
+        // Arrange
+        for (let id = 1; id <= 7; id++) {
+            await createShow(id, { 1: 1 });
+        }
+
+        const response = new PromisedValue<void>();
+        const getShowUpdates = mockTMDBShowUpdates({ 1: 2 });
+        const mockedUpdates = getShowUpdates.getMockImplementation() as TMDBService['getShowUpdates'];
+
+        getShowUpdates.mockImplementation(async (...args) => {
+            await response;
+
+            return mockedUpdates(...args);
+        });
+
+        const interrupted = EpisodesSync.sync();
+
+        await vi.waitFor(() => expect(getShowUpdates).toHaveBeenCalledTimes(5));
+
+        void EpisodesSync.pause();
+
+        // Act - Resume
+        const resumed = EpisodesSync.resume();
+
+        // Assert - Resume
+        expect(EpisodesSync.progress).toEqual({ status: 'running', completed: 0, total: 7, updated: 0 });
+
+        // Act - Pause again
+        void EpisodesSync.pause();
+
+        // Assert - Pause again
+        expect(EpisodesSync.progress?.status).toBe('paused');
+
+        response.resolve();
+
+        await Promise.all([interrupted, resumed]);
+
+        expect(EpisodesSync.progress).toEqual({ status: 'paused', completed: 5, total: 7, updated: 5 });
+        expect(getShowUpdates).toHaveBeenCalledTimes(5);
+    });
+
+    it('Does not start after being dismissed while looking for outdated shows', async () => {
+        // Arrange
+        await createShow(1, { 1: 1 });
+
+        const getShowUpdates = mockTMDBShowUpdates({ 1: 2 });
+
+        // Act
+        const synchronized = EpisodesSync.sync({ force: true });
+
+        // Assert
+        expect(EpisodesSync.running).toBe(true);
+
+        EpisodesSync.dismiss();
+
+        await synchronized;
+
+        expect(EpisodesSync.progress).toBeNull();
+        expect(getShowUpdates).not.toHaveBeenCalled();
+    });
+
+    it('Does not start after being paused while looking for outdated shows', async () => {
+        // Arrange
+        await createShow(1, { 1: 1 });
+
+        const getShowUpdates = mockTMDBShowUpdates({ 1: 2 });
+
+        // Act
+        const startup = EpisodesSync.sync();
+        const forced = EpisodesSync.sync({ force: true });
+
+        void EpisodesSync.pause();
+
+        await Promise.all([startup, forced]);
+
+        // Assert
+        expect(EpisodesSync.progress?.status).toBe('paused');
+        expect(getShowUpdates).not.toHaveBeenCalled();
+    });
+
+    it('Clears progress when looking for outdated shows fails', async () => {
+        // Arrange
+        await createShow(1, { 1: 1 });
+
+        const getShowUpdates = mockTMDBShowUpdates({ 1: 2 });
+
+        vi.spyOn(Cache.requireInstance(), 'get').mockRejectedValueOnce(new Error('Cache unavailable'));
+
+        // Act
+        const synchronized = EpisodesSync.sync({ force: true });
+
+        // Assert
+        expect(EpisodesSync.running).toBe(true);
+
+        await expect(synchronized).rejects.toThrow('Cache unavailable');
+
+        expect(EpisodesSync.progress).toBeNull();
+        expect(getShowUpdates).not.toHaveBeenCalled();
+    });
+
     it('Waits for dismissed shows before synchronizing again', async () => {
         // Arrange
         for (let id = 1; id <= 7; id++) {
